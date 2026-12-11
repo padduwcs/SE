@@ -188,7 +188,7 @@ blockquote.def .src { display: block; margin-top: .5rem; font-size: .85rem; colo
   padding: 1rem 1.1rem; box-shadow: var(--shadow);
 }
 .card h4 { margin: 0 0 .15rem; font-size: 1.02rem; }
-.card .en { display: block; font-size: .85rem; margin-bottom: .5rem; }
+.card > .en { display: block; font-size: .85rem; margin-bottom: .5rem; }
 .card p, .card ul { font-size: .95rem; }
 .card > :last-child { margin-bottom: 0; }
 .card .badge {
@@ -366,4 +366,64 @@ a.lesson-card:hover { border-color: var(--accent); transform: translateY(-1px); 
   .layout { display: block; }
   body { background: #fff; }
   details.answer .ans { display: block; }
+}
+
+/* ===== Thành phần bổ sung (Buổi 2+) ===== */
+.pill { display: inline-block; font-size: .75rem; font-weight: 700; padding: .05rem .55rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.pill.warm { background: var(--story-soft); color: var(--story); }
+.pill.blue { background: var(--link-soft); color: var(--link); }
+.pros-cons { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; margin: 1rem 0 1.4rem; }
+.pros-cons > div { border-radius: var(--radius); padding: .9rem 1.1rem; border: 1px solid var(--line); background: var(--paper); }
+.pros-cons h4 { margin: 0 0 .4rem; font-size: .95rem; }
+.pros-cons .pro h4 { color: var(--ok); }
+.pros-cons .con h4 { color: var(--bad); }
+.pros-cons ul { margin: 0; font-size: .94rem; }
+
+/* Mô phỏng */
+.sim { margin: 1.8rem 0; background: var(--paper); border: 1px solid var(--line-2); border-radius: var(--radius); padding: 1.2rem 1.3rem; box-shadow: var(--shadow); }
+.sim .ex-tag { font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.sim .controls { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0 1rem; }
+.sim .controls button { font: inherit; font-size: .85rem; padding: .35rem .8rem; border-radius: 999px; cursor: pointer; border: 1px solid var(--line-2); background: var(--bg); color: var(--ink); }
+.sim .controls button.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.sim .lane { margin: .8rem 0; }
+.sim .lane-title { font-size: .85rem; font-weight: 700; margin-bottom: .35rem; }
+.sim .cells { display: flex; gap: 4px; }
+.sim .cell { flex: 1; min-width: 0; text-align: center; font-size: .74rem; line-height: 1.3; padding: .45rem .2rem; border-radius: 6px; background: var(--bg); color: var(--muted); border: 1px solid var(--line); }
+.sim .cell.done { background: var(--accent-soft); color: var(--ink); border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+.sim .cell.redo { background: var(--bad-soft); color: var(--bad); border-color: var(--bad); font-weight: 700; }
+.sim .cell.new { background: var(--story-soft); color: var(--story); border-color: var(--story); font-weight: 700; }
+.sim .verdict { font-size: .92rem; background: var(--bg); border-radius: 9px; padding: .7rem .9rem; margin-top: .8rem; }
+.sim .legend { display: flex; flex-wrap: wrap; gap: .9rem; font-size: .78rem; color: var(--muted); margin-top: .4rem; }
+.sim .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: .3rem; border: 1px solid var(--line-2); }
+.sim .field { display: inline-flex; align-items: center; gap: .4rem; margin: 0 .9rem .5rem 0; font-size: .9rem; }
+.sim input[type=number] { width: 80px; font: inherit; padding: .3rem .5rem; border-radius: 7px; border: 1px solid var(--line-2); background: var(--bg); color: var(--ink); }
+.sim table tr.hit td { background: var(--ok-soft); }
+
+/* Phiếu đặc tả có cấu trúc */
+.spec-form { margin: 1.2rem 0 1.6rem; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--paper); overflow: hidden; box-shadow: var(--shadow); font-size: .93rem; }
+.spec-form .head { background: var(--story-soft); color: var(--story); font-weight: 700; padding: .55rem 1rem; font-size: .85rem; }
+.spec-form dl { margin: 0; display: grid; grid-template-columns: 170px 1fr; }
+.spec-form dt, .spec-form dd { margin: 0; padding: .55rem 1rem; border-top: 1px solid var(--line); }
+.spec-form dt { font-weight: 700; background: color-mix(in srgb, var(--bg) 60%, var(--paper)); }
+.spec-form dt .en { display: block; font-weight: 400; font-size: .78rem; }
+
+/* Kịch bản */
+.scenario { border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); margin: 1.2rem 0 1.6rem; box-shadow: var(--shadow); overflow: hidden; }
+.scenario > div { display: grid; grid-template-columns: 170px 1fr; border-top: 1px solid var(--line); }
+.scenario > div:first-child { border-top: 0; }
+.scenario b { padding: .7rem 1rem; background: color-mix(in srgb, var(--accent-soft) 55%, var(--paper)); font-size: .88rem; }
+.scenario span { padding: .7rem 1rem; font-size: .93rem; }
+.scenario ul { margin: .3rem 0 0; }
+
+/* Truy vết */
+.trace { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .7rem; margin-top: .8rem; }
+.trace .col h5 { margin: 0 0 .4rem; font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.trace .node { font-size: .82rem; line-height: 1.4; border: 1px solid var(--line); border-radius: 8px; padding: .45rem .6rem; margin-bottom: .4rem; background: var(--bg); transition: all .15s; }
+.trace .node b { color: var(--accent); }
+.trace .node.hit { background: var(--bad-soft); border-color: var(--bad); }
+.trace .node.hit b { color: var(--bad); }
+
+@media (max-width: 680px) {
+  .pros-cons, .trace { grid-template-columns: 1fr; }
+  .spec-form dl, .scenario > div { grid-template-columns: 1fr; }
 }

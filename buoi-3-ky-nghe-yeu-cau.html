@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buổi 3 · Kỹ nghệ yêu cầu — Intro2SE</title>
+<meta name="description" content="Buổi 3 môn Nhập môn Công nghệ Phần mềm: yêu cầu chức năng và phi chức năng, thu thập, đặc tả, thẩm định và quản lý thay đổi yêu cầu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/course.js"></script>
+<script src="assets/app.js"></script>
+</head>
+<body data-lesson="3">
+<header class="topbar">
+  <button class="icon-btn toc-toggle" id="toc-btn" type="button" title="Mục lục bài">☰</button>
+  <a class="brand" href="index.html">Intro<span>2</span>SE</a>
+  <span class="crumb">Buổi 3 · Kỹ nghệ yêu cầu</span>
+  <span class="spacer"></span>
+  <a class="icon-btn" href="index.html" style="display:inline-flex;align-items:center;text-decoration:none">Mục lục</a>
+  <button class="icon-btn" id="theme-btn" type="button" title="Đổi giao diện sáng/tối">☾</button>
+  <div class="read-progress"></div>
+</header>
+
+<div class="layout">
+<nav class="sidebar" aria-label="Mục lục bài">
+  <p class="label">Buổi 3</p>
+  <ol>
+    <li><a href="#mo-dau">Mở đầu</a></li>
+    <li><a href="#p1">1. Yêu cầu là gì?</a>
+      <ol>
+        <li><a href="#p1-1">1.1 Kỹ nghệ yêu cầu</a></li>
+        <li><a href="#p1-2">1.2 Yêu cầu người dùng và hệ thống</a></li>
+        <li><a href="#p1-3">1.3 Các bên liên quan</a></li>
+        <li><a href="#p1-4">1.4 Agile và yêu cầu</a></li>
+      </ol>
+    </li>
+    <li><a href="#p2">2. Chức năng và phi chức năng</a>
+      <ol>
+        <li><a href="#p2-1">2.1 Yêu cầu chức năng</a></li>
+        <li><a href="#p2-2">2.2 Mơ hồ, đầy đủ, nhất quán</a></li>
+        <li><a href="#p2-3">2.3 Yêu cầu phi chức năng</a></li>
+        <li><a href="#p2-4">2.4 Phân loại phi chức năng</a></li>
+        <li><a href="#p2-5">2.5 Từ mục tiêu đến yêu cầu đo được</a></li>
+      </ol>
+    </li>
+    <li><a href="#p3">3. Quy trình kỹ nghệ yêu cầu</a></li>
+    <li><a href="#p4">4. Thu thập yêu cầu</a>
+      <ol>
+        <li><a href="#p4-1">4.1 Bốn bước và khó khăn</a></li>
+        <li><a href="#p4-2">4.2 Phỏng vấn</a></li>
+        <li><a href="#p4-3">4.3 Dân tộc học</a></li>
+        <li><a href="#p4-4">4.4 Câu chuyện và kịch bản</a></li>
+      </ol>
+    </li>
+    <li><a href="#p5">5. Đặc tả yêu cầu</a>
+      <ol>
+        <li><a href="#p5-1">5.1 Các cách viết</a></li>
+        <li><a href="#p5-2">5.2 Ngôn ngữ tự nhiên</a></li>
+        <li><a href="#p5-3">5.3 Có cấu trúc và dạng bảng</a></li>
+        <li><a href="#p5-4">5.4 Use case</a></li>
+        <li><a href="#p5-5">5.5 Tài liệu yêu cầu</a></li>
+      </ol>
+    </li>
+    <li><a href="#p6">6. Thẩm định yêu cầu</a></li>
+    <li><a href="#p7">7. Thay đổi yêu cầu</a>
+      <ol>
+        <li><a href="#p7-1">7.1 Vì sao yêu cầu đổi</a></li>
+        <li><a href="#p7-2">7.2 Quản lý yêu cầu</a></li>
+        <li><a href="#p7-3">7.3 Quản lý thay đổi và truy vết</a></li>
+      </ol>
+    </li>
+    <li><a href="#tong-ket">Tổng kết &amp; ôn tập</a>
+      <ol>
+        <li><a href="#ban-do">Bản đồ một trang</a></li>
+        <li><a href="#on-tap">Câu hỏi ôn tập</a></li>
+        <li><a href="#thuat-ngu">Thuật ngữ</a></li>
+      </ol>
+    </li>
+  </ol>
+</nav>
+
+<main class="lesson">
+
+<!-- ================= MỞ ĐẦU ================= -->
+<section id="mo-dau" class="lesson-head">
+  <div class="kicker">Buổi 3 · Topic 3: Requirements Engineering</div>
+  <h1>Kỹ nghệ yêu cầu: làm sao biết chính xác phải làm gì?</h1>
+  <p class="lead">Mở đầu bằng một câu yêu cầu thật trong slide, của hệ thống quản lý bệnh nhân <strong>Mentcare</strong>:</p>
+  <blockquote class="def">"Người dùng có thể <strong>tìm kiếm</strong> danh sách lịch hẹn của tất cả các phòng khám."</blockquote>
+  <div class="cards c2">
+    <div class="card"><span class="badge">Người dùng hiểu</span><p>Gõ tên bệnh nhân một lần, hệ thống tìm trong lịch hẹn của <strong>mọi</strong> phòng khám.</p></div>
+    <div class="card"><span class="badge" style="background:var(--story-soft);color:var(--story)">Lập trình viên hiểu</span><p>Chọn <strong>một</strong> phòng khám trước, rồi tìm tên bệnh nhân trong phòng khám đó.</p></div>
+  </div>
+  <p>Cả hai đều "đúng" theo câu chữ. Lập trình viên làm xong, chạy không lỗi, qua mọi bài test của mình, nhưng y tá dùng thì phải tìm lần lượt từng phòng khám. Slide cho biết: <strong>sửa một lỗi yêu cầu sau khi đã bàn giao có thể tốn gấp 100 lần sửa một lỗi lập trình</strong>. Buổi này học cách viết, thu thập, kiểm tra và quản lý yêu cầu để tránh những chuyện như vậy.</p>
+
+  <div class="goals">
+    <h4>Sau buổi này bạn làm được</h4>
+    <ul>
+      <li>Phân biệt yêu cầu người dùng với yêu cầu hệ thống; yêu cầu chức năng, phi chức năng và miền ứng dụng.</li>
+      <li>Phân loại yêu cầu phi chức năng và <strong>viết lại một mục tiêu mơ hồ thành yêu cầu đo được</strong>.</li>
+      <li>Trình bày quy trình kỹ nghệ yêu cầu; chọn kỹ thuật thu thập (phỏng vấn, dân tộc học, kịch bản) cho từng tình huống; <strong>viết được một kịch bản</strong>.</li>
+      <li>Nhận ra lỗi trong một câu yêu cầu viết bằng ngôn ngữ tự nhiên; đọc được đặc tả có cấu trúc, dạng bảng, use case; nêu cấu trúc tài liệu yêu cầu.</li>
+      <li>Kiểm tra yêu cầu theo năm tiêu chí; giải thích quản lý thay đổi yêu cầu và vai trò của truy vết.</li>
+    </ul>
+  </div>
+
+  <p><strong>Cách học buổi này.</strong> Kỹ nghệ yêu cầu là một <em>kỹ năng</em>, giống viết văn hơn là giống giải toán: đọc định nghĩa không đủ, phải tự tay phân loại, sửa câu, viết kịch bản. Buổi này có nhiều bài thực hành hơn hai buổi trước; hãy làm hết. Ví dụ chính lấy từ slide (Mentcare, bơm insulin, iLearn), bài luyện tập dùng lại hệ thống đăng ký học phần quen thuộc.</p>
+  <div class="flow">
+    <a href="#p1">Yêu cầu là gì, của ai, cho ai</a>
+    <a href="#p2">Hai loại yêu cầu lớn</a>
+    <a href="#p3">Quy trình tổng thể</a>
+    <a href="#p4">Thu thập: hỏi và quan sát</a>
+    <a href="#p5">Đặc tả: viết ra</a>
+    <a href="#p6">Thẩm định: kiểm tra lại</a>
+    <a href="#p7">Quản lý thay đổi</a>
+  </div>
+</section>
+
+<!-- ================= PHẦN 1 ================= -->
+<h2 id="p1"><span class="num">1.</span>Yêu cầu là gì?</h2>
+
+<h3 id="p1-1"><span class="num">1.1</span>Kỹ nghệ yêu cầu và yêu cầu</h3>
+<blockquote class="def"><strong>Kỹ nghệ yêu cầu</strong> <span class="en">(Requirements Engineering, RE)</span> là quá trình xác lập các <strong>dịch vụ</strong> mà khách hàng cần từ hệ thống, và các <strong>ràng buộc</strong> mà hệ thống phải tuân theo khi vận hành và khi được phát triển.</blockquote>
+<p><strong>Yêu cầu hệ thống</strong> là những mô tả về dịch vụ và ràng buộc của hệ thống, được tạo ra trong quá trình kỹ nghệ yêu cầu.</p>
+<p>Một "yêu cầu" có thể rất trừu tượng (một câu nói chung về một dịch vụ) hoặc rất chi tiết (một đặc tả toán học). Sự chênh lệch này là <strong>không tránh được</strong>, vì yêu cầu có <strong>hai chức năng</strong>:</p>
+<div class="cards c2">
+  <div class="card"><span class="badge">Cơ sở để đấu thầu</span><p>Phải viết <strong>đủ mở để nhiều cách hiểu</strong>, để các nhà thầu đề xuất những giải pháp khác nhau.</p></div>
+  <div class="card"><span class="badge">Cơ sở của hợp đồng</span><p>Phải viết <strong>chi tiết</strong>, vì hai bên sẽ dựa vào đó để nghiệm thu.</p></div>
+</div>
+<div class="note story">
+  <span class="tag">Davis giải thích</span>
+  <p>Khi một công ty muốn thuê làm một dự án phần mềm lớn, họ phải mô tả nhu cầu <strong>đủ trừu tượng</strong> để không áp đặt sẵn giải pháp; nhờ vậy nhiều nhà thầu có thể đưa ra các cách đáp ứng khác nhau. Khi đã chọn được nhà thầu, nhà thầu phải viết một mô tả hệ thống <strong>chi tiết hơn</strong> cho khách hàng, để khách hiểu và thẩm định được phần mềm sẽ làm gì. <strong>Cả hai tài liệu</strong> đều có thể được gọi là "tài liệu yêu cầu".</p>
+</div>
+
+<h3 id="p1-2"><span class="num">1.2</span>Yêu cầu người dùng và yêu cầu hệ thống</h3>
+<div class="table-wrap"><table>
+  <tr><th></th><th>Yêu cầu người dùng <span class="en">(User requirements)</span></th><th>Yêu cầu hệ thống <span class="en">(System requirements)</span></th></tr>
+  <tr><td>Viết bằng gì</td><td><strong>Ngôn ngữ tự nhiên kèm sơ đồ</strong></td><td>Tài liệu <strong>có cấu trúc</strong>, mô tả chi tiết</td></tr>
+  <tr><td>Nói về gì</td><td>Dịch vụ hệ thống cung cấp và ràng buộc vận hành</td><td>Chức năng, dịch vụ, ràng buộc vận hành, ở mức chi tiết</td></tr>
+  <tr><td>Viết cho ai</td><td><strong>Khách hàng</strong></td><td>Xác định <strong>cái cần hiện thực</strong>; có thể là một phần của <strong>hợp đồng</strong> giữa khách hàng và nhà thầu</td></tr>
+</table></div>
+<p>Ví dụ trong slide: <strong>một</strong> yêu cầu người dùng được triển khai thành <strong>năm</strong> yêu cầu hệ thống:</p>
+<div class="spec-form">
+  <div class="head">Định nghĩa yêu cầu người dùng</div>
+  <dl><dt>1.</dt><dd>Hệ thống Mentcare phải tạo báo cáo quản lý hằng tháng, thể hiện chi phí thuốc được kê ở mỗi phòng khám trong tháng đó.</dd></dl>
+  <div class="head" style="background:var(--accent-soft);color:var(--accent)">Đặc tả yêu cầu hệ thống</div>
+  <dl>
+    <dt>1.1</dt><dd>Vào ngày làm việc cuối mỗi tháng, hệ thống phải tạo bản tóm tắt các loại thuốc đã kê, chi phí và các phòng khám kê thuốc.</dd>
+    <dt>1.2</dt><dd>Hệ thống phải tạo báo cáo để in sau 17:30 ngày làm việc cuối tháng.</dd>
+    <dt>1.3</dt><dd>Mỗi phòng khám có một báo cáo, liệt kê tên từng loại thuốc, tổng số đơn kê, tổng số liều và tổng chi phí thuốc đã kê.</dd>
+    <dt>1.4</dt><dd>Nếu thuốc có nhiều đơn vị liều (10 mg, 20 mg…) thì mỗi đơn vị liều có báo cáo riêng.</dd>
+    <dt>1.5</dt><dd>Chỉ những người dùng được phép, có tên trong danh sách kiểm soát truy cập quản lý, mới được xem báo cáo chi phí thuốc.</dd>
+  </dl>
+</div>
+<p>Hai loại yêu cầu có <strong>người đọc khác nhau</strong>:</p>
+<div class="table-wrap"><table>
+  <tr><th>Loại yêu cầu</th><th>Ai đọc</th></tr>
+  <tr><td>Yêu cầu người dùng</td><td>Quản lý phía khách hàng, người dùng cuối, kỹ sư phía khách hàng, quản lý phía nhà thầu, kiến trúc sư hệ thống</td></tr>
+  <tr><td>Yêu cầu hệ thống</td><td>Người dùng cuối, kỹ sư phía khách hàng, kiến trúc sư hệ thống, <strong>lập trình viên</strong></td></tr>
+</table></div>
+<div class="note key">
+  <span class="tag">Ghi nhớ</span>
+  <p>Yêu cầu người dùng là <strong>khách hàng nói cần gì</strong>, viết để khách hàng (cả người không biết kỹ thuật) đọc được. Yêu cầu hệ thống là <strong>nhà phát triển cam kết làm chính xác cái gì</strong>, viết đủ chi tiết để lập trình viên làm theo và để làm hợp đồng.</p>
+</div>
+<div class="exercise sorter" data-cats="Yêu cầu người dùng|Yêu cầu hệ thống">
+  <div class="ex-tag">Thử phân loại</div>
+  <p class="ex-q">Mỗi câu dưới đây (hệ thống đăng ký học phần) giống yêu cầu người dùng hay yêu cầu hệ thống?</p>
+  <div class="item" data-ans="0"><div class="text">Sinh viên phải đăng ký được các môn học trong học kỳ qua mạng.</div><div class="why">Nói chung về một dịch vụ, viết cho khách hàng đọc.</div></div>
+  <div class="item" data-ans="1"><div class="text">Khi sinh viên bấm "Đăng ký", hệ thống kiểm tra tổng tín chỉ sau đăng ký; nếu lớn hơn 25 thì từ chối và hiện thông báo mã E-103.</div><div class="why">Chi tiết đến mức lập trình viên làm theo được, có thể đưa vào hợp đồng.</div></div>
+  <div class="item" data-ans="0"><div class="text">Phòng Đào tạo cần xem được tình hình đăng ký của từng khoa.</div><div class="why">Nhu cầu ở mức cao, chưa nói chính xác hệ thống làm gì.</div></div>
+  <div class="item" data-ans="1"><div class="text">Báo cáo đăng ký theo khoa được tạo lúc 23:00 mỗi ngày trong đợt đăng ký, gồm mã khoa, số sinh viên đã đăng ký và tổng số tín chỉ.</div><div class="why">Đã chi tiết hóa thời điểm, nội dung báo cáo.</div></div>
+</div>
+
+<h3 id="p1-3"><span class="num">1.3</span>Các bên liên quan (stakeholders)</h3>
+<blockquote class="def"><strong>Bên liên quan</strong> <span class="en">(stakeholder)</span> là bất kỳ người hay tổ chức nào <strong>bị hệ thống ảnh hưởng</strong> theo một cách nào đó, và vì thế có lợi ích chính đáng với hệ thống.</blockquote>
+<p>Bốn loại bên liên quan: <strong>người dùng cuối</strong>, <strong>người quản lý hệ thống</strong>, <strong>chủ sở hữu hệ thống</strong>, và <strong>bên liên quan bên ngoài</strong>.</p>
+<p>Ví dụ: các bên liên quan của hệ thống Mentcare (quản lý thông tin bệnh nhân điều trị sức khỏe tâm thần):</p>
+<div class="table-wrap"><table>
+  <tr><th>Bên liên quan</th><th>Vì sao liên quan</th></tr>
+  <tr><td>Bệnh nhân</td><td>Thông tin của họ được ghi trong hệ thống (dù họ không trực tiếp dùng).</td></tr>
+  <tr><td>Bác sĩ</td><td>Chịu trách nhiệm đánh giá và điều trị bệnh nhân.</td></tr>
+  <tr><td>Y tá</td><td>Điều phối buổi khám với bác sĩ và thực hiện một số điều trị.</td></tr>
+  <tr><td>Lễ tân y tế</td><td>Quản lý lịch hẹn của bệnh nhân.</td></tr>
+  <tr><td>Nhân viên IT</td><td>Cài đặt và bảo trì hệ thống.</td></tr>
+  <tr><td>Người phụ trách đạo đức y khoa</td><td>Bảo đảm hệ thống tuân thủ các hướng dẫn đạo đức hiện hành trong chăm sóc bệnh nhân.</td></tr>
+  <tr><td>Quản lý y tế</td><td>Lấy thông tin quản lý từ hệ thống.</td></tr>
+  <tr><td>Nhân viên hồ sơ y tế</td><td>Bảo đảm thông tin được duy trì, lưu giữ và thủ tục lưu hồ sơ được thực hiện đúng.</td></tr>
+</table></div>
+<div class="note trap">
+  <span class="tag">Dễ nhầm</span>
+  <p>Bên liên quan <strong>không chỉ là người dùng</strong>. Bệnh nhân không bao giờ đăng nhập Mentcare, nhưng hệ thống chứa dữ liệu của họ. Người phụ trách đạo đức không dùng hệ thống, nhưng có quyền đặt ra ràng buộc. Bỏ sót bên liên quan là bỏ sót yêu cầu.</p>
+</div>
+<details class="answer"><summary>Tự luyện: liệt kê các bên liên quan của hệ thống đăng ký học phần, rồi mở để so sánh.</summary><div class="ans">
+  <ul>
+    <li><strong>Người dùng cuối:</strong> sinh viên, giảng viên (xem danh sách lớp), cố vấn học tập (duyệt kế hoạch học tập), chuyên viên phòng Đào tạo.</li>
+    <li><strong>Quản lý hệ thống:</strong> phòng IT của trường.</li>
+    <li><strong>Chủ sở hữu:</strong> ban giám hiệu, người duyệt ngân sách dự án.</li>
+    <li><strong>Bên ngoài:</strong> Bộ Giáo dục (quy chế đào tạo tín chỉ), ngân hàng (thu học phí), phụ huynh (có thể xem kết quả, học phí).</li>
+    <li>Dễ bị quên: phòng Tài chính (học phí phụ thuộc số tín chỉ đăng ký), các khoa (mở lớp, phân giảng viên).</li>
+  </ul>
+</div></details>
+
+<h3 id="p1-4"><span class="num">1.4</span>Agile và yêu cầu</h3>
+<ul>
+  <li>Nhiều phương pháp Agile cho rằng viết yêu cầu hệ thống chi tiết là <strong>phí thời gian</strong>, vì yêu cầu thay đổi quá nhanh, tài liệu yêu cầu <strong>lúc nào cũng lỗi thời</strong>.</li>
+  <li>Vì vậy Agile thường làm kỹ nghệ yêu cầu <strong>tăng dần</strong>, và biểu diễn yêu cầu dưới dạng <strong>user story</strong> (câu chuyện người dùng).</li>
+  <li>Cách này <strong>thực tế với hệ thống nghiệp vụ</strong>, nhưng <strong>có vấn đề</strong> với hệ thống cần phân tích kỹ trước khi giao (như hệ thống trọng yếu, <em>critical systems</em>) hoặc hệ thống do <strong>nhiều nhóm</strong> cùng phát triển.</li>
+</ul>
+<div class="note link">
+  <span class="tag">Nối lại với Buổi 1 và Buổi 2</span>
+  <p>Đây lại là ý "không có phương pháp tốt nhất": game và hệ thống nghiệp vụ hợp với user story và làm dần; máy thở và tín hiệu đường sắt cần đặc tả đầy đủ từ trước. User story sẽ học kỹ ở Buổi 6.</p>
+</div>
+
+<!-- ================= PHẦN 2 ================= -->
+<h2 id="p2"><span class="num">2.</span>Yêu cầu chức năng và phi chức năng</h2>
+<div class="cards c3">
+  <div class="card"><span class="badge">Chức năng</span><h4>Functional requirements</h4><p>Các <strong>dịch vụ</strong> hệ thống phải cung cấp, cách hệ thống <strong>phản ứng với từng đầu vào</strong>, cách nó cư xử trong từng tình huống. Có thể nêu cả điều hệ thống <strong>không được làm</strong>.</p></div>
+  <div class="card"><span class="badge">Phi chức năng</span><h4>Non-functional requirements</h4><p><strong>Ràng buộc</strong> lên các dịch vụ, chức năng: ràng buộc thời gian, ràng buộc lên quy trình phát triển, tiêu chuẩn… Thường áp dụng cho <strong>cả hệ thống</strong>, không phải cho từng tính năng.</p></div>
+  <div class="card"><span class="badge">Miền ứng dụng</span><h4>Domain requirements</h4><p>Ràng buộc lên hệ thống đến từ <strong>lĩnh vực mà hệ thống hoạt động</strong> (y tế, ngân hàng, giáo dục…).</p></div>
+</div>
+<p>Mẹo phân biệt nhanh: yêu cầu chức năng trả lời "hệ thống <strong>làm gì</strong>?"; yêu cầu phi chức năng trả lời "hệ thống làm điều đó <strong>tốt đến mức nào</strong>, <strong>trong giới hạn nào</strong>?".</p>
+
+<h3 id="p2-1"><span class="num">2.1</span>Yêu cầu chức năng</h3>
+<ul>
+  <li>Mô tả chức năng hay dịch vụ của hệ thống.</li>
+  <li>Phụ thuộc vào loại phần mềm, người dùng dự kiến và loại hệ thống nơi phần mềm được dùng.</li>
+  <li>Yêu cầu chức năng ở mức <strong>người dùng</strong> có thể là phát biểu chung chung; ở mức <strong>hệ thống</strong> phải mô tả dịch vụ chi tiết.</li>
+</ul>
+<p>Ví dụ yêu cầu chức năng của Mentcare:</p>
+<ol>
+  <li>Người dùng có thể tìm kiếm danh sách lịch hẹn của tất cả các phòng khám.</li>
+  <li>Mỗi ngày, với mỗi phòng khám, hệ thống tạo danh sách bệnh nhân dự kiến tới khám trong ngày.</li>
+  <li>Mỗi nhân viên dùng hệ thống được định danh duy nhất bằng mã nhân viên 8 chữ số.</li>
+</ol>
+
+<h3 id="p2-2"><span class="num">2.2</span>Mơ hồ, đầy đủ, nhất quán</h3>
+<p><strong>Thiếu chính xác</strong> <span class="en">(imprecision)</span>: vấn đề nảy sinh khi yêu cầu chức năng không được phát biểu chính xác. Yêu cầu mơ hồ có thể bị nhà phát triển và người dùng <strong>hiểu theo hai cách</strong>. Đây chính là ví dụ chữ "tìm kiếm" ở đầu bài: người dùng muốn tìm trên mọi phòng khám, lập trình viên làm tìm trong một phòng khám.</p>
+<p>Về nguyên tắc, yêu cầu phải vừa:</p>
+<div class="cards c2">
+  <div class="card"><h4>Đầy đủ</h4><span class="en">Complete</span><p>Mô tả <strong>mọi</strong> tiện ích cần có.</p></div>
+  <div class="card"><h4>Nhất quán</h4><span class="en">Consistent</span><p>Không có <strong>xung đột hay mâu thuẫn</strong> giữa các mô tả.</p></div>
+</div>
+<div class="note key">
+  <span class="tag">Thực tế</span>
+  <p>Vì hệ thống và môi trường quá phức tạp, <strong>trong thực tế không thể</strong> viết ra một tài liệu yêu cầu vừa đầy đủ vừa nhất quán. Đây là lý do cần thẩm định yêu cầu (phần 6) và quản lý thay đổi yêu cầu (phần 7).</p>
+</div>
+
+<h3 id="p2-3"><span class="num">2.3</span>Yêu cầu phi chức năng</h3>
+<ul>
+  <li>Định nghĩa <strong>thuộc tính và ràng buộc</strong> của hệ thống, ví dụ: độ tin cậy, thời gian phản hồi, dung lượng lưu trữ. Ràng buộc còn có thể là khả năng của thiết bị vào/ra, cách biểu diễn dữ liệu…</li>
+  <li>Có thể có cả <strong>yêu cầu về quy trình</strong>: bắt buộc dùng một IDE, một ngôn ngữ lập trình hay một phương pháp phát triển nào đó.</li>
+  <li>Yêu cầu phi chức năng <strong>có thể quan trọng hơn</strong> yêu cầu chức năng. <strong>Nếu không đạt, hệ thống có thể trở nên vô dụng.</strong> Một hệ thống đăng ký học phần đủ mọi chức năng nhưng sập khi 20.000 sinh viên vào cùng lúc thì không ai dùng được.</li>
+</ul>
+<p><strong>Yêu cầu phi chức năng ảnh hưởng tới việc hiện thực</strong> theo hai cách:</p>
+<div class="cards c2">
+  <div class="card"><h4>Ảnh hưởng tới kiến trúc tổng thể</h4><p>Không chỉ tới từng thành phần. VD: muốn đạt yêu cầu hiệu năng, có thể phải tổ chức hệ thống sao cho các thành phần ít liên lạc với nhau nhất.</p></div>
+  <div class="card"><h4>Sinh ra yêu cầu chức năng</h4><p>Một yêu cầu phi chức năng (như bảo mật) có thể <strong>sinh ra nhiều yêu cầu chức năng</strong> liên quan (đăng nhập, phân quyền, ghi nhật ký…), và cũng có thể <strong>hạn chế</strong> những yêu cầu đã có.</p></div>
+</div>
+
+<h3 id="p2-4"><span class="num">2.4</span>Phân loại yêu cầu phi chức năng</h3>
+<p>Ba nhóm lớn, phân theo <strong>nguồn gốc</strong> của yêu cầu:</p>
+<div class="cards c3">
+  <div class="card">
+    <span class="badge">Sản phẩm</span><h4>Product requirements</h4>
+    <p>Sản phẩm bàn giao phải <strong>cư xử</strong> theo một cách nhất định.</p>
+    <ul>
+      <li>Khả năng sử dụng <span class="en">(usability)</span></li>
+      <li>Hiệu quả <span class="en">(efficiency)</span>: hiệu năng, không gian lưu trữ</li>
+      <li>Tin cậy <span class="en">(dependability)</span></li>
+      <li>Bảo mật <span class="en">(security)</span></li>
+    </ul>
+  </div>
+  <div class="card">
+    <span class="badge">Tổ chức</span><h4>Organisational requirements</h4>
+    <p>Hệ quả của <strong>chính sách và thủ tục</strong> của tổ chức (bên khách hàng hoặc bên phát triển).</p>
+    <ul>
+      <li>Môi trường <span class="en">(environmental)</span></li>
+      <li>Vận hành <span class="en">(operational)</span></li>
+      <li>Phát triển <span class="en">(development)</span>: chuẩn quy trình, ngôn ngữ…</li>
+    </ul>
+  </div>
+  <div class="card">
+    <span class="badge">Bên ngoài</span><h4>External requirements</h4>
+    <p>Đến từ những yếu tố <strong>bên ngoài</strong> hệ thống và quy trình phát triển.</p>
+    <ul>
+      <li>Quy định <span class="en">(regulatory)</span></li>
+      <li>Đạo đức <span class="en">(ethical)</span></li>
+      <li>Pháp luật <span class="en">(legislative)</span>: kế toán, an toàn/an ninh</li>
+      <li>Khả năng liên tác với hệ thống khác <span class="en">(interoperability)</span></li>
+    </ul>
+  </div>
+</div>
+<p>Ví dụ trong slide (hệ thống Mentcare):</p>
+<div class="table-wrap"><table>
+  <tr><th>Loại</th><th>Yêu cầu</th></tr>
+  <tr><td>Sản phẩm</td><td>Mentcare phải sẵn sàng cho mọi phòng khám trong giờ làm việc (thứ Hai – thứ Sáu, 8:30 – 17:30). Thời gian ngừng hoạt động trong giờ làm việc không quá <strong>5 giây</strong> mỗi ngày.</td></tr>
+  <tr><td>Tổ chức</td><td>Người dùng Mentcare phải xác thực bằng <strong>thẻ định danh của cơ quan y tế</strong>.</td></tr>
+  <tr><td>Bên ngoài</td><td>Hệ thống phải thực hiện các quy định về <strong>quyền riêng tư của bệnh nhân</strong> theo văn bản HStan-03-2006-priv.</td></tr>
+</table></div>
+<div class="exercise sorter" data-cats="Chức năng|Phi chức năng|Miền ứng dụng">
+  <div class="ex-tag">Thử phân loại · Bước 1</div>
+  <p class="ex-q">Đây là yêu cầu chức năng, phi chức năng hay yêu cầu miền ứng dụng?</p>
+  <div class="item" data-ans="0"><div class="text">Sinh viên có thể hủy một môn đã đăng ký trước khi hết hạn đăng ký.</div><div class="why">Một dịch vụ hệ thống cung cấp.</div></div>
+  <div class="item" data-ans="1"><div class="text">Trang danh sách lớp phải tải xong trong 2 giây khi có 20.000 người dùng đồng thời.</div><div class="why">Ràng buộc về hiệu năng lên một dịch vụ.</div></div>
+  <div class="item" data-ans="2"><div class="text">Điểm trung bình tích lũy được tính theo thang 4, theo quy chế đào tạo tín chỉ.</div><div class="why">Ràng buộc xuất phát từ lĩnh vực giáo dục; người làm phần mềm không tự đặt ra được.</div></div>
+  <div class="item" data-ans="0"><div class="text">Hệ thống không cho sinh viên đăng ký hai lớp trùng giờ học.</div><div class="why">Yêu cầu chức năng có thể nêu điều hệ thống không được làm.</div></div>
+  <div class="item" data-ans="1"><div class="text">Hệ thống phải được viết bằng Java để phòng IT của trường bảo trì được.</div><div class="why">Ràng buộc lên quy trình phát triển (yêu cầu về quy trình).</div></div>
+  <div class="item" data-ans="2"><div class="text">Liều thuốc kê cho trẻ em được tính theo cân nặng, dùng công thức dược lý chuẩn.</div><div class="why">Ràng buộc đến từ lĩnh vực y tế.</div></div>
+</div>
+<div class="exercise sorter" data-cats="Sản phẩm|Tổ chức|Bên ngoài">
+  <div class="ex-tag">Thử phân loại · Bước 2</div>
+  <p class="ex-q">Các yêu cầu phi chức năng sau thuộc nhóm nào?</p>
+  <div class="item" data-ans="0"><div class="text">Hệ thống phải phục vụ được 20.000 người dùng đồng thời.</div><div class="why">Sản phẩm phải cư xử theo một cách nhất định (hiệu năng).</div></div>
+  <div class="item" data-ans="2"><div class="text">Dữ liệu cá nhân sinh viên phải được xử lý theo quy định pháp luật về bảo vệ dữ liệu cá nhân.</div><div class="why">Yêu cầu đến từ pháp luật, bên ngoài hệ thống.</div></div>
+  <div class="item" data-ans="1"><div class="text">Sinh viên đăng nhập bằng tài khoản email do trường cấp.</div><div class="why">Hệ quả của chính sách của tổ chức (giống ví dụ thẻ định danh y tế của Mentcare).</div></div>
+  <div class="item" data-ans="1"><div class="text">Dự án phải theo quy trình phát triển chuẩn của công ty phần mềm và dùng Git của công ty.</div><div class="why">Chính sách, thủ tục của tổ chức phát triển.</div></div>
+  <div class="item" data-ans="0"><div class="text">Hệ thống không được ngừng hoạt động quá 10 phút trong đợt đăng ký.</div><div class="why">Độ tin cậy của sản phẩm.</div></div>
+  <div class="item" data-ans="2"><div class="text">Hệ thống phải trao đổi dữ liệu học phí được với phần mềm của ngân hàng đối tác.</div><div class="why">Khả năng liên tác với hệ thống bên ngoài.</div></div>
+</div>
+
+<h3 id="p2-5"><span class="num">2.5</span>Từ mục tiêu mơ hồ đến yêu cầu đo được</h3>
+<p>Yêu cầu phi chức năng rất <strong>khó phát biểu chính xác</strong>, mà yêu cầu không chính xác thì <strong>khó kiểm chứng</strong>. Slide phân biệt:</p>
+<div class="cards c2">
+  <div class="card"><span class="badge">Mục tiêu</span><h4>Goal</h4><p>Ý định chung của người dùng, ví dụ "dễ sử dụng". Mục tiêu vẫn <strong>có ích</strong> vì cho nhà phát triển biết người dùng muốn gì.</p></div>
+  <div class="card"><span class="badge">Yêu cầu kiểm chứng được</span><h4>Verifiable non-functional requirement</h4><p>Phát biểu dùng một <strong>thước đo</strong> có thể kiểm tra <strong>khách quan</strong>.</p></div>
+</div>
+<div class="table-wrap"><table>
+  <tr><th>Mục tiêu (goal)</th><th>Yêu cầu kiểm thử được</th></tr>
+  <tr><td>Hệ thống phải dễ dùng với nhân viên y tế và được tổ chức sao cho người dùng ít mắc lỗi nhất.</td><td>Nhân viên y tế phải dùng được mọi chức năng sau <strong>4 giờ đào tạo</strong>. Sau đào tạo, số lỗi trung bình của người dùng có kinh nghiệm <strong>không quá 2 lỗi mỗi giờ</strong> sử dụng.</td></tr>
+</table></div>
+<p>Muốn viết yêu cầu đo được, dùng các <strong>thước đo</strong> sau:</p>
+<div class="table-wrap"><table>
+  <tr><th>Thuộc tính</th><th>Thước đo</th></tr>
+  <tr><td>Tốc độ <span class="en">(Speed)</span></td><td>Số giao dịch xử lý mỗi giây; thời gian phản hồi người dùng/sự kiện; thời gian làm mới màn hình</td></tr>
+  <tr><td>Kích thước <span class="en">(Size)</span></td><td>Megabyte; số chip ROM</td></tr>
+  <tr><td>Dễ dùng <span class="en">(Ease of use)</span></td><td>Thời gian đào tạo; số khung trợ giúp</td></tr>
+  <tr><td>Tin cậy <span class="en">(Reliability)</span></td><td>Thời gian trung bình giữa hai lần hỏng (MTTF); xác suất không sẵn sàng; tần suất hỏng; độ sẵn sàng</td></tr>
+  <tr><td>Bền vững <span class="en">(Robustness)</span></td><td>Thời gian khởi động lại sau sự cố; tỉ lệ sự kiện gây hỏng; xác suất hỏng dữ liệu khi có sự cố</td></tr>
+  <tr><td>Khả chuyển <span class="en">(Portability)</span></td><td>Tỉ lệ câu lệnh phụ thuộc nền tảng đích; số nền tảng đích</td></tr>
+</table></div>
+<div class="exercise quiz" data-answer="d">
+  <div class="ex-tag">Viết lại</div>
+  <p class="ex-q">Phòng Đào tạo nói: "Hệ thống đăng ký phải nhanh". Câu nào là cách viết lại thành <strong>yêu cầu kiểm chứng được</strong> tốt nhất?</p>
+  <div class="opts">
+    <button class="opt" data-opt="a" data-why="'Rất nhanh' và 'không phải chờ lâu' đều không có thước đo, ai cũng có thể cãi là đã đạt hay chưa đạt.">Hệ thống phải chạy rất nhanh, sinh viên không phải chờ lâu.</button>
+    <button class="opt" data-opt="b" data-why="Đây là giải pháp thiết kế (dùng máy chủ mạnh), không phải yêu cầu. Máy chủ mạnh vẫn có thể chạy chậm.">Hệ thống phải chạy trên máy chủ cấu hình mạnh nhất có thể.</button>
+    <button class="opt" data-opt="c" data-why="Có con số nhưng thiếu điều kiện tải. Hệ thống phản hồi 1 giây khi chỉ có 1 người dùng chưa nói lên điều gì về ngày mở đăng ký.">Hệ thống phản hồi trong 1 giây.</button>
+    <button class="opt" data-opt="d">Với 20.000 người dùng đồng thời, 95% thao tác đăng ký phải được phản hồi trong vòng 2 giây.</button>
+  </div>
+  <div class="explain" hidden>Câu này có <strong>thước đo</strong> (thời gian phản hồi), <strong>ngưỡng</strong> (2 giây, 95% thao tác) và <strong>điều kiện</strong> (20.000 người dùng đồng thời). Người kiểm thử có thể dựng đúng điều kiện đó và đo khách quan.</div>
+</div>
+
+<!-- ================= PHẦN 3 ================= -->
+<h2 id="p3"><span class="num">3.</span>Quy trình kỹ nghệ yêu cầu</h2>
+<p>Quy trình RE <strong>khác nhau rất nhiều</strong> tùy lĩnh vực ứng dụng, con người tham gia và tổ chức phát triển. Nhưng có những hoạt động chung cho mọi quy trình:</p>
+<div class="cards c2">
+  <div class="card"><span class="badge">1</span><h4>Thu thập yêu cầu</h4><span class="en">Requirements elicitation</span></div>
+  <div class="card"><span class="badge">2</span><h4>Phân tích yêu cầu</h4><span class="en">Requirements analysis</span></div>
+  <div class="card"><span class="badge">3</span><h4>Thẩm định yêu cầu</h4><span class="en">Requirements validation</span></div>
+  <div class="card"><span class="badge">4</span><h4>Quản lý yêu cầu</h4><span class="en">Requirements management</span></div>
+</div>
+<p>Trong thực tế, RE là một hoạt động <strong>lặp</strong>, các quá trình trên <strong>đan xen</strong> nhau. Slide vẽ nó thành một <strong>hình xoắn ốc</strong>: mỗi vòng đi qua ba hoạt động (thu thập → đặc tả → thẩm định); vòng sau <strong>chi tiết hơn</strong> vòng trước, đi từ yêu cầu nghiệp vụ, tới yêu cầu người dùng, tới yêu cầu hệ thống. Dưới đây là hình xoắn ốc đó được "trải phẳng" ra cho dễ đọc:</p>
+<figure>
+  <div class="fig">
+    <svg viewBox="0 0 880 300" role="img" aria-label="Quy trình kỹ nghệ yêu cầu dạng xoắn ốc trải phẳng">
+      <defs><marker id="s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-head"/></marker></defs>
+      <text x="245" y="22" text-anchor="middle" class="d-ta">Thu thập</text>
+      <text x="485" y="22" text-anchor="middle" class="d-ta">Đặc tả</text>
+      <text x="725" y="22" text-anchor="middle" class="d-ta">Thẩm định</text>
+      <text x="20" y="64" class="d-tb">Vòng 1</text><text x="20" y="82" class="d-ts">nghiệp vụ</text>
+      <text x="20" y="144" class="d-tb">Vòng 2</text><text x="20" y="162" class="d-ts">người dùng</text>
+      <text x="20" y="224" class="d-tb">Vòng 3</text><text x="20" y="242" class="d-ts">hệ thống</text>
+      <rect x="150" y="45" width="190" height="50" rx="10" class="d-box" stroke-dasharray="5 4"/><text x="245" y="75" text-anchor="middle" class="d-ts">Bắt đầu</text>
+      <rect x="390" y="45" width="190" height="50" rx="10" class="d-acc"/><text x="485" y="66" text-anchor="middle" class="d-t">Đặc tả yêu cầu</text><text x="485" y="84" text-anchor="middle" class="d-t">nghiệp vụ</text>
+      <rect x="630" y="45" width="190" height="50" rx="10" class="d-blue"/><text x="725" y="75" text-anchor="middle" class="d-t">Nghiên cứu khả thi</text>
+      <rect x="150" y="125" width="190" height="50" rx="10" class="d-warm"/><text x="245" y="146" text-anchor="middle" class="d-t">Thu thập yêu cầu</text><text x="245" y="164" text-anchor="middle" class="d-t">người dùng</text>
+      <rect x="390" y="125" width="190" height="50" rx="10" class="d-acc"/><text x="485" y="146" text-anchor="middle" class="d-t">Đặc tả yêu cầu</text><text x="485" y="164" text-anchor="middle" class="d-t">người dùng</text>
+      <rect x="630" y="125" width="190" height="50" rx="10" class="d-blue"/><text x="725" y="155" text-anchor="middle" class="d-t">Làm bản mẫu</text>
+      <rect x="150" y="205" width="190" height="50" rx="10" class="d-warm"/><text x="245" y="226" text-anchor="middle" class="d-t">Thu thập yêu cầu</text><text x="245" y="244" text-anchor="middle" class="d-t">hệ thống</text>
+      <rect x="390" y="205" width="190" height="50" rx="10" class="d-acc"/><text x="485" y="226" text-anchor="middle" class="d-t">Đặc tả và mô hình hóa</text><text x="485" y="244" text-anchor="middle" class="d-t">yêu cầu hệ thống</text>
+      <rect x="630" y="205" width="190" height="50" rx="10" class="d-blue"/><text x="725" y="235" text-anchor="middle" class="d-t">Review</text>
+      <path d="M340,70 L386,70" class="d-line" marker-end="url(#s1)"/><path d="M580,70 L626,70" class="d-line" marker-end="url(#s1)"/>
+      <path d="M725,95 L725,110 L245,110 L245,121" class="d-dash" marker-end="url(#s1)"/>
+      <path d="M340,150 L386,150" class="d-line" marker-end="url(#s1)"/><path d="M580,150 L626,150" class="d-line" marker-end="url(#s1)"/>
+      <path d="M725,175 L725,190 L245,190 L245,201" class="d-dash" marker-end="url(#s1)"/>
+      <path d="M340,230 L386,230" class="d-line" marker-end="url(#s1)"/><path d="M580,230 L626,230" class="d-line" marker-end="url(#s1)"/>
+      <path d="M725,255 L725,280 L610,280" class="d-line" marker-end="url(#s1)"/>
+      <text x="600" y="285" text-anchor="end" class="d-tb">Tài liệu yêu cầu hệ thống</text>
+    </svg>
+  </div>
+  <figcaption>"A spiral view of the requirements engineering process" trong slide, trải phẳng thành bảng: mỗi hàng là một vòng xoắn.</figcaption>
+</figure>
+<div class="note trap">
+  <span class="tag">Dễ nhầm: các danh sách hoạt động hơi khác nhau</span>
+  <p>Buổi 2 liệt kê RE gồm: thu thập và phân tích → đặc tả → thẩm định. Slide Topic 3 liệt kê: thu thập, phân tích, thẩm định, quản lý. Hình xoắn ốc dùng: thu thập, đặc tả, thẩm định. Đây là <strong>các cách nhóm khác nhau của cùng một quá trình</strong>. Khi làm bài, nắm chắc năm việc: <strong>thu thập, phân tích, đặc tả, thẩm định, quản lý</strong>, và nhớ rằng chúng <strong>lặp và đan xen</strong>.</p>
+</div>
+
+<!-- ================= PHẦN 4 ================= -->
+<h2 id="p4"><span class="num">4.</span>Thu thập yêu cầu (elicitation)</h2>
+<p>Còn gọi là <strong>khám phá yêu cầu</strong> <span class="en">(requirements discovery)</span>. Kỹ sư phần mềm làm việc với các bên liên quan để tìm hiểu về <strong>lĩnh vực ứng dụng</strong>, các <strong>dịch vụ</strong> hệ thống cần cung cấp, <strong>hiệu năng</strong> cần có, <strong>ràng buộc phần cứng</strong>, các <strong>hệ thống khác</strong> liên quan… Người tham gia có thể là người dùng cuối, quản lý, kỹ sư bảo trì, chuyên gia lĩnh vực, công đoàn…</p>
+
+<h3 id="p4-1"><span class="num">4.1</span>Bốn bước, và vì sao khó</h3>
+<figure>
+  <div class="fig">
+    <svg viewBox="0 55 880 155" role="img" aria-label="Quy trình thu thập và phân tích yêu cầu">
+      <defs><marker id="el" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-head"/></marker></defs>
+      <rect x="20" y="70" width="180" height="64" rx="10" class="d-acc"/><text x="110" y="96" text-anchor="middle" class="d-tb">1 · Khám phá</text><text x="110" y="116" text-anchor="middle" class="d-ts">Requirements discovery</text>
+      <rect x="240" y="70" width="180" height="64" rx="10" class="d-acc"/><text x="330" y="96" text-anchor="middle" class="d-tb">2 · Phân loại, tổ chức</text><text x="330" y="116" text-anchor="middle" class="d-ts">Classification &amp; organisation</text>
+      <rect x="460" y="70" width="180" height="64" rx="10" class="d-acc"/><text x="550" y="96" text-anchor="middle" class="d-tb">3 · Ưu tiên, thương lượng</text><text x="550" y="116" text-anchor="middle" class="d-ts">Prioritisation &amp; negotiation</text>
+      <rect x="680" y="70" width="180" height="64" rx="10" class="d-warm"/><text x="770" y="96" text-anchor="middle" class="d-tb">4 · Đặc tả</text><text x="770" y="116" text-anchor="middle" class="d-ts">Requirements specification</text>
+      <path d="M200,102 L236,102" class="d-line" marker-end="url(#el)"/><path d="M420,102 L456,102" class="d-line" marker-end="url(#el)"/><path d="M640,102 L676,102" class="d-line" marker-end="url(#el)"/>
+      <path d="M770,134 L770,180 L110,180 L110,138" class="d-dash" marker-end="url(#el)"/>
+      <text x="440" y="200" text-anchor="middle" class="d-ts">kết quả đặc tả đi vào vòng xoắn tiếp theo</text>
+    </svg>
+  </div>
+  <figcaption>Quy trình thu thập và phân tích yêu cầu (vẽ lại theo slide; slide vẽ thành vòng tròn).</figcaption>
+</figure>
+<div class="table-wrap"><table>
+  <tr><th>Bước</th><th>Làm gì</th></tr>
+  <tr><td>Khám phá yêu cầu</td><td>Tương tác với các bên liên quan để tìm ra yêu cầu của họ. <strong>Yêu cầu miền ứng dụng</strong> cũng được phát hiện ở bước này.</td></tr>
+  <tr><td>Phân loại và tổ chức</td><td>Gom các yêu cầu liên quan thành những <strong>nhóm</strong> có tổ chức.</td></tr>
+  <tr><td>Ưu tiên và thương lượng</td><td>Xếp độ ưu tiên cho yêu cầu và <strong>giải quyết xung đột</strong> giữa các yêu cầu.</td></tr>
+  <tr><td>Đặc tả yêu cầu</td><td>Ghi yêu cầu thành tài liệu, làm đầu vào cho vòng tiếp theo của hình xoắn ốc.</td></tr>
+</table></div>
+<p><strong>Vì sao thu thập yêu cầu khó?</strong> Slide nêu năm lý do:</p>
+<ol>
+  <li>Các bên liên quan <strong>không biết mình thật sự muốn gì</strong>.</li>
+  <li>Họ diễn đạt yêu cầu bằng <strong>ngôn ngữ của họ</strong> (thuật ngữ nghề nghiệp).</li>
+  <li>Các bên khác nhau có thể có <strong>yêu cầu xung đột nhau</strong>.</li>
+  <li>Yếu tố <strong>tổ chức và chính trị</strong> có thể ảnh hưởng tới yêu cầu.</li>
+  <li>Yêu cầu <strong>thay đổi ngay trong lúc phân tích</strong>: có bên liên quan mới xuất hiện, môi trường kinh doanh thay đổi.</li>
+</ol>
+<div class="exercise sorter" data-cats="Không biết mình muốn gì|Ngôn ngữ riêng|Xung đột|Chính trị, tổ chức|Thay đổi khi đang phân tích">
+  <div class="ex-tag">Thử phân loại</div>
+  <p class="ex-q">Mỗi câu nói trong buổi họp lấy yêu cầu hệ thống đăng ký học phần cho thấy khó khăn nào?</p>
+  <div class="item" data-ans="0"><div class="text">"Cứ làm sao cho nó thông minh, hiện đại là được, các em tự nghĩ thêm."</div><div class="why">Bên liên quan chưa hình dung được mình cần gì cụ thể.</div></div>
+  <div class="item" data-ans="1"><div class="text">"Nhớ xử lý vụ học vượt, học cải thiện, và môn tương đương theo CTĐT cũ nhé."</div><div class="why">Thuật ngữ đào tạo mà người làm phần mềm chưa chắc đã hiểu.</div></div>
+  <div class="item" data-ans="2"><div class="text">Phòng Tài chính muốn khóa đăng ký nếu còn nợ học phí; đoàn thanh niên muốn sinh viên vẫn được đăng ký rồi đóng sau.</div><div class="why">Hai bên liên quan có yêu cầu mâu thuẫn nhau.</div></div>
+  <div class="item" data-ans="3"><div class="text">"Phần báo cáo phải để thầy Phó hiệu trưởng duyệt, mà thầy thì thích kiểu báo cáo của hệ thống cũ."</div><div class="why">Yếu tố quyền lực trong tổ chức chi phối yêu cầu.</div></div>
+  <div class="item" data-ans="4"><div class="text">Đang phân tích được nửa chừng thì trường thông báo sáp nhập thêm một khoa mới với chương trình đào tạo riêng.</div><div class="why">Môi trường thay đổi, xuất hiện bên liên quan mới ngay trong lúc phân tích.</div></div>
+</div>
+<p>Bước <strong>khám phá yêu cầu</strong> là thu thập thông tin về hệ thống cần làm và hệ thống đang có, rồi chắt lọc ra yêu cầu người dùng và yêu cầu hệ thống. Có ba kỹ thuật chính trong slide: phỏng vấn, dân tộc học, và câu chuyện/kịch bản.</p>
+
+<h3 id="p4-2"><span class="num">4.2</span>Phỏng vấn</h3>
+<p>Phỏng vấn chính thức hoặc không chính thức là một phần của hầu hết các quy trình RE. Có hai kiểu:</p>
+<div class="cards c2">
+  <div class="card"><h4>Phỏng vấn đóng</h4><span class="en">Closed interviews</span><p>Dựa trên <strong>danh sách câu hỏi định sẵn</strong>.</p></div>
+  <div class="card"><h4>Phỏng vấn mở</h4><span class="en">Open interviews</span><p><strong>Cùng khám phá</strong> nhiều vấn đề với bên liên quan, không theo kịch bản cố định.</p></div>
+</div>
+<p>Trong thực tế thường <strong>pha trộn</strong> hai kiểu. Để phỏng vấn hiệu quả:</p>
+<ul>
+  <li><strong>Cởi mở</strong>, không mang sẵn định kiến về yêu cầu, sẵn sàng lắng nghe.</li>
+  <li><strong>Gợi chuyện</strong> bằng một câu hỏi mở đầu, một đề xuất yêu cầu, hoặc cùng làm việc trên một bản mẫu. Tức là <strong>đề xuất yêu cầu</strong> để người được hỏi phản hồi, thay vì chỉ hỏi "anh chị muốn gì?".</li>
+</ul>
+<div class="pros-cons">
+  <div class="pro"><h4>Phỏng vấn tốt cho</h4><ul>
+    <li>Hiểu <strong>tổng quan</strong> các bên liên quan làm gì và sẽ tương tác với hệ thống ra sao.</li>
+  </ul></div>
+  <div class="con"><h4>Vấn đề của phỏng vấn</h4><ul>
+    <li>Chuyên gia nghiệp vụ dùng ngôn ngữ mà kỹ sư yêu cầu khó hiểu.</li>
+    <li><strong>Không tốt cho việc hiểu yêu cầu miền ứng dụng</strong>: kỹ sư không hiểu thuật ngữ chuyên ngành; và có những kiến thức chuyên môn <strong>quen thuộc đến mức</strong> người trong nghề khó diễn đạt hoặc nghĩ là không cần nói ra.</li>
+  </ul></div>
+</div>
+
+<h3 id="p4-3"><span class="num">4.3</span>Dân tộc học (ethnography)</h3>
+<p>Một nhà khoa học xã hội dành <strong>khá nhiều thời gian quan sát</strong> và phân tích cách mọi người <strong>thực sự làm việc</strong>.</p>
+<ul>
+  <li>Người được quan sát <strong>không phải giải thích</strong> hay diễn đạt công việc của mình.</li>
+  <li>Quan sát được những yếu tố <strong>xã hội và tổ chức</strong> quan trọng.</li>
+  <li>Các nghiên cứu dân tộc học cho thấy công việc thật thường <strong>phong phú và phức tạp hơn</strong> các mô hình hệ thống đơn giản.</li>
+</ul>
+<p><strong>Dân tộc học tìm ra được hai loại yêu cầu:</strong></p>
+<ol>
+  <li>Yêu cầu xuất phát từ cách người ta <strong>thực sự làm</strong>, chứ không phải cách mà quy trình trên giấy nói họ <em>nên</em> làm.</li>
+  <li>Yêu cầu xuất phát từ <strong>sự phối hợp và để ý</strong> tới công việc của người khác: biết người khác đang làm gì sẽ thay đổi cách ta làm.</li>
+</ol>
+<div class="note story">
+  <span class="tag">Ví dụ</span>
+  <p>Theo quy trình, chuyên viên phòng Đào tạo mở lớp trên hệ thống rồi gửi email cho khoa. Quan sát cả tuần mới thấy: thực ra họ gọi điện cho trợ lý khoa trước để "hỏi nhỏ" lớp nào chắc chắn mở được, vì danh sách giảng viên hay thay đổi phút chót. Phỏng vấn sẽ không ai kể chuyện này, vì họ coi đó là "chuyện vặt" hoặc "làm sai quy trình".</p>
+</div>
+<div class="note trap">
+  <span class="tag">Giới hạn của dân tộc học</span>
+  <p>Dân tộc học hiệu quả để hiểu <strong>quy trình đang có</strong>, nhưng <strong>không tìm ra được tính năng mới</strong> nên thêm vào hệ thống. Ngoài ra, nó nghiên cứu cách làm hiện tại, mà cách làm đó có thể có <strong>lý do lịch sử không còn phù hợp</strong>.</p>
+</div>
+<p><strong>Dân tộc học tập trung</strong> <span class="en">(focused ethnography)</span> được phát triển trong một dự án nghiên cứu quy trình <strong>kiểm soát không lưu</strong>. Nó kết hợp dân tộc học với <strong>làm bản mẫu</strong>: khi làm bản mẫu sẽ nảy ra những câu hỏi chưa trả lời được, và những câu hỏi đó định hướng cho việc quan sát.</p>
+<figure>
+  <div class="fig">
+    <svg viewBox="0 0 880 190" role="img" aria-label="Kết hợp dân tộc học và làm bản mẫu">
+      <defs><marker id="et" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-head"/></marker></defs>
+      <rect x="14" y="20" width="192" height="50" rx="16" class="d-warm"/><text x="110" y="50" text-anchor="middle" class="d-t">Phân tích dân tộc học</text>
+      <rect x="230" y="20" width="170" height="50" rx="16" class="d-warm"/><text x="315" y="50" text-anchor="middle" class="d-t">Họp tổng kết</text>
+      <rect x="440" y="20" width="190" height="50" rx="16" class="d-warm"/><text x="535" y="50" text-anchor="middle" class="d-t">Dân tộc học tập trung</text>
+      <rect x="120" y="120" width="210" height="50" rx="16" class="d-box"/><text x="225" y="150" text-anchor="middle" class="d-t">Phát triển hệ thống chung</text>
+      <rect x="440" y="120" width="190" height="50" rx="16" class="d-acc"/><text x="535" y="150" text-anchor="middle" class="d-t">Làm bản mẫu</text>
+      <rect x="680" y="70" width="180" height="50" rx="16" class="d-acc"/><text x="770" y="100" text-anchor="middle" class="d-tb">Đánh giá bản mẫu</text>
+      <path d="M206,45 L226,45" class="d-line" marker-end="url(#et)"/><path d="M400,45 L436,45" class="d-line" marker-end="url(#et)"/>
+      <path d="M535,70 L535,116" class="d-line" marker-end="url(#et)"/>
+      <path d="M460,120 L360,72" class="d-line" marker-end="url(#et)"/>
+      <path d="M330,145 L436,145" class="d-line" marker-end="url(#et)"/>
+      <path d="M630,45 L700,66" class="d-line" marker-end="url(#et)"/>
+      <path d="M630,145 L700,124" class="d-line" marker-end="url(#et)"/>
+    </svg>
+  </div>
+  <figcaption>Dân tộc học và làm bản mẫu trong phân tích yêu cầu (vẽ lại theo slide). Bản mẫu sinh câu hỏi → họp tổng kết → quan sát tập trung vào câu hỏi đó.</figcaption>
+</figure>
+
+<h3 id="p4-4"><span class="num">4.4</span>Câu chuyện và kịch bản</h3>
+<p><strong>Kịch bản</strong> <span class="en">(scenarios)</span> và <strong>câu chuyện người dùng</strong> <span class="en">(user stories)</span> là những ví dụ đời thực về cách hệ thống được dùng cho một công việc cụ thể. Vì dựa trên tình huống thực tế, các bên liên quan <strong>dễ liên hệ</strong> và góp ý xem câu chuyện có đúng với tình huống của họ không.</p>
+<div class="note story">
+  <span class="tag">Câu chuyện trong slide: chia sẻ ảnh trong lớp học (iLearn)</span>
+  <p>Jack là giáo viên tiểu học ở Ullapool, một làng ở miền bắc Scotland. Thầy cho cả lớp làm dự án về ngành đánh cá ở địa phương: lịch sử, sự phát triển và tác động kinh tế. Học sinh thu thập chuyện kể của người thân, tra kho báo cũ, sưu tầm ảnh cũ về nghề cá. Các em dùng wiki của iLearn để gom chuyện và trang SCRAN (trang tư liệu lịch sử) để xem báo và ảnh. Nhưng Jack cần thêm một trang <strong>chia sẻ ảnh</strong> để học sinh chụp ảnh, bình luận ảnh của nhau, và tải lên bản scan ảnh cũ của gia đình.</p>
+  <p>Jack gửi email cho một nhóm giáo viên tiểu học để hỏi. Hai người cùng gợi ý <strong>KidsTakePics</strong>, một trang chia sẻ ảnh cho phép giáo viên kiểm duyệt nội dung. Vì KidsTakePics không tích hợp với dịch vụ xác thực của iLearn, Jack tạo một tài khoản giáo viên và một tài khoản lớp, rồi dùng dịch vụ cấu hình của iLearn để thêm KidsTakePics vào danh sách dịch vụ của lớp. Khi đăng nhập, học sinh dùng được ngay để tải ảnh từ thiết bị di động và máy tính của lớp.</p>
+</div>
+<p>Đọc câu chuyện này, các bên liên quan (giáo viên, nhà trường) có thể nhận ra ngay những yêu cầu ẩn: cần <strong>kiểm duyệt</strong> nội dung (trẻ em), cần <strong>tích hợp xác thực</strong>, cần <strong>thêm dịch vụ bên ngoài</strong> vào iLearn…</p>
+<p><strong>Kịch bản</strong> là dạng <strong>có cấu trúc</strong> của câu chuyện, gồm năm phần:</p>
+<ol>
+  <li>Mô tả <strong>tình huống ban đầu</strong>;</li>
+  <li>Mô tả <strong>diễn biến bình thường</strong> của các sự kiện;</li>
+  <li>Mô tả <strong>những gì có thể sai</strong>;</li>
+  <li>Thông tin về các <strong>hoạt động đồng thời</strong> khác;</li>
+  <li>Mô tả <strong>trạng thái khi kịch bản kết thúc</strong>.</li>
+</ol>
+<p>Ví dụ trong slide, kịch bản "Tải ảnh lên" của KidsTakePics:</p>
+<div class="scenario">
+  <div><b>Giả định ban đầu</b><span>Một hoặc một nhóm người dùng có một hay nhiều ảnh số cần tải lên trang chia sẻ ảnh. Ảnh lưu trên máy tính bảng hoặc laptop. Họ đã đăng nhập thành công vào KidsTakePics.</span></div>
+  <div><b>Bình thường</b><span>Người dùng chọn "tải ảnh lên", hệ thống yêu cầu chọn ảnh trên máy và chọn tên dự án để lưu ảnh. Người dùng có thể nhập từ khóa cho từng ảnh. Ảnh tải lên được đặt tên bằng cách ghép tên người dùng với tên tệp trên máy. Tải xong, hệ thống tự gửi email cho người kiểm duyệt của dự án đề nghị kiểm tra nội dung mới, và hiện thông báo cho người dùng biết đã gửi.</span></div>
+  <div><b>Điều có thể sai</b><span><ul>
+    <li><strong>Dự án chưa có người kiểm duyệt:</strong> hệ thống tự gửi email cho quản trị nhà trường đề nghị chỉ định người kiểm duyệt; báo người dùng rằng ảnh có thể chậm được hiển thị.</li>
+    <li><strong>Người dùng đã tải ảnh trùng tên trước đó:</strong> hỏi người dùng muốn tải đè, đổi tên hay hủy. Tải đè thì ảnh cũ bị ghi đè; đổi tên thì hệ thống tự thêm số vào tên tệp.</li>
+  </ul></span></div>
+  <div><b>Hoạt động khác</b><span>Người kiểm duyệt có thể đang đăng nhập và duyệt ảnh ngay khi ảnh được tải lên.</span></div>
+  <div><b>Trạng thái kết thúc</b><span>Người dùng vẫn đăng nhập. Ảnh đã được tải lên với trạng thái "chờ kiểm duyệt". Chỉ người kiểm duyệt và người tải lên nhìn thấy ảnh.</span></div>
+</div>
+<div class="note key">
+  <span class="tag">Giá trị lớn nhất của kịch bản</span>
+  <p>Phần <strong>"điều có thể sai"</strong>. Người dùng khi kể chuyện chỉ nghĩ tới đường đi suôn sẻ. Viết kịch bản buộc ta hỏi "nếu… thì sao?", và mỗi câu trả lời là một yêu cầu mới (ở trên: cần cơ chế báo quản trị, cần xử lý trùng tên).</p>
+</div>
+<details class="answer"><summary>Tự luyện: viết kịch bản "Sinh viên đăng ký một lớp học phần" theo đủ 5 phần, rồi mở để so sánh.</summary><div class="ans">
+  <div class="scenario" style="margin:0">
+    <div><b>Giả định ban đầu</b><span>Sinh viên đã đăng nhập; đang trong thời gian đăng ký; sinh viên chưa đăng ký môn này trong học kỳ.</span></div>
+    <div><b>Bình thường</b><span>Sinh viên chọn môn; hệ thống hiện các lớp của môn đó kèm giờ học và số chỗ còn lại. Sinh viên chọn một lớp, bấm "Đăng ký". Hệ thống kiểm tra môn tiên quyết, trùng lịch và giới hạn tín chỉ; nếu đạt thì ghi nhận, tăng sĩ số lớp và hiện thời khóa biểu mới.</span></div>
+    <div><b>Điều có thể sai</b><span><ul>
+      <li>Lớp vừa hết chỗ trong lúc sinh viên đang chọn: báo hết chỗ, gợi ý các lớp khác còn chỗ.</li>
+      <li>Chưa học môn tiên quyết: từ chối, nêu tên môn còn thiếu.</li>
+      <li>Trùng lịch: từ chối, hiện lớp đang bị trùng.</li>
+      <li>Vượt giới hạn tín chỉ: từ chối, hiện số tín chỉ hiện tại và giới hạn.</li>
+      <li>Mất kết nối giữa chừng: đăng ký chưa được xác nhận thì không được tính.</li>
+    </ul></span></div>
+    <div><b>Hoạt động khác</b><span>Nhiều sinh viên cùng đăng ký một lớp; phòng Đào tạo có thể mở thêm lớp hoặc đóng lớp trong lúc đăng ký.</span></div>
+    <div><b>Trạng thái kết thúc</b><span>Sinh viên vẫn đăng nhập. Lớp có trong danh sách đăng ký với trạng thái "đã đăng ký"; sĩ số lớp tăng 1; tổng tín chỉ của sinh viên được cập nhật.</span></div>
+  </div>
+</div></details>
+<div class="exercise sorter" data-cats="Phỏng vấn|Dân tộc học|Kịch bản / câu chuyện">
+  <div class="ex-tag">Chọn kỹ thuật</div>
+  <p class="ex-q">Kỹ thuật nào hợp nhất cho mỗi mục tiêu?</p>
+  <div class="item" data-ans="0"><div class="text">Trong buổi gặp đầu tiên, nắm tổng quan phòng Đào tạo làm những việc gì trong một đợt đăng ký.</div><div class="why">Phỏng vấn tốt cho việc hiểu tổng quan các bên liên quan làm gì.</div></div>
+  <div class="item" data-ans="1"><div class="text">Tìm hiểu vì sao nhân viên tổng đài hỗ trợ không dùng chức năng tra cứu của hệ thống cũ, dù họ nói "vẫn dùng bình thường".</div><div class="why">Cần quan sát cách họ thực sự làm việc, khác với những gì họ kể.</div></div>
+  <div class="item" data-ans="2"><div class="text">Kiểm tra với giảng viên xem luồng "duyệt danh sách lớp rồi gửi cho phòng Đào tạo" đã đúng và đủ các trường hợp chưa.</div><div class="why">Một tình huống cụ thể để giảng viên đọc và góp ý, đặc biệt phần "điều có thể sai".</div></div>
+  <div class="item" data-ans="1"><div class="text">Hiểu cách các kiểm soát viên không lưu phối hợp với nhau khi trực ca.</div><div class="why">Đây chính là bối cảnh ra đời của dân tộc học (tập trung) trong slide: phối hợp, để ý công việc của nhau.</div></div>
+  <div class="item" data-ans="0"><div class="text">Hỏi trưởng phòng Tài chính những loại báo cáo học phí mà phòng cần mỗi tháng.</div><div class="why">Thông tin mà người được hỏi nắm rõ và diễn đạt được; phỏng vấn là đủ.</div></div>
+</div>
+
+<!-- ================= PHẦN 5 ================= -->
+<h2 id="p5"><span class="num">5.</span>Đặc tả yêu cầu</h2>
+<blockquote class="def"><strong>Đặc tả yêu cầu</strong> là quá trình <strong>viết</strong> yêu cầu người dùng và yêu cầu hệ thống ra thành <strong>tài liệu yêu cầu</strong>.</blockquote>
+<ul>
+  <li>Yêu cầu người dùng phải <strong>hiểu được</strong> bởi người dùng cuối và khách hàng không có nền tảng kỹ thuật.</li>
+  <li>Yêu cầu hệ thống chi tiết hơn, có thể chứa thông tin kỹ thuật.</li>
+  <li>Yêu cầu có thể là <strong>một phần của hợp đồng</strong>, nên cần <strong>đầy đủ nhất có thể</strong>.</li>
+</ul>
+
+<h3 id="p5-1"><span class="num">5.1</span>Các cách viết đặc tả yêu cầu hệ thống</h3>
+<div class="table-wrap"><table>
+  <tr><th>Cách viết</th><th>Mô tả</th></tr>
+  <tr><td>Ngôn ngữ tự nhiên <span class="en">(Natural language)</span></td><td>Các câu văn được <strong>đánh số</strong>. Mỗi câu nêu <strong>một</strong> yêu cầu.</td></tr>
+  <tr><td>Ngôn ngữ tự nhiên có cấu trúc <span class="en">(Structured natural language)</span></td><td>Viết bằng ngôn ngữ tự nhiên trên một <strong>mẫu (form/template)</strong> chuẩn. Mỗi trường mô tả một khía cạnh của yêu cầu.</td></tr>
+  <tr><td>Ngôn ngữ mô tả thiết kế <span class="en">(Design description languages)</span></td><td>Dùng ngôn ngữ giống ngôn ngữ lập trình nhưng trừu tượng hơn, mô tả một mô hình vận hành của hệ thống. <strong>Nay ít dùng</strong>, trừ khi đặc tả giao diện.</td></tr>
+  <tr><td>Ký hiệu đồ họa <span class="en">(Graphical notations)</span></td><td>Mô hình đồ họa kèm chú thích; thường dùng <strong>UML use case</strong> và <strong>sequence diagram</strong>.</td></tr>
+  <tr><td>Đặc tả toán học <span class="en">(Mathematical specifications)</span></td><td>Dựa trên khái niệm toán học như máy trạng thái hữu hạn, tập hợp. Giảm mơ hồ, nhưng <strong>đa số khách hàng không hiểu</strong>, nên không kiểm tra được và không muốn nhận nó làm hợp đồng.</td></tr>
+</table></div>
+<p><strong>Yêu cầu và thiết kế.</strong> Về nguyên tắc, yêu cầu nói hệ thống <strong>làm gì</strong> (what), thiết kế nói <strong>làm thế nào</strong> (how). Trong thực tế, hai thứ này <strong>không tách rời</strong> được:</p>
+<ul>
+  <li>Có thể phải thiết kế một kiến trúc để <strong>cấu trúc hóa</strong> các yêu cầu;</li>
+  <li>Hệ thống có thể phải <strong>liên tác với hệ thống khác</strong>, và điều đó sinh ra yêu cầu thiết kế;</li>
+  <li>Việc dùng một kiến trúc cụ thể để đạt yêu cầu phi chức năng có thể chính là một yêu cầu miền ứng dụng;</li>
+  <li>Điều này có thể là hệ quả của một <strong>quy định pháp lý</strong>.</li>
+</ul>
+
+<h3 id="p5-2"><span class="num">5.2</span>Đặc tả bằng ngôn ngữ tự nhiên</h3>
+<p>Yêu cầu được viết thành câu văn, kèm sơ đồ và bảng. Ngôn ngữ tự nhiên được dùng vì nó <strong>giàu diễn đạt, trực quan và phổ quát</strong>: người dùng và khách hàng đều hiểu được.</p>
+<p><strong>Năm nguyên tắc viết yêu cầu:</strong></p>
+<ol>
+  <li>Tự đặt một <strong>định dạng chuẩn</strong> và dùng cho mọi yêu cầu.</li>
+  <li>Dùng từ <strong>nhất quán</strong>: <strong>"shall" (phải)</strong> cho yêu cầu bắt buộc, <strong>"should" (nên)</strong> cho yêu cầu mong muốn.</li>
+  <li>Dùng <strong>định dạng làm nổi bật</strong> phần chính của yêu cầu.</li>
+  <li><strong>Tránh biệt ngữ</strong> máy tính.</li>
+  <li>Kèm <strong>lý do</strong> <span class="en">(rationale)</span>: vì sao yêu cầu này cần thiết.</li>
+</ol>
+<p>Ví dụ trong slide: yêu cầu cho phần mềm <strong>bơm insulin</strong> (thiết bị đeo trên người bệnh nhân tiểu đường, đo đường huyết và tự bơm insulin). Phần trong ngoặc là lý do:</p>
+<div class="spec-form">
+  <div class="head">Yêu cầu của phần mềm bơm insulin</div>
+  <dl>
+    <dt>3.2</dt><dd>Hệ thống <strong>phải</strong> đo đường huyết và bơm insulin, nếu cần, <strong>mỗi 10 phút</strong>. <em>(Đường huyết thay đổi khá chậm nên đo thường xuyên hơn là không cần thiết; đo thưa hơn có thể để đường huyết lên cao không cần thiết.)</em></dd>
+    <dt>3.6</dt><dd>Hệ thống <strong>phải</strong> chạy một thủ tục <strong>tự kiểm tra mỗi phút</strong>, với các điều kiện kiểm tra và hành động tương ứng được định nghĩa trong Bảng 1. <em>(Thủ tục tự kiểm tra có thể phát hiện lỗi phần cứng, phần mềm và cảnh báo người dùng rằng có thể không vận hành bình thường được.)</em></dd>
+  </dl>
+</div>
+<p><strong>Ba vấn đề của ngôn ngữ tự nhiên:</strong></p>
+<div class="cards c3">
+  <div class="card"><h4>Thiếu rõ ràng</h4><span class="en">Lack of clarity</span><p>Khó viết chính xác mà không làm tài liệu khó đọc.</p></div>
+  <div class="card"><h4>Lẫn lộn yêu cầu</h4><span class="en">Requirements confusion</span><p>Yêu cầu chức năng và phi chức năng hay bị <strong>trộn lẫn</strong>.</p></div>
+  <div class="card"><h4>Gộp yêu cầu</h4><span class="en">Requirements amalgamation</span><p>Nhiều yêu cầu khác nhau bị <strong>viết chung</strong> trong một câu.</p></div>
+</div>
+<div class="exercise sorter" data-cats="Mơ hồ|Không kiểm chứng được|Gộp nhiều yêu cầu|Lẫn chức năng và phi chức năng">
+  <div class="ex-tag">Bắt lỗi yêu cầu</div>
+  <p class="ex-q">Mỗi câu yêu cầu dưới đây mắc lỗi chính nào?</p>
+  <div class="item" data-ans="2"><div class="text">Hệ thống phải cho phép sinh viên đăng ký và hủy môn, xem thời khóa biểu, và in hóa đơn học phí.</div><div class="why">Bốn yêu cầu trong một câu: không đánh số, đánh giá, thay đổi riêng được. Nên tách thành bốn câu.</div></div>
+  <div class="item" data-ans="1"><div class="text">Giao diện hệ thống phải thân thiện với người dùng.</div><div class="why">Đây là mục tiêu (goal), chưa có thước đo. Cần viết lại, ví dụ theo thời gian đào tạo hoặc số lỗi mỗi giờ.</div></div>
+  <div class="item" data-ans="0"><div class="text">Hệ thống hiển thị danh sách lớp của khoa.</div><div class="why">"Của khoa" là khoa của sinh viên đang đăng nhập hay khoa mở lớp? Hai cách hiểu, giống chữ "tìm kiếm" của Mentcare.</div></div>
+  <div class="item" data-ans="3"><div class="text">Sinh viên bấm "Đăng ký" để đăng ký môn, và hệ thống phải xử lý trong 2 giây kể cả khi có 20.000 người dùng.</div><div class="why">Một chức năng (đăng ký) và một ràng buộc hiệu năng bị viết chung, nên tách riêng.</div></div>
+  <div class="item" data-ans="1"><div class="text">Hệ thống phải hoạt động ổn định trong đợt đăng ký.</div><div class="why">"Ổn định" không có thước đo. Nên dùng độ sẵn sàng hoặc thời gian ngừng tối đa.</div></div>
+  <div class="item" data-ans="0"><div class="text">Sinh viên được đăng ký các môn của học kỳ tới.</div><div class="why">"Học kỳ tới" tính theo lúc nào? Có gồm học kỳ hè không? Các cách hiểu khác nhau dẫn tới cách làm khác nhau.</div></div>
+</div>
+
+<h3 id="p5-3"><span class="num">5.3</span>Đặc tả có cấu trúc và đặc tả dạng bảng</h3>
+<p><strong>Đặc tả có cấu trúc</strong> <span class="en">(structured specification)</span>: người viết bị hạn chế sự tự do, yêu cầu được viết theo một cách chuẩn. Cách này <strong>hợp với hệ thống điều khiển nhúng</strong>, nhưng đôi khi <strong>quá cứng nhắc</strong> cho yêu cầu của hệ thống nghiệp vụ.</p>
+<p>Một <strong>mẫu (form)</strong> đặc tả thường gồm: định nghĩa chức năng hay thực thể; mô tả đầu vào và nguồn của chúng; mô tả đầu ra và nơi chúng đi tới; thông tin cần cho việc tính toán; mô tả hành động; tiền và hậu điều kiện (nếu có); tác dụng phụ (nếu có).</p>
+<div class="spec-form">
+  <div class="head">Bơm insulin / Phần mềm điều khiển / SRS / 3.3.2</div>
+  <dl>
+    <dt>Chức năng<span class="en">Function</span></dt><dd>Tính liều insulin: mức đường huyết an toàn.</dd>
+    <dt>Mô tả<span class="en">Description</span></dt><dd>Tính liều insulin cần bơm khi mức đường huyết đo được đang ở vùng an toàn, từ 3 đến 7 đơn vị.</dd>
+    <dt>Đầu vào<span class="en">Inputs</span></dt><dd>Số đo đường huyết hiện tại (r2); hai số đo trước đó (r0 và r1).</dd>
+    <dt>Nguồn<span class="en">Source</span></dt><dd>Số đo hiện tại lấy từ cảm biến. Các số đo khác lấy từ bộ nhớ.</dd>
+    <dt>Đầu ra<span class="en">Outputs</span></dt><dd>CompDose: liều insulin cần bơm.</dd>
+    <dt>Đích<span class="en">Destination</span></dt><dd>Vòng điều khiển chính.</dd>
+    <dt>Hành động<span class="en">Action</span></dt><dd>CompDose bằng 0 nếu đường huyết ổn định hoặc đang giảm, hoặc nếu đang tăng nhưng tốc độ tăng đang giảm. Nếu đường huyết đang tăng và tốc độ tăng cũng tăng, CompDose bằng hiệu giữa mức hiện tại và mức trước đó chia 4, rồi làm tròn. Nếu kết quả làm tròn bằng 0 thì CompDose đặt bằng liều tối thiểu có thể bơm.</dd>
+    <dt>Yêu cầu<span class="en">Requirements</span></dt><dd>Hai số đo trước đó, để tính được tốc độ thay đổi của đường huyết.</dd>
+    <dt>Tiền điều kiện<span class="en">Pre-condition</span></dt><dd>Bình chứa insulin còn ít nhất bằng liều đơn tối đa cho phép.</dd>
+    <dt>Hậu điều kiện<span class="en">Post-condition</span></dt><dd>r0 được thay bằng r1, rồi r1 được thay bằng r2.</dd>
+    <dt>Tác dụng phụ<span class="en">Side effects</span></dt><dd>Không có.</dd>
+  </dl>
+</div>
+<p><strong>Đặc tả dạng bảng</strong> <span class="en">(tabular specification)</span> dùng để bổ sung cho ngôn ngữ tự nhiên, đặc biệt hữu ích khi phải định nghĩa <strong>nhiều hướng hành động khác nhau</strong>. Hành động "tính liều" ở trên được viết lại thành bảng như sau (r0, r1, r2 là ba lần đo liên tiếp, r2 mới nhất):</p>
+<div class="sim" id="insulin">
+  <div class="ex-tag">Chạy thử bảng đặc tả</div>
+  <p style="margin:.3rem 0 .6rem">Nhập ba số đo, bảng sẽ tô sáng dòng điều kiện khớp và tính CompDose.</p>
+  <div>
+    <label class="field">r0 <input type="number" id="ins-r0" value="4" step="0.5"></label>
+    <label class="field">r1 <input type="number" id="ins-r1" value="5" step="0.5"></label>
+    <label class="field">r2 <input type="number" id="ins-r2" value="6.5" step="0.5"></label>
+    <label class="field">MinimumDose <input type="number" id="ins-min" value="1" step="1"></label>
+  </div>
+  <div class="table-wrap" style="margin:.6rem 0"><table id="ins-table">
+    <tr><th>Điều kiện</th><th>Hành động</th></tr>
+    <tr><td>Đường huyết đang giảm (r2 &lt; r1)</td><td>CompDose = 0</td></tr>
+    <tr><td>Đường huyết ổn định (r2 = r1)</td><td>CompDose = 0</td></tr>
+    <tr><td>Đường huyết tăng, tốc độ tăng giảm dần ((r2 − r1) &lt; (r1 − r0))</td><td>CompDose = 0</td></tr>
+    <tr><td>Đường huyết tăng, tốc độ tăng ổn định hoặc tăng ((r2 − r1) ≥ (r1 − r0))</td><td>CompDose = round((r2 − r1) / 4); nếu kết quả làm tròn = 0 thì CompDose = MinimumDose</td></tr>
+  </table></div>
+  <div class="verdict" id="ins-out"></div>
+</div>
+<div class="note key">
+  <span class="tag">Vì sao dùng bảng ở đây?</span>
+  <p>Đọc đoạn "Hành động" bằng văn xuôi ở trên rất dễ sót trường hợp. Bảng buộc người viết liệt kê <strong>từng điều kiện</strong> một cách rời nhau, và người đọc kiểm tra được ngay: đã phủ hết mọi trường hợp chưa? Có hai dòng nào chồng lên nhau không? Thử nhập vài bộ số ở trên để thấy mỗi bộ chỉ khớp đúng một dòng.</p>
+</div>
+
+<h3 id="p5-4"><span class="num">5.4</span>Use case</h3>
+<ul>
+  <li>Use case là một dạng <strong>kịch bản</strong>, có trong <strong>UML</strong>.</li>
+  <li>Use case xác định các <strong>tác nhân</strong> <span class="en">(actors)</span> tham gia tương tác và mô tả bản thân tương tác đó.</li>
+  <li>Tập use case nên mô tả <strong>mọi tương tác có thể</strong> với hệ thống.</li>
+  <li>Gồm mô hình đồ họa ở mức cao, bổ sung bằng mô tả chi tiết dạng bảng.</li>
+  <li>Có thể dùng <strong>sequence diagram</strong> của UML để chi tiết hóa use case, cho thấy trình tự xử lý sự kiện trong hệ thống.</li>
+</ul>
+<figure>
+  <div class="fig">
+    <svg viewBox="0 0 880 340" role="img" aria-label="Sơ đồ use case của hệ thống Mentcare">
+      <g class="d-line" style="stroke:var(--ink-2)">
+        <!-- Lễ tân -->
+        <circle cx="70" cy="52" r="11" fill="none"/><path d="M70,63 L70,95 M50,74 L90,74 M70,95 L55,118 M70,95 L85,118"/>
+        <!-- Y tá -->
+        <circle cx="70" cy="212" r="11" fill="none"/><path d="M70,223 L70,255 M50,234 L90,234 M70,255 L55,278 M70,255 L85,278"/>
+        <!-- Quản lý -->
+        <circle cx="810" cy="52" r="11" fill="none"/><path d="M810,63 L810,95 M790,74 L830,74 M810,95 L795,118 M810,95 L825,118"/>
+        <!-- Bác sĩ -->
+        <circle cx="810" cy="212" r="11" fill="none"/><path d="M810,223 L810,255 M790,234 L830,234 M810,255 L795,278 M810,255 L825,278"/>
+        <!-- Liên kết -->
+        <path d="M92,74 L240,50"/><path d="M92,80 L240,125"/>
+        <path d="M92,234 L240,205"/><path d="M92,240 L240,280"/>
+        <path d="M788,70 L420,125"/><path d="M788,60 L680,50"/><path d="M788,80 L680,140"/>
+        <path d="M788,228 L420,205"/><path d="M788,240 L420,280"/><path d="M788,250 L680,300"/><path d="M795,205 L680,145"/>
+      </g>
+      <text x="70" y="138" text-anchor="middle" class="d-tb">Lễ tân</text>
+      <text x="70" y="298" text-anchor="middle" class="d-tb">Y tá</text>
+      <text x="810" y="138" text-anchor="middle" class="d-tb">Quản lý</text>
+      <text x="810" y="298" text-anchor="middle" class="d-tb">Bác sĩ</text>
+      <ellipse cx="330" cy="50" rx="90" ry="24" class="d-acc"/><text x="330" y="55" text-anchor="middle" class="d-t">Đăng ký bệnh nhân</text>
+      <ellipse cx="330" cy="125" rx="90" ry="24" class="d-acc"/><text x="330" y="130" text-anchor="middle" class="d-t">Xem thông tin cá nhân</text>
+      <ellipse cx="330" cy="205" rx="90" ry="24" class="d-acc"/><text x="330" y="210" text-anchor="middle" class="d-t">Xem hồ sơ</text>
+      <ellipse cx="330" cy="280" rx="90" ry="24" class="d-acc"/><text x="330" y="285" text-anchor="middle" class="d-t">Sửa hồ sơ</text>
+      <ellipse cx="590" cy="50" rx="90" ry="24" class="d-acc"/><text x="590" y="55" text-anchor="middle" class="d-t">Xuất thống kê</text>
+      <ellipse cx="590" cy="140" rx="90" ry="24" class="d-acc"/><text x="590" y="145" text-anchor="middle" class="d-t">Tạo báo cáo</text>
+      <ellipse cx="590" cy="300" rx="90" ry="24" class="d-acc"/><text x="590" y="305" text-anchor="middle" class="d-t">Thiết lập buổi khám</text>
+    </svg>
+  </div>
+  <figcaption>Use case của hệ thống Mentcare (vẽ lại theo slide). Hình người: tác nhân. Hình elip: use case. Đường nối: tác nhân tham gia use case.</figcaption>
+</figure>
+<div class="exercise quiz" data-answer="b">
+  <div class="ex-tag">Đọc sơ đồ</div>
+  <p class="ex-q">Theo sơ đồ use case trên, câu nào đúng?</p>
+  <div class="opts">
+    <button class="opt" data-opt="a" data-why="Y tá chỉ nối với 'Xem hồ sơ' và 'Sửa hồ sơ'.">Y tá có thể thiết lập buổi khám.</button>
+    <button class="opt" data-opt="b">Bác sĩ và y tá đều tham gia use case "Sửa hồ sơ".</button>
+    <button class="opt" data-opt="c" data-why="Lễ tân nối với 'Đăng ký bệnh nhân' và 'Xem thông tin cá nhân', không nối với 'Tạo báo cáo'.">Lễ tân có thể tạo báo cáo.</button>
+    <button class="opt" data-opt="d" data-why="Quản lý không nối với 'Xem hồ sơ'; quản lý chỉ xem thông tin cá nhân, xuất thống kê, tạo báo cáo.">Quản lý có thể xem hồ sơ bệnh án.</button>
+  </div>
+  <div class="explain" hidden>Cả bác sĩ và y tá đều có đường nối tới "Sửa hồ sơ". Để ý: sơ đồ use case cũng là cách diễn đạt yêu cầu về <em>quyền</em>: ai được làm gì, và quan trọng không kém, ai <em>không</em> được làm gì (quản lý không xem được hồ sơ bệnh án).</div>
+</div>
+
+<h3 id="p5-5"><span class="num">5.5</span>Tài liệu yêu cầu phần mềm</h3>
+<ul>
+  <li>Là <strong>tuyên bố chính thức</strong> về những gì nhà phát triển phải làm.</li>
+  <li>Gồm cả định nghĩa <strong>yêu cầu người dùng</strong> lẫn đặc tả <strong>yêu cầu hệ thống</strong>.</li>
+  <li><strong>KHÔNG phải tài liệu thiết kế.</strong> Trong chừng mực có thể, nó nói hệ thống <strong>làm gì (WHAT)</strong>, không nói <strong>làm thế nào (HOW)</strong>.</li>
+</ul>
+<p><strong>Ai dùng tài liệu yêu cầu, dùng để làm gì:</strong></p>
+<div class="table-wrap"><table>
+  <tr><th>Người dùng tài liệu</th><th>Dùng để</th></tr>
+  <tr><td>Khách hàng</td><td>Đặc tả yêu cầu và đọc lại để kiểm tra nó đáp ứng nhu cầu của mình; đặc tả các thay đổi cho yêu cầu.</td></tr>
+  <tr><td>Nhà quản lý</td><td>Lập hồ sơ dự thầu và lập kế hoạch cho quá trình phát triển.</td></tr>
+  <tr><td>Kỹ sư hệ thống</td><td>Hiểu hệ thống cần phát triển là gì.</td></tr>
+  <tr><td>Kỹ sư kiểm thử</td><td>Xây dựng các bài kiểm thử thẩm định hệ thống.</td></tr>
+  <tr><td>Kỹ sư bảo trì</td><td>Hiểu hệ thống và quan hệ giữa các phần của nó.</td></tr>
+</table></div>
+<p><strong>Mức chi tiết thay đổi</strong> tùy loại hệ thống và cách phát triển. Hệ thống làm tăng dần thường có tài liệu yêu cầu ít chi tiết hơn. Có những chuẩn cho tài liệu yêu cầu (như chuẩn <strong>IEEE</strong>), chủ yếu dùng cho các dự án kỹ thuật hệ thống lớn.</p>
+<p><strong>Cấu trúc một tài liệu yêu cầu</strong> (theo slide):</p>
+<div class="table-wrap"><table>
+  <tr><th>Chương</th><th>Nội dung</th></tr>
+  <tr><td>Lời nói đầu <span class="en">(Preface)</span></td><td>Đối tượng đọc; lịch sử phiên bản, lý do tạo phiên bản mới và tóm tắt thay đổi.</td></tr>
+  <tr><td>Giới thiệu <span class="en">(Introduction)</span></td><td>Vì sao cần hệ thống; tóm tắt chức năng, cách nó làm việc với hệ thống khác; nó phục vụ mục tiêu kinh doanh của tổ chức ra sao.</td></tr>
+  <tr><td>Bảng thuật ngữ <span class="en">(Glossary)</span></td><td>Định nghĩa thuật ngữ kỹ thuật; không giả định người đọc có chuyên môn.</td></tr>
+  <tr><td>Định nghĩa yêu cầu người dùng</td><td>Các dịch vụ cho người dùng và yêu cầu phi chức năng; viết bằng cách khách hàng hiểu được; các chuẩn sản phẩm và quy trình phải tuân theo.</td></tr>
+  <tr><td>Kiến trúc hệ thống</td><td>Tổng quan kiến trúc dự kiến, phân bố chức năng vào các module; đánh dấu các thành phần tái sử dụng.</td></tr>
+  <tr><td>Đặc tả yêu cầu hệ thống</td><td>Yêu cầu chức năng và phi chức năng ở mức chi tiết; có thể định nghĩa giao diện với hệ thống khác.</td></tr>
+  <tr><td>Mô hình hệ thống</td><td>Mô hình đồ họa thể hiện quan hệ giữa các thành phần, và giữa hệ thống với môi trường (mô hình đối tượng, luồng dữ liệu, dữ liệu ngữ nghĩa).</td></tr>
+  <tr><td>Tiến hóa hệ thống</td><td>Các giả định nền tảng và những thay đổi dự kiến (phần cứng, nhu cầu người dùng…). Giúp người thiết kế tránh những quyết định cản trở thay đổi sau này.</td></tr>
+  <tr><td>Phụ lục</td><td>Thông tin chi tiết riêng cho ứng dụng: mô tả phần cứng (cấu hình tối thiểu, tối ưu), mô tả CSDL (tổ chức logic dữ liệu và quan hệ).</td></tr>
+  <tr><td>Chỉ mục <span class="en">(Index)</span></td><td>Chỉ mục chữ cái, chỉ mục sơ đồ, chỉ mục chức năng…</td></tr>
+</table></div>
+<div class="note link">
+  <span class="tag">Nối lại với các buổi trước</span>
+  <p>Chương "Tiến hóa hệ thống" chính là cách kỹ nghệ yêu cầu <strong>dự liệu thay đổi</strong> (Buổi 2) và hỗ trợ <strong>khả năng bảo trì</strong> (Buổi 1): ghi trước những gì có thể đổi để thiết kế chừa chỗ cho chúng.</p>
+</div>
+
+<!-- ================= PHẦN 6 ================= -->
+<h2 id="p6"><span class="num">6.</span>Thẩm định yêu cầu</h2>
+<p><strong>Thẩm định yêu cầu</strong> nhằm chứng tỏ các yêu cầu định nghĩa đúng <strong>hệ thống mà khách hàng thật sự muốn</strong>. Việc này rất quan trọng vì lỗi yêu cầu rất đắt: <strong>sửa một lỗi yêu cầu sau khi bàn giao có thể tốn gấp 100 lần sửa một lỗi lập trình</strong>.</p>
+<p>Năm tiêu chí kiểm tra yêu cầu:</p>
+<div class="table-wrap"><table>
+  <tr><th>Tiêu chí</th><th>Câu hỏi kiểm tra</th></tr>
+  <tr><td>Hợp lệ <span class="en">(Validity)</span></td><td>Hệ thống có cung cấp những chức năng hỗ trợ tốt nhất cho nhu cầu của khách hàng không?</td></tr>
+  <tr><td>Nhất quán <span class="en">(Consistency)</span></td><td>Có yêu cầu nào xung đột nhau không?</td></tr>
+  <tr><td>Đầy đủ <span class="en">(Completeness)</span></td><td>Đã có đủ mọi chức năng khách hàng cần chưa?</td></tr>
+  <tr><td>Hiện thực <span class="en">(Realism)</span></td><td>Có hiện thực được với ngân sách và công nghệ hiện có không?</td></tr>
+  <tr><td>Kiểm chứng được <span class="en">(Verifiability)</span></td><td>Có kiểm tra được yêu cầu đã đạt hay chưa không?</td></tr>
+</table></div>
+<div class="exercise sorter" data-cats="Hợp lệ|Nhất quán|Đầy đủ|Hiện thực|Kiểm chứng được">
+  <div class="ex-tag">Review tài liệu yêu cầu</div>
+  <p class="ex-q">Mỗi phát hiện khi review tài liệu yêu cầu hệ thống đăng ký học phần vi phạm tiêu chí nào?</p>
+  <div class="item" data-ans="1"><div class="text">YC 4.2 ghi "tối đa 25 tín chỉ mỗi học kỳ", còn YC 7.1 cho sinh viên giỏi "đăng ký 30 tín chỉ" mà không nói gì thêm.</div><div class="why">Hai yêu cầu mâu thuẫn nhau.</div></div>
+  <div class="item" data-ans="2"><div class="text">Tài liệu không có yêu cầu nào nói về đăng ký học lại môn đã rớt.</div><div class="why">Thiếu một chức năng khách hàng cần.</div></div>
+  <div class="item" data-ans="3"><div class="text">"Hệ thống dự đoán chính xác 100% các môn sinh viên sẽ rớt để cảnh báo trước", với ngân sách 3 tháng làm.</div><div class="why">Không làm được với công nghệ và ngân sách có thật.</div></div>
+  <div class="item" data-ans="4"><div class="text">"Hệ thống phải có giao diện hiện đại, bắt mắt."</div><div class="why">Không kiểm tra khách quan được.</div></div>
+  <div class="item" data-ans="0"><div class="text">Tài liệu có cả một chương về chat video giữa sinh viên và giảng viên, trong khi trường chỉ cần hệ thống đăng ký môn.</div><div class="why">Chức năng không phục vụ nhu cầu thật của khách hàng.</div></div>
+</div>
+<p><strong>Ba kỹ thuật thẩm định yêu cầu:</strong></p>
+<div class="cards c3">
+  <div class="card"><h4>Review yêu cầu</h4><span class="en">Requirements reviews</span><p>Phân tích thủ công, có hệ thống các yêu cầu.</p></div>
+  <div class="card"><h4>Làm bản mẫu</h4><span class="en">Prototyping</span><p>Dùng một mô hình chạy được của hệ thống để kiểm tra yêu cầu (đã học ở Buổi 2).</p></div>
+  <div class="card"><h4>Sinh test case</h4><span class="en">Test-case generation</span><p>Viết test cho từng yêu cầu để kiểm tra yêu cầu có <strong>kiểm thử được</strong> không. Không viết được test thì yêu cầu có vấn đề.</p></div>
+</div>
+<p><strong>Về review yêu cầu:</strong> nên review <strong>thường xuyên</strong> trong lúc đang xây dựng yêu cầu; có cả người của <strong>khách hàng lẫn nhà thầu</strong>; có thể chính thức (với tài liệu hoàn chỉnh) hoặc không chính thức. Giao tiếp tốt giữa nhà phát triển, khách hàng và người dùng giúp giải quyết vấn đề <strong>từ sớm</strong>.</p>
+<p>Khi review, kiểm tra từng yêu cầu theo bốn câu:</p>
+<div class="cards c2">
+  <div class="card"><h4>Kiểm chứng được</h4><span class="en">Verifiability</span><p>Yêu cầu có kiểm thử được một cách thực tế không?</p></div>
+  <div class="card"><h4>Dễ hiểu</h4><span class="en">Comprehensibility</span><p>Yêu cầu có được hiểu đúng không?</p></div>
+  <div class="card"><h4>Truy vết được</h4><span class="en">Traceability</span><p>Có nêu rõ <strong>nguồn gốc</strong> của yêu cầu không (ai, tài liệu nào yêu cầu)?</p></div>
+  <div class="card"><h4>Dễ thích ứng</h4><span class="en">Adaptability</span><p>Có thể thay đổi yêu cầu này mà không ảnh hưởng lớn tới các yêu cầu khác không?</p></div>
+</div>
+<div class="note trap">
+  <span class="tag">Dễ nhầm: hai danh sách kiểm tra</span>
+  <p><strong>Năm tiêu chí</strong> (hợp lệ, nhất quán, đầy đủ, hiện thực, kiểm chứng được) là câu hỏi cho <strong>cả bộ yêu cầu</strong>. <strong>Bốn câu review</strong> (kiểm chứng được, dễ hiểu, truy vết được, dễ thích ứng) là câu hỏi cho <strong>từng yêu cầu</strong> khi review. "Kiểm chứng được" xuất hiện ở cả hai danh sách.</p>
+</div>
+
+<!-- ================= PHẦN 7 ================= -->
+<h2 id="p7"><span class="num">7.</span>Thay đổi yêu cầu</h2>
+
+<h3 id="p7-1"><span class="num">7.1</span>Vì sao yêu cầu luôn thay đổi?</h3>
+<div class="cards">
+  <div class="card"><h4>Môi trường thay đổi sau khi cài đặt</h4><p>Môi trường kinh doanh và kỹ thuật của hệ thống <strong>luôn thay đổi</strong>: phần cứng mới, phải kết nối với hệ thống khác, ưu tiên kinh doanh đổi (nên hệ thống phải hỗ trợ khác đi), luật và quy định mới mà hệ thống buộc phải tuân theo.</p></div>
+  <div class="card"><h4>Người trả tiền và người dùng hiếm khi là một</h4><p>Khách hàng đặt yêu cầu dựa trên ràng buộc tổ chức và ngân sách. Những yêu cầu này có thể <strong>xung đột với yêu cầu của người dùng cuối</strong>, và sau khi bàn giao có thể phải bổ sung tính năng để hỗ trợ người dùng thì hệ thống mới đạt mục tiêu.</p></div>
+  <div class="card"><h4>Cộng đồng người dùng đa dạng</h4><p>Hệ thống lớn có nhiều nhóm người dùng với yêu cầu, ưu tiên khác nhau, có khi mâu thuẫn. Yêu cầu cuối cùng <strong>luôn là thỏa hiệp</strong>; dùng một thời gian mới phát hiện ra cần cân bằng lại mức hỗ trợ cho từng nhóm.</p></div>
+</div>
+<figure>
+  <div class="fig">
+    <svg viewBox="0 0 880 210" role="img" aria-label="Tiến hóa yêu cầu theo thời gian">
+      <defs><marker id="ev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-head"/></marker></defs>
+      <rect x="100" y="14" width="200" height="56" rx="6" class="d-blue"/><text x="200" y="38" text-anchor="middle" class="d-t">Hiểu biết ban đầu</text><text x="200" y="57" text-anchor="middle" class="d-t">về vấn đề</text>
+      <rect x="100" y="104" width="200" height="46" rx="6" class="d-acc"/><text x="200" y="132" text-anchor="middle" class="d-t">Yêu cầu ban đầu</text>
+      <rect x="560" y="14" width="200" height="56" rx="6" class="d-blue"/><text x="660" y="38" text-anchor="middle" class="d-t">Hiểu biết đã thay đổi</text><text x="660" y="57" text-anchor="middle" class="d-t">về vấn đề</text>
+      <rect x="560" y="104" width="200" height="46" rx="6" class="d-warm"/><text x="660" y="132" text-anchor="middle" class="d-tb">Yêu cầu đã thay đổi</text>
+      <path d="M200,70 L200,100" class="d-line" marker-end="url(#ev)"/>
+      <path d="M660,70 L660,100" class="d-line" marker-end="url(#ev)"/>
+      <path d="M300,127 L520,127 L520,42 L556,42" class="d-line" marker-end="url(#ev)"/>
+      <path d="M60,185 L840,185" class="d-line" marker-end="url(#ev)"/><text x="840" y="203" text-anchor="end" class="d-ts">Thời gian</text>
+    </svg>
+  </div>
+  <figcaption>Tiến hóa yêu cầu (vẽ lại theo slide): dùng yêu cầu ban đầu một thời gian, hiểu biết về vấn đề thay đổi, dẫn tới yêu cầu mới.</figcaption>
+</figure>
+
+<h3 id="p7-2"><span class="num">7.2</span>Quản lý yêu cầu</h3>
+<blockquote class="def"><strong>Quản lý yêu cầu</strong> <span class="en">(requirements management)</span> là quá trình quản lý các yêu cầu thay đổi, trong suốt quá trình kỹ nghệ yêu cầu và phát triển hệ thống.</blockquote>
+<ul>
+  <li>Yêu cầu mới xuất hiện cả trong lúc phát triển lẫn sau khi hệ thống đã được dùng.</li>
+  <li>Phải <strong>theo dõi từng yêu cầu</strong> và <strong>duy trì liên kết</strong> giữa các yêu cầu phụ thuộc nhau, để <strong>đánh giá được tác động</strong> khi một yêu cầu thay đổi.</li>
+  <li>Phải có một <strong>quy trình chính thức</strong> để đề xuất thay đổi và liên kết đề xuất với yêu cầu.</li>
+</ul>
+<p><strong>Lập kế hoạch quản lý yêu cầu</strong> xác định mức độ chi tiết cần có, gồm bốn quyết định:</p>
+<div class="cards c2">
+  <div class="card"><h4>Định danh yêu cầu</h4><span class="en">Requirements identification</span><p>Mỗi yêu cầu có <strong>mã định danh duy nhất</strong> để tham chiếu chéo với yêu cầu khác.</p></div>
+  <div class="card"><h4>Quy trình quản lý thay đổi</h4><span class="en">Change management process</span><p>Các hoạt động đánh giá tác động và chi phí của thay đổi (mục 7.3).</p></div>
+  <div class="card"><h4>Chính sách truy vết</h4><span class="en">Traceability policies</span><p>Quy định những quan hệ nào cần ghi lại: giữa các yêu cầu với nhau, và giữa yêu cầu với thiết kế.</p></div>
+  <div class="card"><h4>Công cụ hỗ trợ</h4><span class="en">Tool support</span><p>Từ hệ thống quản lý yêu cầu chuyên dụng tới bảng tính và cơ sở dữ liệu đơn giản.</p></div>
+</div>
+
+<h3 id="p7-3"><span class="num">7.3</span>Quản lý thay đổi yêu cầu và truy vết</h3>
+<figure>
+  <div class="fig">
+    <svg viewBox="0 0 880 130" role="img" aria-label="Quy trình quản lý thay đổi yêu cầu">
+      <defs><marker id="cm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-head"/></marker></defs>
+      <text x="20" y="52" class="d-ts">Vấn đề</text><text x="20" y="68" class="d-ts">được nêu ra</text>
+      <path d="M20,78 L106,78" class="d-line" marker-end="url(#cm)"/>
+      <rect x="110" y="48" width="200" height="60" rx="6" class="d-acc"/><text x="210" y="73" text-anchor="middle" class="d-t">Phân tích vấn đề,</text><text x="210" y="92" text-anchor="middle" class="d-t">đặc tả thay đổi</text>
+      <rect x="350" y="48" width="190" height="60" rx="6" class="d-acc"/><text x="445" y="73" text-anchor="middle" class="d-t">Phân tích thay đổi,</text><text x="445" y="92" text-anchor="middle" class="d-t">ước tính chi phí</text>
+      <rect x="580" y="48" width="170" height="60" rx="6" class="d-acc"/><text x="665" y="73" text-anchor="middle" class="d-t">Hiện thực</text><text x="665" y="92" text-anchor="middle" class="d-t">thay đổi</text>
+      <path d="M310,78 L346,78" class="d-line" marker-end="url(#cm)"/><path d="M540,78 L576,78" class="d-line" marker-end="url(#cm)"/>
+      <path d="M750,78 L860,78" class="d-line" marker-end="url(#cm)"/>
+      <text x="770" y="52" class="d-ts">Yêu cầu</text><text x="770" y="68" class="d-ts">đã sửa đổi</text>
+      <text x="445" y="30" text-anchor="middle" class="d-ts">dùng thông tin truy vết → quyết định có làm hay không</text>
+    </svg>
+  </div>
+  <figcaption>Quản lý thay đổi yêu cầu (vẽ lại theo slide).</figcaption>
+</figure>
+<div class="table-wrap"><table>
+  <tr><th>Giai đoạn</th><th>Làm gì</th></tr>
+  <tr><td>Phân tích vấn đề và đặc tả thay đổi</td><td>Phân tích vấn đề hay đề xuất thay đổi để kiểm tra nó có hợp lệ không. Kết quả gửi lại người đề xuất; họ có thể đưa ra đề xuất cụ thể hơn, hoặc rút lại.</td></tr>
+  <tr><td>Phân tích thay đổi và ước tính chi phí</td><td>Đánh giá tác động của thay đổi bằng <strong>thông tin truy vết</strong> và hiểu biết chung về yêu cầu hệ thống. Xong bước này mới <strong>quyết định có thực hiện thay đổi hay không</strong>.</td></tr>
+  <tr><td>Hiện thực thay đổi</td><td>Sửa tài liệu yêu cầu, và nếu cần thì sửa cả thiết kế và hiện thực. Tốt nhất là tài liệu được tổ chức sao cho dễ sửa.</td></tr>
+</table></div>
+<p>Bước giữa phụ thuộc hoàn toàn vào <strong>truy vết</strong>. Thử xem nó hoạt động thế nào: mỗi yêu cầu có mã định danh và được liên kết với yêu cầu, thiết kế, test case phụ thuộc vào nó. Chọn một đề xuất thay đổi để thấy những gì bị ảnh hưởng:</p>
+<div class="sim" id="trace">
+  <div class="ex-tag">Thử phân tích tác động</div>
+  <div class="controls" id="trace-btns">
+    <button type="button" data-hit="YC-01 YC-04 TK-A TC-01 TC-04">Cho sinh viên giỏi đăng ký 30 tín chỉ</button>
+    <button type="button" data-hit="YC-03 YC-05 TK-B TC-03 TC-05">Đổi học phí theo gói thay vì theo tín chỉ</button>
+    <button type="button" data-hit="YC-02 TK-A TC-02">Bỏ kiểm tra môn tiên quyết cho môn tự chọn</button>
+    <button type="button" data-hit="">Bỏ chọn</button>
+  </div>
+  <div class="trace">
+    <div class="col"><h5>Yêu cầu</h5>
+      <div class="node" data-id="YC-01"><b>YC-01</b> Sinh viên đăng ký tối đa 25 tín chỉ mỗi học kỳ.</div>
+      <div class="node" data-id="YC-02"><b>YC-02</b> Kiểm tra môn tiên quyết khi đăng ký.</div>
+      <div class="node" data-id="YC-03"><b>YC-03</b> Học phí = số tín chỉ × đơn giá.</div>
+      <div class="node" data-id="YC-04"><b>YC-04</b> Cảnh báo khi sinh viên sắp vượt giới hạn tín chỉ (phụ thuộc YC-01).</div>
+      <div class="node" data-id="YC-05"><b>YC-05</b> Sinh viên xem hóa đơn học phí sau khi đăng ký (phụ thuộc YC-03).</div>
+    </div>
+    <div class="col"><h5>Thiết kế</h5>
+      <div class="node" data-id="TK-A"><b>TK-A</b> Module Đăng ký (hiện thực YC-01, 02, 04).</div>
+      <div class="node" data-id="TK-B"><b>TK-B</b> Module Học phí (hiện thực YC-03, 05).</div>
+      <div class="node" data-id="TK-C"><b>TK-C</b> Module Thời khóa biểu.</div>
+    </div>
+    <div class="col"><h5>Test case</h5>
+      <div class="node" data-id="TC-01"><b>TC-01</b> Đăng ký tới 25 tín chỉ thì được, 26 thì bị chặn.</div>
+      <div class="node" data-id="TC-02"><b>TC-02</b> Chặn khi chưa học môn tiên quyết.</div>
+      <div class="node" data-id="TC-03"><b>TC-03</b> Học phí 15 tín chỉ tính đúng.</div>
+      <div class="node" data-id="TC-04"><b>TC-04</b> Hiện cảnh báo ở 23 tín chỉ.</div>
+      <div class="node" data-id="TC-05"><b>TC-05</b> Hóa đơn hiển thị đúng sau đăng ký.</div>
+    </div>
+  </div>
+  <div class="verdict" id="trace-out">Chọn một đề xuất thay đổi ở trên.</div>
+</div>
+<div class="note key">
+  <span class="tag">Ghi nhớ</span>
+  <p>Không có truy vết, câu hỏi "đổi cái này thì ảnh hưởng những đâu?" chỉ trả lời được bằng cách đọc lại toàn bộ tài liệu và code, nên ước tính chi phí thay đổi gần như đoán mò. Đó là lý do <strong>định danh yêu cầu</strong> và <strong>chính sách truy vết</strong> nằm trong kế hoạch quản lý yêu cầu.</p>
+</div>
+
+<!-- ================= TỔNG KẾT ================= -->
+<h2 id="tong-ket"><span class="num">✦</span>Tổng kết và ôn tập</h2>
+
+<h3 id="ban-do">Bản đồ một trang</h3>
+<div class="recap">
+  <div><b>Yêu cầu</b>Dịch vụ và ràng buộc. Hai chức năng: đấu thầu (mở) và hợp đồng (chi tiết). Yêu cầu người dùng (cho khách hàng) và yêu cầu hệ thống (chi tiết, cho nhà phát triển). Bên liên quan ≠ người dùng.</div>
+  <div><b>Phân loại</b>Chức năng (làm gì), phi chức năng (ràng buộc, cả hệ thống), miền ứng dụng. Phi chức năng: sản phẩm, tổ chức, bên ngoài. Mục tiêu → yêu cầu đo được bằng thước đo.</div>
+  <div><b>Quy trình RE</b>Thu thập, phân tích, đặc tả, thẩm định, quản lý; lặp theo hình xoắn ốc: nghiệp vụ → người dùng → hệ thống.</div>
+  <div><b>Thu thập</b>Khám phá → phân loại → ưu tiên, thương lượng → đặc tả. Năm khó khăn. Phỏng vấn (tổng quan), dân tộc học (cách làm thật), kịch bản (5 phần).</div>
+  <div><b>Đặc tả</b>5 cách viết. Ngôn ngữ tự nhiên: shall/should, lý do; 3 vấn đề. Có cấu trúc (form), dạng bảng, use case. Tài liệu yêu cầu: WHAT, không phải HOW.</div>
+  <div><b>Thẩm định và thay đổi</b>5 tiêu chí; review, bản mẫu, sinh test. Lỗi yêu cầu đắt gấp 100 lần. Quản lý yêu cầu: định danh, truy vết; thay đổi qua 3 bước.</div>
+</div>
+
+<h3 id="on-tap">Câu hỏi ôn tập</h3>
+<p>Tự trả lời trước, rồi mới mở gợi ý.</p>
+
+<details class="answer"><summary>1. Kỹ nghệ yêu cầu là gì? Vì sao một "yêu cầu" có thể rất trừu tượng hoặc rất chi tiết?</summary><div class="ans">
+  <p>RE là quá trình xác lập các dịch vụ khách hàng cần từ hệ thống và các ràng buộc khi hệ thống vận hành và được phát triển.</p>
+  <p>Vì yêu cầu có hai chức năng: làm cơ sở đấu thầu (phải mở để nhiều cách hiểu, nhiều giải pháp) và làm cơ sở hợp đồng (phải chi tiết). Cả hai đều được gọi là yêu cầu (ý của Davis).</p>
+</div></details>
+
+<details class="answer"><summary>2. Phân biệt yêu cầu người dùng và yêu cầu hệ thống. Cho ví dụ.</summary><div class="ans">
+  <p>Yêu cầu người dùng: ngôn ngữ tự nhiên kèm sơ đồ, mô tả dịch vụ và ràng buộc vận hành, viết cho khách hàng. Yêu cầu hệ thống: tài liệu có cấu trúc, mô tả chi tiết chức năng, dịch vụ, ràng buộc, xác định cái cần hiện thực, có thể là một phần hợp đồng.</p>
+  <p>Ví dụ: "tạo báo cáo chi phí thuốc hằng tháng cho mỗi phòng khám" (người dùng) được chi tiết thành 1.1–1.5 (thời điểm tạo, giờ in, nội dung báo cáo, tách theo đơn vị liều, quyền xem).</p>
+</div></details>
+
+<details class="answer"><summary>3. Bên liên quan là gì? Nêu bốn loại và ví dụ với một hệ thống cụ thể.</summary><div class="ans">
+  <p>Bất kỳ người hay tổ chức nào bị hệ thống ảnh hưởng và có lợi ích chính đáng với nó. Bốn loại: người dùng cuối, người quản lý hệ thống, chủ sở hữu hệ thống, bên ngoài. Ví dụ Mentcare: bệnh nhân, bác sĩ, y tá, lễ tân, nhân viên IT, người phụ trách đạo đức y khoa, quản lý y tế, nhân viên hồ sơ y tế.</p>
+</div></details>
+
+<details class="answer"><summary>4. Phân biệt yêu cầu chức năng, phi chức năng và miền ứng dụng. Vì sao yêu cầu phi chức năng có thể quan trọng hơn yêu cầu chức năng?</summary><div class="ans">
+  <p>Chức năng: dịch vụ, phản ứng với đầu vào, hành vi trong từng tình huống (có thể nêu điều không được làm). Phi chức năng: ràng buộc lên dịch vụ (thời gian, quy trình, tiêu chuẩn), thường áp dụng cho cả hệ thống. Miền ứng dụng: ràng buộc từ lĩnh vực hoạt động của hệ thống.</p>
+  <p>Phi chức năng có thể quan trọng hơn vì nếu không đạt, hệ thống có thể vô dụng (ví dụ đủ chức năng nhưng sập khi tải cao). Chúng còn ảnh hưởng tới kiến trúc tổng thể và có thể sinh ra nhiều yêu cầu chức năng.</p>
+</div></details>
+
+<details class="answer"><summary>5. Nêu ba nhóm yêu cầu phi chức năng, mỗi nhóm một ví dụ. Phân biệt mục tiêu và yêu cầu kiểm chứng được.</summary><div class="ans">
+  <p>Sản phẩm (sẵn sàng 8:30–17:30, ngừng không quá 5 giây/ngày); tổ chức (xác thực bằng thẻ định danh y tế); bên ngoài (tuân thủ quy định quyền riêng tư HStan-03-2006-priv).</p>
+  <p>Mục tiêu là ý định chung ("dễ dùng"); yêu cầu kiểm chứng được dùng thước đo kiểm tra khách quan ("dùng được mọi chức năng sau 4 giờ đào tạo, không quá 2 lỗi/giờ").</p>
+</div></details>
+
+<details class="answer"><summary>6. Trình bày quy trình thu thập và phân tích yêu cầu. Vì sao thu thập yêu cầu khó?</summary><div class="ans">
+  <p>Bốn bước lặp: khám phá yêu cầu → phân loại và tổ chức → ưu tiên và thương lượng → đặc tả (đưa vào vòng xoắn sau).</p>
+  <p>Khó vì: bên liên quan không biết mình muốn gì; diễn đạt bằng ngôn ngữ riêng; yêu cầu xung đột; yếu tố tổ chức, chính trị; yêu cầu thay đổi ngay trong lúc phân tích.</p>
+</div></details>
+
+<details class="answer"><summary>7. So sánh phỏng vấn và dân tộc học trong thu thập yêu cầu.</summary><div class="ans">
+  <p>Phỏng vấn (đóng/mở, thường pha trộn): tốt để hiểu tổng quan; nên cởi mở, gợi chuyện bằng đề xuất. Yếu: ngôn ngữ chuyên ngành khó hiểu, không tốt cho yêu cầu miền ứng dụng vì kiến thức quá quen thuộc khó diễn đạt.</p>
+  <p>Dân tộc học: quan sát cách người ta thực sự làm, không cần họ diễn đạt; phát hiện yếu tố xã hội, tổ chức, yêu cầu từ sự phối hợp. Yếu: không tìm ra tính năng mới; có thể giữ lại cách làm cũ đã lỗi thời. Dân tộc học tập trung kết hợp với làm bản mẫu.</p>
+</div></details>
+
+<details class="answer"><summary>8. Kịch bản gồm những phần nào? Viết một kịch bản ngắn cho một chức năng bạn chọn.</summary><div class="ans">
+  <p>Năm phần: tình huống ban đầu; diễn biến bình thường; điều có thể sai; hoạt động đồng thời; trạng thái kết thúc. Xem mẫu "Tải ảnh lên" (KidsTakePics) và bài tự luyện "Đăng ký lớp học phần" ở mục 4.4.</p>
+</div></details>
+
+<details class="answer"><summary>9. Nêu các cách viết đặc tả yêu cầu hệ thống. Ngôn ngữ tự nhiên có những vấn đề gì, và nên viết theo nguyên tắc nào?</summary><div class="ans">
+  <p>Năm cách: ngôn ngữ tự nhiên; ngôn ngữ tự nhiên có cấu trúc; ngôn ngữ mô tả thiết kế; ký hiệu đồ họa (UML use case, sequence); đặc tả toán học.</p>
+  <p>Vấn đề: thiếu rõ ràng; lẫn lộn chức năng và phi chức năng; gộp nhiều yêu cầu. Nguyên tắc: định dạng chuẩn; dùng shall (bắt buộc), should (mong muốn) nhất quán; làm nổi bật phần chính; tránh biệt ngữ; kèm lý do.</p>
+</div></details>
+
+<details class="answer"><summary>10. Tài liệu yêu cầu phần mềm là gì, ai dùng nó? Nêu các chương chính.</summary><div class="ans">
+  <p>Tuyên bố chính thức về những gì nhà phát triển phải làm, gồm yêu cầu người dùng và yêu cầu hệ thống; nói WHAT chứ không nói HOW. Người dùng: khách hàng, nhà quản lý, kỹ sư hệ thống, kỹ sư kiểm thử, kỹ sư bảo trì.</p>
+  <p>Chương: lời nói đầu, giới thiệu, thuật ngữ, định nghĩa yêu cầu người dùng, kiến trúc hệ thống, đặc tả yêu cầu hệ thống, mô hình hệ thống, tiến hóa hệ thống, phụ lục, chỉ mục.</p>
+</div></details>
+
+<details class="answer"><summary>11. Vì sao thẩm định yêu cầu quan trọng? Nêu năm tiêu chí kiểm tra và ba kỹ thuật thẩm định.</summary><div class="ans">
+  <p>Vì lỗi yêu cầu rất đắt: sửa sau bàn giao có thể tốn gấp 100 lần sửa lỗi lập trình. Năm tiêu chí: hợp lệ, nhất quán, đầy đủ, hiện thực, kiểm chứng được. Kỹ thuật: review yêu cầu, làm bản mẫu, sinh test case. Khi review kiểm tra: kiểm chứng được, dễ hiểu, truy vết được, dễ thích ứng.</p>
+</div></details>
+
+<details class="answer"><summary>12. Vì sao yêu cầu thay đổi? Trình bày quản lý yêu cầu và quy trình quản lý thay đổi yêu cầu.</summary><div class="ans">
+  <p>Vì môi trường kinh doanh, kỹ thuật thay đổi sau khi cài đặt; người trả tiền và người dùng khác nhau; người dùng đa dạng nên yêu cầu là thỏa hiệp cần cân bằng lại.</p>
+  <p>Quản lý yêu cầu: theo dõi từng yêu cầu, liên kết yêu cầu phụ thuộc để đánh giá tác động; quy trình đề xuất thay đổi chính thức. Kế hoạch gồm: định danh yêu cầu, quy trình quản lý thay đổi, chính sách truy vết, công cụ hỗ trợ.</p>
+  <p>Quy trình thay đổi: phân tích vấn đề và đặc tả thay đổi → phân tích thay đổi và ước tính chi phí (dùng truy vết, quyết định có làm không) → hiện thực thay đổi.</p>
+</div></details>
+
+<h3 id="thuat-ngu">Thuật ngữ Anh – Việt</h3>
+<div class="table-wrap"><table class="glossary">
+  <tr><th>Thuật ngữ</th><th>Nghĩa tiếng Việt</th></tr>
+  <tr><td>Requirements engineering (RE)</td><td>Kỹ nghệ yêu cầu</td></tr>
+  <tr><td>User / System requirements</td><td>Yêu cầu người dùng / yêu cầu hệ thống</td></tr>
+  <tr><td>Stakeholder</td><td>Bên liên quan</td></tr>
+  <tr><td>User story</td><td>Câu chuyện người dùng</td></tr>
+  <tr><td>Functional requirement</td><td>Yêu cầu chức năng</td></tr>
+  <tr><td>Non-functional requirement</td><td>Yêu cầu phi chức năng</td></tr>
+  <tr><td>Domain requirement</td><td>Yêu cầu miền ứng dụng</td></tr>
+  <tr><td>Product / Organisational / External requirement</td><td>Yêu cầu sản phẩm / tổ chức / bên ngoài</td></tr>
+  <tr><td>Imprecision / Ambiguity</td><td>Thiếu chính xác / mơ hồ</td></tr>
+  <tr><td>Complete / Consistent</td><td>Đầy đủ / nhất quán</td></tr>
+  <tr><td>Goal</td><td>Mục tiêu</td></tr>
+  <tr><td>Verifiable</td><td>Kiểm chứng được</td></tr>
+  <tr><td>Mean time to failure (MTTF)</td><td>Thời gian trung bình tới khi hỏng</td></tr>
+  <tr><td>Elicitation / Discovery</td><td>Thu thập / khám phá yêu cầu</td></tr>
+  <tr><td>Prioritisation and negotiation</td><td>Ưu tiên và thương lượng</td></tr>
+  <tr><td>Closed / Open interview</td><td>Phỏng vấn đóng / mở</td></tr>
+  <tr><td>Ethnography / Focused ethnography</td><td>Dân tộc học / dân tộc học tập trung</td></tr>
+  <tr><td>Scenario</td><td>Kịch bản</td></tr>
+  <tr><td>Structured specification</td><td>Đặc tả có cấu trúc</td></tr>
+  <tr><td>Tabular specification</td><td>Đặc tả dạng bảng</td></tr>
+  <tr><td>Rationale</td><td>Lý do, cơ sở của yêu cầu</td></tr>
+  <tr><td>Requirements amalgamation</td><td>Gộp nhiều yêu cầu vào một</td></tr>
+  <tr><td>Use case / Actor</td><td>Ca sử dụng / tác nhân</td></tr>
+  <tr><td>Sequence diagram</td><td>Biểu đồ tuần tự</td></tr>
+  <tr><td>Software requirements document (SRS)</td><td>Tài liệu (đặc tả) yêu cầu phần mềm</td></tr>
+  <tr><td>Validity / Realism / Verifiability</td><td>Hợp lệ / hiện thực / kiểm chứng được</td></tr>
+  <tr><td>Comprehensibility / Traceability / Adaptability</td><td>Dễ hiểu / truy vết được / dễ thích ứng</td></tr>
+  <tr><td>Requirements management</td><td>Quản lý yêu cầu</td></tr>
+  <tr><td>Change management</td><td>Quản lý thay đổi</td></tr>
+  <tr><td>Impact analysis</td><td>Phân tích tác động</td></tr>
+</table></div>
+
+<div class="done-box"><button class="btn" id="done-btn" type="button">Đánh dấu đã học xong buổi này</button></div>
+<nav class="lesson-nav" id="lesson-nav"></nav>
+<p class="footer">Nguồn: slide <em>Intro2SE · Topic 3: Requirements Engineering</em> (10/2026). Tham khảo thêm: I. Sommerville, <em>Software Engineering</em>, chương 4.</p>
+</main>
+</div>
+
+<script>
+/* Bảng đặc tả bơm insulin */
+(function () {
+  var ids = ["ins-r0", "ins-r1", "ins-r2", "ins-min"].map(function (i) { return document.getElementById(i); });
+  var rows = document.querySelectorAll("#ins-table tr");
+  var out = document.getElementById("ins-out");
+  function calc() {
+    var r0 = parseFloat(ids[0].value), r1 = parseFloat(ids[1].value), r2 = parseFloat(ids[2].value), mn = parseFloat(ids[3].value);
+    rows.forEach(function (r) { r.classList.remove("hit"); });
+    if ([r0, r1, r2, mn].some(isNaN)) { out.innerHTML = "Hãy nhập đủ các giá trị."; return; }
+    var row, dose, why;
+    if (r2 < r1) { row = 1; dose = 0; why = "Đường huyết đang giảm, không cần bơm."; }
+    else if (r2 === r1) { row = 2; dose = 0; why = "Đường huyết ổn định, không cần bơm."; }
+    else if ((r2 - r1) < (r1 - r0)) { row = 3; dose = 0; why = "Đường huyết vẫn tăng (" + (r2 - r1) + ") nhưng tăng chậm hơn lần trước (" + (r1 - r0) + "), chưa cần bơm."; }
+    else {
+      row = 4; var raw = Math.round((r2 - r1) / 4);
+      dose = raw === 0 ? mn : raw;
+      why = "Đường huyết tăng và tăng nhanh hơn hoặc bằng lần trước. round((" + r2 + " − " + r1 + ") / 4) = " + raw + (raw === 0 ? ", bằng 0 nên dùng MinimumDose." : ".");
+    }
+    rows[row].classList.add("hit");
+    var warn = (r2 < 3 || r2 > 7) ? '<br><span style="color:var(--bad)">Lưu ý: r2 nằm ngoài vùng an toàn 3–7, nên theo mô tả của chức năng này thì một chức năng khác sẽ xử lý (bảng này chỉ áp dụng trong vùng an toàn).</span>' : "";
+    out.innerHTML = "<b>CompDose = " + dose + "</b>. " + why + warn;
+  }
+  ids.forEach(function (i) { i.addEventListener("input", calc); });
+  calc();
+})();
+
+/* Demo truy vết */
+(function () {
+  var nodes = document.querySelectorAll("#trace .node"), out = document.getElementById("trace-out");
+  document.querySelectorAll("#trace-btns button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll("#trace-btns button").forEach(function (x) { x.classList.remove("on"); });
+      var hit = b.getAttribute("data-hit").split(" ").filter(Boolean);
+      if (hit.length) b.classList.add("on");
+      nodes.forEach(function (n) { n.classList.toggle("hit", hit.indexOf(n.getAttribute("data-id")) >= 0); });
+      if (!hit.length) { out.innerHTML = "Chọn một đề xuất thay đổi ở trên."; return; }
+      var yc = hit.filter(function (h) { return h.indexOf("YC") === 0; }).length,
+          tk = hit.filter(function (h) { return h.indexOf("TK") === 0; }).length,
+          tc = hit.filter(function (h) { return h.indexOf("TC") === 0; }).length;
+      out.innerHTML = "Ảnh hưởng tới <b>" + yc + " yêu cầu</b>, <b>" + tk + " module thiết kế</b>, <b>" + tc + " test case</b>: " + hit.join(", ") +
+        ". Nhờ liên kết truy vết, ta biết ngay phạm vi cần sửa và ước tính được chi phí trước khi quyết định có chấp nhận thay đổi hay không.";
+    });
+  });
+})();
+</script>
+</body>
+</html>

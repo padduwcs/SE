@@ -19,8 +19,8 @@ Trang tĩnh, không cần build: mở trực tiếp `index.html` hoặc dùng Gi
 | Buổi | Chủ đề | Trạng thái |
 |---|---|---|
 | 1 | Introduction | Đã soạn |
-| 2 | Software Processes | Đang soạn |
-| 3 | Requirements Engineering | Đang soạn |
+| 2 | Software Processes | Đã soạn |
+| 3 | Requirements Engineering | Đã soạn |
 | 4 | System Modelling | Đang soạn |
 | 5 | Architectural Design | Đang soạn |
 | 6 | Agile Software Development | Đang soạn |

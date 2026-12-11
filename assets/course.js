@@ -11,13 +11,13 @@ window.COURSE = {
       topics: ["Khủng hoảng phần mềm", "Thuộc tính phần mềm tốt", "4 hoạt động cơ bản", "Web · Mobile · Agentic SE", "Đạo đức nghề nghiệp"]
     },
     {
-      n: 2, file: "buoi-2-quy-trinh.html", status: "soon",
+      n: 2, file: "buoi-2-quy-trinh.html", status: "ready",
       vi: "Quy trình phần mềm", en: "Software Processes",
       q: "Sắp xếp các hoạt động làm phần mềm theo cách nào, và khi nào chọn cách nào?",
       topics: ["Mô hình quy trình", "Các hoạt động", "Đối phó với thay đổi", "Cải tiến quy trình"]
     },
     {
-      n: 3, file: "buoi-3-ky-nghe-yeu-cau.html", status: "soon",
+      n: 3, file: "buoi-3-ky-nghe-yeu-cau.html", status: "ready",
       vi: "Kỹ nghệ yêu cầu", en: "Requirements Engineering",
       q: "Làm sao biết chính xác hệ thống phải làm gì, và ghi lại thế nào để không ai hiểu sai?",
       topics: ["Yêu cầu chức năng / phi chức năng", "Thu thập yêu cầu", "Đặc tả", "Thẩm định", "Quản lý thay đổi"]

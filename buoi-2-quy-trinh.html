@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buổi 2 · Quy trình phần mềm — Intro2SE</title>
+<meta name="description" content="Buổi 2 môn Nhập môn Công nghệ Phần mềm: mô hình thác nước, phát triển tăng dần, tích hợp và cấu hình, bốn hoạt động, đối phó với thay đổi, cải tiến quy trình và CMM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/course.js"></script>
+<script src="assets/app.js"></script>
+</head>
+<body data-lesson="2">
+<header class="topbar">
+  <button class="icon-btn toc-toggle" id="toc-btn" type="button" title="Mục lục bài">☰</button>
+  <a class="brand" href="index.html">Intro<span>2</span>SE</a>
+  <span class="crumb">Buổi 2 · Quy trình phần mềm</span>
+  <span class="spacer"></span>
+  <a class="icon-btn" href="index.html" style="display:inline-flex;align-items:center;text-decoration:none">Mục lục</a>
+  <button class="icon-btn" id="theme-btn" type="button" title="Đổi giao diện sáng/tối">☾</button>
+  <div class="read-progress"></div>
+</header>
+
+<div class="layout">
+<nav class="sidebar" aria-label="Mục lục bài">
+  <p class="label">Buổi 2</p>
+  <ol>
+    <li><a href="#mo-dau">Mở đầu</a></li>
+    <li><a href="#p1">1. Quy trình phần mềm là gì?</a>
+      <ol>
+        <li><a href="#p1-1">1.1 Quy trình và mô hình quy trình</a></li>
+        <li><a href="#p1-2">1.2 Mô tả một quy trình</a></li>
+        <li><a href="#p1-3">1.3 Hướng kế hoạch hay linh hoạt</a></li>
+      </ol>
+    </li>
+    <li><a href="#p2">2. Ba mô hình quy trình</a>
+      <ol>
+        <li><a href="#p2-1">2.1 Thác nước</a></li>
+        <li><a href="#p2-2">2.2 Phát triển tăng dần</a></li>
+        <li><a href="#p2-sim">Mô phỏng: đổi yêu cầu giữa chừng</a></li>
+        <li><a href="#p2-3">2.3 Tích hợp và cấu hình</a></li>
+        <li><a href="#p2-4">2.4 Chọn mô hình nào?</a></li>
+      </ol>
+    </li>
+    <li><a href="#p3">3. Bốn hoạt động, nhìn kỹ hơn</a>
+      <ol>
+        <li><a href="#p3-1">3.1 Đặc tả</a></li>
+        <li><a href="#p3-2">3.2 Thiết kế và hiện thực</a></li>
+        <li><a href="#p3-3">3.3 Thẩm định (V&amp;V)</a></li>
+        <li><a href="#p3-4">3.4 Tiến hóa</a></li>
+      </ol>
+    </li>
+    <li><a href="#p4">4. Đối phó với thay đổi</a>
+      <ol>
+        <li><a href="#p4-1">4.1 Hai chiến lược</a></li>
+        <li><a href="#p4-2">4.2 Làm bản mẫu</a></li>
+        <li><a href="#p4-3">4.3 Bàn giao tăng dần</a></li>
+      </ol>
+    </li>
+    <li><a href="#p5">5. Cải tiến quy trình</a>
+      <ol>
+        <li><a href="#p5-1">5.1 Hai hướng cải tiến</a></li>
+        <li><a href="#p5-2">5.2 Đo – phân tích – thay đổi</a></li>
+        <li><a href="#p5-3">5.3 Các mức trưởng thành</a></li>
+      </ol>
+    </li>
+    <li><a href="#tong-ket">Tổng kết &amp; ôn tập</a>
+      <ol>
+        <li><a href="#ban-do">Bảng so sánh tổng hợp</a></li>
+        <li><a href="#on-tap">Câu hỏi ôn tập</a></li>
+        <li><a href="#thuat-ngu">Thuật ngữ</a></li>
+      </ol>
+    </li>
+  </ol>
+</nav>
+
+<main class="lesson">
+
+<!-- ================= MỞ ĐẦU ================= -->
+<section id="mo-dau" class="lesson-head">
+  <div class="kicker">Buổi 2 · Topic 2: Software Processes</div>
+  <h1>Quy trình phần mềm: sắp xếp công việc thế nào cho hợp?</h1>
+  <p class="lead">Buổi 1 kết luận hai điều. Một: mọi dự án đều có bốn hoạt động (đặc tả, phát triển, thẩm định, tiến hóa). Hai: yêu cầu luôn thay đổi. Buổi này trả lời câu hỏi tiếp theo: <strong>sắp xếp bốn hoạt động đó theo thứ tự nào, lặp lại ra sao</strong>, để vừa kiểm soát được dự án, vừa chịu được thay đổi?</p>
+
+  <div class="goals">
+    <h4>Sau buổi này bạn làm được</h4>
+    <ul>
+      <li>Giải thích quy trình phần mềm, mô hình quy trình; phân biệt quy trình hướng kế hoạch và linh hoạt.</li>
+      <li>Vẽ và giải thích ba mô hình: <strong>thác nước</strong>, <strong>phát triển tăng dần</strong>, <strong>tích hợp và cấu hình</strong>; nêu ưu nhược điểm, và <strong>chọn được mô hình</strong> cho một dự án cụ thể.</li>
+      <li>Mô tả bốn hoạt động ở mức chi tiết: quy trình đặc tả, các hoạt động thiết kế, các giai đoạn kiểm thử, mô hình chữ V.</li>
+      <li>Trình bày hai cách đối phó với thay đổi: <strong>làm bản mẫu</strong> và <strong>bàn giao tăng dần</strong>.</li>
+      <li>Giải thích vòng cải tiến quy trình và năm mức trưởng thành của mô hình CMM.</li>
+    </ul>
+  </div>
+
+  <p><strong>Cách đọc buổi này.</strong> Buổi 2 là buổi của <em>so sánh và lựa chọn</em>. Đừng học từng mô hình như một danh sách riêng. Với mỗi mô hình, hãy trả lời ba câu: <em>nó sắp xếp bốn hoạt động ra sao? nó giỏi đối phó với cái gì? nó hợp với dự án nào?</em> Cuối bài có một bảng tổng hợp theo đúng ba câu hỏi đó.</p>
+  <div class="flow">
+    <a href="#p1">Quy trình là gì, mô tả nó bằng gì</a>
+    <a href="#p2">Ba cách sắp xếp: ba mô hình</a>
+    <a href="#p3">Bên trong từng hoạt động</a>
+    <a href="#p4">Đối phó với thay đổi</a>
+    <a href="#p5">Làm quy trình tốt dần lên</a>
+  </div>
+</section>
+
+<!-- ================= PHẦN 1 ================= -->
+<h2 id="p1"><span class="num">1.</span>Quy trình phần mềm là gì?</h2>
+
+<h3 id="p1-1"><span class="num">1.1</span>Quy trình và mô hình quy trình</h3>
+<blockquote class="def"><strong>Quy trình phần mềm</strong> <span class="en">(software process)</span> là một tập các hoạt động có cấu trúc, cần thiết để phát triển một hệ thống phần mềm.</blockquote>
+<p>Có rất nhiều quy trình khác nhau, nhưng quy trình nào cũng gồm bốn hoạt động quen thuộc từ Buổi 1:</p>
+<div class="table-wrap"><table>
+  <tr><th>Hoạt động</th><th>Làm gì</th></tr>
+  <tr><td>Đặc tả <span class="en">(Specification)</span></td><td>Xác định hệ thống phải làm gì.</td></tr>
+  <tr><td>Thiết kế và hiện thực <span class="en">(Design and implementation)</span></td><td>Xác định cách tổ chức hệ thống và hiện thực (lập trình) nó.</td></tr>
+  <tr><td>Thẩm định <span class="en">(Validation)</span></td><td>Kiểm tra hệ thống làm đúng điều khách hàng muốn.</td></tr>
+  <tr><td>Tiến hóa <span class="en">(Evolution)</span></td><td>Thay đổi hệ thống theo nhu cầu thay đổi của khách hàng.</td></tr>
+</table></div>
+<div class="note trap">
+  <span class="tag">Dễ nhầm</span>
+  <p>Buổi 1 gọi hoạt động thứ hai là <em>Development</em>, buổi này gọi là <em>Design and implementation</em>. Đây là <strong>cùng một hoạt động</strong>: thiết kế rồi lập trình. Tên gọi thứ hai nói rõ hơn nó gồm những gì.</p>
+</div>
+<blockquote class="def"><strong>Mô hình quy trình phần mềm</strong> <span class="en">(software process model)</span> là một <strong>biểu diễn trừu tượng</strong> của quy trình. Nó mô tả quy trình từ một góc nhìn cụ thể.</blockquote>
+<p>Quan hệ giữa hai khái niệm giống như giữa bản đồ và thành phố. Quy trình là cách một đội <em>thực sự</em> làm việc, với đủ chi tiết lộn xộn. Mô hình quy trình là "bản đồ" đã lược bớt chi tiết, chỉ giữ cái khung để ta bàn luận và so sánh. Thác nước, tăng dần… ở phần 2 đều là mô hình.</p>
+
+<h3 id="p1-2"><span class="num">1.2</span>Mô tả một quy trình bằng những gì?</h3>
+<p>Khi nói về một quy trình, ta thường nói về các <strong>hoạt động</strong> (đặc tả mô hình dữ liệu, thiết kế giao diện…) và <strong>thứ tự</strong> của chúng. Ngoài ra, mô tả quy trình còn có thể gồm:</p>
+<div class="cards c3">
+  <div class="card"><h4>Sản phẩm</h4><span class="en">Products</span><p>Kết quả đầu ra của một hoạt động.</p></div>
+  <div class="card"><h4>Vai trò</h4><span class="en">Roles</span><p>Trách nhiệm của những người tham gia quy trình.</p></div>
+  <div class="card"><h4>Tiền và hậu điều kiện</h4><span class="en">Pre- and post-conditions</span><p>Những điều phải đúng <em>trước</em> và <em>sau</em> khi một hoạt động diễn ra hay một sản phẩm được tạo ra.</p></div>
+</div>
+<div class="note story">
+  <span class="tag">Ví dụ</span>
+  <p>Mô tả hoạt động <strong>"Thiết kế kiến trúc"</strong> trong dự án hệ thống đăng ký học phần (Buổi 1):</p>
+  <ul>
+    <li><strong>Vai trò:</strong> kiến trúc sư phần mềm thực hiện, trưởng nhóm duyệt.</li>
+    <li><strong>Tiền điều kiện:</strong> tài liệu yêu cầu đã được phòng Đào tạo ký duyệt.</li>
+    <li><strong>Sản phẩm:</strong> tài liệu mô tả kiến trúc hệ thống.</li>
+    <li><strong>Hậu điều kiện:</strong> tài liệu kiến trúc đã được review và đưa vào kho lưu trữ dự án.</li>
+  </ul>
+</div>
+
+<h3 id="p1-3"><span class="num">1.3</span>Hướng kế hoạch hay linh hoạt?</h3>
+<p>Quy trình được chia thành hai nhóm lớn theo <strong>cách lập kế hoạch</strong>:</p>
+<div class="table-wrap"><table>
+  <tr><th></th><th>Hướng kế hoạch <span class="en">(Plan-driven)</span></th><th>Linh hoạt <span class="en">(Agile)</span></th></tr>
+  <tr><td>Lập kế hoạch</td><td><strong>Mọi hoạt động</strong> được lên kế hoạch <strong>từ trước</strong>.</td><td>Kế hoạch được lập <strong>tăng dần</strong>, từng phần một.</td></tr>
+  <tr><td>Đo tiến độ</td><td>So với kế hoạch ban đầu.</td><td>Theo phần mềm đã chạy được sau mỗi vòng.</td></tr>
+  <tr><td>Khi yêu cầu đổi</td><td>Khó đổi, vì phải sửa kế hoạch.</td><td>Dễ điều chỉnh quy trình theo yêu cầu mới.</td></tr>
+</table></div>
+<div class="note key">
+  <span class="tag">Ghi nhớ</span>
+  <p>Trong thực tế, <strong>hầu hết quy trình đều pha trộn</strong> yếu tố của cả hai. Và <strong>không có quy trình đúng hay sai</strong>, chỉ có quy trình hợp hay không hợp với dự án. Đây là cách nói khác của ý "không có phương pháp tốt nhất" ở Buổi 1.</p>
+</div>
+
+<!-- ================= PHẦN 2 ================= -->
+<h2 id="p2"><span class="num">2.</span>Ba mô hình quy trình</h2>
+<p>Ba mô hình dưới đây là ba cách khác nhau để sắp xếp bốn hoạt động. Nhìn tổng quan trước:</p>
+<div class="table-wrap"><table>
+  <tr><th>Mô hình</th><th>Sắp xếp các hoạt động thế nào</th><th>Kiểu</th></tr>
+  <tr><td>Thác nước <span class="en">(Waterfall)</span></td><td>Đặc tả và phát triển là những <strong>giai đoạn tách biệt</strong>, nối tiếp nhau.</td><td>Hướng kế hoạch</td></tr>
+  <tr><td>Phát triển tăng dần <span class="en">(Incremental development)</span></td><td>Đặc tả, phát triển và thẩm định <strong>đan xen</strong> nhau.</td><td>Kế hoạch hoặc linh hoạt</td></tr>
+  <tr><td>Tích hợp và cấu hình <span class="en">(Integration and configuration)</span></td><td>Hệ thống được <strong>lắp ráp từ các thành phần có sẵn</strong>, có thể cấu hình.</td><td>Kế hoạch hoặc linh hoạt</td></tr>
+</table></div>
+<p>Trong thực tế, các hệ thống lớn thường được làm theo một quy trình <strong>kết hợp yếu tố của cả ba</strong> mô hình.</p>
+
+<h3 id="p2-1"><span class="num">2.1</span>Mô hình thác nước</h3>
+<p>Đây là mô hình quy trình được công bố sớm nhất, mượn từ cách làm của các ngành kỹ thuật hệ thống. Công việc chảy từ giai đoạn này xuống giai đoạn sau như nước chảy qua các bậc thác:</p>
+<figure>
+  <div class="fig">
+    <svg viewBox="0 0 880 330" role="img" aria-label="Mô hình thác nước gồm năm giai đoạn">
+      <defs><marker id="w1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-head"/></marker></defs>
+      <rect x="20" y="20" width="230" height="50" rx="12" class="d-acc"/>
+      <text x="36" y="41" class="d-tb">1 · Xác định yêu cầu</text><text x="36" y="60" class="d-ts">Requirements definition</text>
+      <rect x="170" y="80" width="230" height="50" rx="12" class="d-acc"/>
+      <text x="186" y="101" class="d-tb">2 · Thiết kế hệ thống</text><text x="186" y="120" class="d-ts">System &amp; software design</text>
+      <rect x="320" y="140" width="230" height="50" rx="12" class="d-acc"/>
+      <text x="336" y="161" class="d-tb">3 · Lập trình, test đơn vị</text><text x="336" y="180" class="d-ts">Implementation &amp; unit testing</text>
+      <rect x="470" y="200" width="230" height="50" rx="12" class="d-acc"/>
+      <text x="486" y="221" class="d-tb">4 · Tích hợp, test hệ thống</text><text x="486" y="240" class="d-ts">Integration &amp; system testing</text>
+      <rect x="620" y="260" width="240" height="50" rx="12" class="d-warm"/>
+      <text x="636" y="281" class="d-tb">5 · Vận hành và bảo trì</text><text x="636" y="300" class="d-ts">Operation &amp; maintenance</text>
+      <path d="M250,45 L270,45 L270,76" class="d-line" marker-end="url(#w1)"/>
+      <path d="M400,105 L420,105 L420,136" class="d-line" marker-end="url(#w1)"/>
+      <path d="M550,165 L570,165 L570,196" class="d-line" marker-end="url(#w1)"/>
+      <path d="M700,225 L720,225 L720,256" class="d-line" marker-end="url(#w1)"/>
+      <path d="M620,290 L70,290 L70,74" class="d-dash" marker-end="url(#w1)"/>
+      <path d="M220,290 L220,134" class="d-dash" marker-end="url(#w1)"/>
+      <path d="M370,290 L370,194" class="d-dash" marker-end="url(#w1)"/>
+      <path d="M520,290 L520,254" class="d-dash" marker-end="url(#w1)"/>
+      <text x="90" y="315" class="d-ts">Phát hiện vấn đề ở giai đoạn sau → quay lại sửa giai đoạn trước (tốn kém)</text>
+    </svg>
+  </div>
+  <figcaption>Mô hình thác nước (vẽ lại theo slide). Mũi tên nét đứt là phản hồi ngược, có nhưng tốn kém.</figcaption>
+</figure>
+<p>Đặc điểm chính: các giai đoạn <strong>tách biệt, xác định rõ</strong>. Về nguyên tắc, <strong>một giai đoạn phải hoàn thành rồi mới sang giai đoạn tiếp theo</strong>. Kết quả của mỗi giai đoạn (thường là tài liệu được duyệt) là đầu vào của giai đoạn sau.</p>
+
+<div class="pros-cons">
+  <div class="pro"><h4>Khi nào thác nước hợp lý</h4><ul>
+    <li><strong>Yêu cầu đã được hiểu rõ</strong> và sẽ ít thay đổi trong quá trình thiết kế.</li>
+    <li>Dự án <strong>kỹ thuật hệ thống lớn</strong>, làm ở <strong>nhiều địa điểm</strong>: bản chất hướng kế hoạch giúp phối hợp công việc giữa các nhóm.</li>
+  </ul></div>
+  <div class="con"><h4>Nhược điểm chính</h4><ul>
+    <li><strong>Khó đáp ứng thay đổi</strong> khi quy trình đã chạy.</li>
+    <li>Chia dự án cứng nhắc thành các giai đoạn riêng nên khó đáp ứng yêu cầu thay đổi của khách hàng.</li>
+    <li>Mà <strong>rất ít hệ thống nghiệp vụ có yêu cầu ổn định</strong>.</li>
+  </ul></div>
+</div>
+<div class="note trap">
+  <span class="tag">Dễ nhầm</span>
+  <p>"Thác nước là mô hình lỗi thời, không ai dùng nữa." <strong>Không đúng.</strong> Slide nêu rõ nó vẫn được dùng cho các dự án kỹ thuật hệ thống lớn, phát triển ở nhiều nơi, nơi mà việc phối hợp theo kế hoạch quan trọng hơn sự linh hoạt. Câu trả lời đúng trong bài thi luôn là: <em>hợp với loại dự án nào</em>.</p>
+</div>
+
+<h3 id="p2-2"><span class="num">2.2</span>Phát triển tăng dần</h3>
+<p>Ý tưởng: thay vì làm cả hệ thống một lần, ta làm một <strong>phiên bản đầu</strong>, cho người dùng xem và góp ý, rồi làm tiếp thành các <strong>phiên bản trung gian</strong>, cho tới khi có <strong>phiên bản cuối</strong>. Đặc tả, phát triển và thẩm định diễn ra <strong>đồng thời, đan xen</strong>.</p>
+<figure>
+  <div class="fig">
+    <svg viewBox="0 0 880 260" role="img" aria-label="Mô hình phát triển tăng dần">
+      <defs><marker id="i1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-head"/></marker></defs>
+      <rect x="20" y="105" width="160" height="54" rx="10" class="d-box"/>
+      <text x="36" y="128" class="d-tb">Mô tả sơ lược</text><text x="36" y="147" class="d-ts">Outline description</text>
+      <rect x="230" y="14" width="240" height="232" rx="12" class="d-blue"/>
+      <text x="350" y="36" text-anchor="middle" class="d-ts">Các hoạt động diễn ra đồng thời</text>
+      <rect x="260" y="50" width="180" height="46" rx="10" class="d-acc"/><text x="350" y="78" text-anchor="middle" class="d-tb">Đặc tả</text>
+      <rect x="260" y="122" width="180" height="46" rx="10" class="d-acc"/><text x="350" y="150" text-anchor="middle" class="d-tb">Phát triển</text>
+      <rect x="260" y="194" width="180" height="46" rx="10" class="d-acc"/><text x="350" y="222" text-anchor="middle" class="d-tb">Thẩm định</text>
+      <path d="M335,96 L335,118" class="d-line" marker-end="url(#i1)"/><path d="M365,118 L365,100" class="d-line" marker-end="url(#i1)"/>
+      <path d="M335,168 L335,190" class="d-line" marker-end="url(#i1)"/><path d="M365,190 L365,172" class="d-line" marker-end="url(#i1)"/>
+      <rect x="560" y="14" width="300" height="232" rx="12" class="d-blue"/>
+      <rect x="590" y="50" width="240" height="46" rx="10" class="d-box"/><text x="710" y="78" text-anchor="middle" class="d-t">Phiên bản đầu</text>
+      <rect x="590" y="122" width="240" height="46" rx="10" class="d-box"/><text x="710" y="150" text-anchor="middle" class="d-t">Các phiên bản trung gian</text>
+      <rect x="590" y="194" width="240" height="46" rx="10" class="d-warm"/><text x="710" y="222" text-anchor="middle" class="d-tb">Phiên bản cuối</text>
+      <path d="M180,132 L226,132" class="d-line" marker-end="url(#i1)"/>
+      <path d="M440,66 L586,66" class="d-line" marker-end="url(#i1)"/><path d="M586,82 L444,82" class="d-line" marker-end="url(#i1)"/>
+      <path d="M440,138 L586,138" class="d-line" marker-end="url(#i1)"/><path d="M586,154 L444,154" class="d-line" marker-end="url(#i1)"/>
+      <path d="M440,217 L586,217" class="d-line" marker-end="url(#i1)"/>
+    </svg>
+  </div>
+  <figcaption>Phát triển tăng dần (vẽ lại theo slide). Mũi tên hai chiều: mỗi phiên bản sinh ra góp ý, góp ý quay lại thành đặc tả mới.</figcaption>
+</figure>
+<div class="pros-cons">
+  <div class="pro"><h4>Lợi ích (so với thác nước)</h4><ul>
+    <li><strong>Giảm chi phí thay đổi yêu cầu</strong>: lượng phân tích và tài liệu phải làm lại ít hơn nhiều.</li>
+    <li><strong>Dễ lấy phản hồi khách hàng</strong>: khách xem demo phần mềm và thấy đã làm được bao nhiêu.</li>
+    <li><strong>Bàn giao sớm hơn</strong>: khách hàng dùng và có lợi từ phần mềm sớm hơn.</li>
+  </ul></div>
+  <div class="con"><h4>Vấn đề</h4><ul>
+    <li><strong>Quy trình khó nhìn thấy</strong> <span class="en">(not visible)</span>: nhà quản lý cần sản phẩm định kỳ để đo tiến độ, nhưng làm tài liệu cho từng phiên bản thì không đáng chi phí.</li>
+    <li><strong>Cấu trúc hệ thống xuống cấp</strong> khi thêm increment mới. Nếu không bỏ thời gian và tiền để <strong>tái cấu trúc</strong> <span class="en">(refactoring)</span>, thay đổi liên tục sẽ làm hỏng cấu trúc, và các thay đổi sau ngày càng khó, càng tốn kém.</li>
+  </ul></div>
+</div>
+<div class="note link">
+  <span class="tag">Nối lại với Buổi 1</span>
+  <p>Nhược điểm thứ hai chạm đúng vào thuộc tính <em>maintainability</em>. Tăng dần giúp đổi yêu cầu rẻ hơn <em>trong ngắn hạn</em>, nhưng nếu không refactor thì phần mềm ngày càng khó sửa, tức là đẩy chi phí về sau. Không có bữa trưa miễn phí.</p>
+</div>
+
+<h3 id="p2-sim">Mô phỏng: khách hàng đổi yêu cầu giữa chừng</h3>
+<p>Thử xem vì sao slide nói tăng dần "giảm chi phí thay đổi". Chọn thời điểm khách hàng đổi một yêu cầu, và yêu cầu đó thuộc phần đã làm hay chưa làm:</p>
+<div class="sim" id="sim-change">
+  <div class="ex-tag">Mô phỏng</div>
+  <div class="controls" id="sim-when">
+    <button type="button" data-k="1">Đang thiết kế</button>
+    <button type="button" data-k="2" class="on">Đang lập trình</button>
+    <button type="button" data-k="3">Đang kiểm thử</button>
+    <button type="button" data-k="4">Đã đưa vào dùng</button>
+  </div>
+  <div class="controls" id="sim-where">
+    <button type="button" data-w="done" class="on">Yêu cầu thuộc phần đã làm</button>
+    <button type="button" data-w="todo">Yêu cầu thuộc phần chưa làm</button>
+  </div>
+  <div class="lane"><div class="lane-title">Thác nước</div><div class="cells" id="lane-w"></div></div>
+  <div class="lane"><div class="lane-title">Phát triển tăng dần (4 increment)</div><div class="cells" id="lane-i"></div></div>
+  <div class="legend"><span><i style="background:var(--accent-soft)"></i>đã xong</span><span><i style="background:var(--bad-soft);border-color:var(--bad)"></i>phải làm lại (phần liên quan)</span><span><i style="background:var(--story-soft);border-color:var(--story)"></i>đưa vào increment sau</span><span><i></i>chưa làm</span></div>
+  <div class="verdict" id="sim-verdict"></div>
+</div>
+<p style="font-size:.88rem;color:var(--muted)">Mô phỏng chỉ mang tính minh họa định tính. Trong thác nước, một yêu cầu đổi kéo theo sửa tài liệu yêu cầu, rồi thiết kế, rồi code… vì mỗi giai đoạn dựa trên kết quả giai đoạn trước. Trong tăng dần, ảnh hưởng thường gói trong một increment.</p>
+
+<h3 id="p2-3"><span class="num">2.3</span>Tích hợp và cấu hình</h3>
+<p>Mô hình thứ ba dựa trên <strong>tái sử dụng</strong> <span class="en">(software reuse)</span>: hệ thống được tích hợp từ các thành phần hoặc hệ thống ứng dụng có sẵn, đôi khi gọi là <strong>COTS</strong> <span class="en">(Commercial-off-the-shelf, phần mềm thương mại bán sẵn)</span>. Các thành phần tái sử dụng có thể được <strong>cấu hình</strong> để điều chỉnh hành vi và chức năng theo yêu cầu người dùng. Ngày nay, tái sử dụng là <strong>cách làm chuẩn</strong> cho nhiều loại hệ thống nghiệp vụ.</p>
+<p>Có ba loại phần mềm có thể tái sử dụng:</p>
+<div class="cards c3">
+  <div class="card"><h4>Hệ thống ứng dụng độc lập</h4><span class="en">Stand-alone application systems (COTS)</span><p>Được cấu hình để dùng trong một môi trường cụ thể. Ví dụ: một phần mềm quản lý thư viện mua về rồi thiết lập theo quy định mượn sách của trường.</p></div>
+  <div class="card"><h4>Tập đối tượng đóng gói</h4><span class="en">Collections of objects</span><p>Phát triển thành gói để tích hợp với một framework thành phần như .NET hay J2EE.</p></div>
+  <div class="card"><h4>Web service</h4><span class="en">Web services</span><p>Phát triển theo chuẩn dịch vụ, có thể gọi từ xa. Ví dụ: dịch vụ thanh toán trực tuyến, dịch vụ bản đồ.</p></div>
+</div>
+<p>Các giai đoạn chính của quy trình hướng tái sử dụng:</p>
+<figure>
+  <div class="fig">
+    <svg viewBox="0 0 880 250" role="img" aria-label="Quy trình hướng tái sử dụng">
+      <defs><marker id="r1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-head"/></marker></defs>
+      <rect x="10" y="102" width="120" height="52" rx="10" class="d-acc"/><text x="70" y="124" text-anchor="middle" class="d-t">Đặc tả</text><text x="70" y="142" text-anchor="middle" class="d-t">yêu cầu</text>
+      <rect x="170" y="48" width="130" height="52" rx="10" class="d-acc"/><text x="235" y="70" text-anchor="middle" class="d-t">Tìm kiếm</text><text x="235" y="88" text-anchor="middle" class="d-t">phần mềm</text>
+      <rect x="170" y="156" width="130" height="52" rx="10" class="d-acc"/><text x="235" y="178" text-anchor="middle" class="d-t">Đánh giá</text><text x="235" y="196" text-anchor="middle" class="d-t">phần mềm</text>
+      <rect x="340" y="102" width="130" height="52" rx="10" class="d-warm"/><text x="405" y="124" text-anchor="middle" class="d-tb">Tinh chỉnh</text><text x="405" y="142" text-anchor="middle" class="d-tb">yêu cầu</text>
+      <path d="M130,128 L150,128 L150,74 L166,74" class="d-line" marker-end="url(#r1)"/>
+      <path d="M150,128 L150,182 L166,182" class="d-line" marker-end="url(#r1)"/>
+      <path d="M300,74 L320,74 L320,128 L336,128" class="d-line" marker-end="url(#r1)"/>
+      <path d="M300,182 L320,182 L320,128" class="d-line"/>
+      <path d="M405,102 L405,20 L70,20 L70,98" class="d-dash" marker-end="url(#r1)"/>
+      <polygon points="505,128 520,113 535,128 520,143" class="d-box"/>
+      <path d="M470,128 L501,128" class="d-line" marker-end="url(#r1)"/>
+      <text x="560" y="38" class="d-ts">Có sẵn hệ thống ứng dụng</text>
+      <rect x="560" y="46" width="190" height="40" rx="10" class="d-acc"/><text x="655" y="71" text-anchor="middle" class="d-t">Cấu hình hệ thống</text>
+      <text x="560" y="122" class="d-ts">Có sẵn thành phần</text>
+      <rect x="560" y="130" width="190" height="40" rx="10" class="d-acc"/><text x="655" y="155" text-anchor="middle" class="d-t">Điều chỉnh thành phần</text>
+      <rect x="560" y="184" width="190" height="40" rx="10" class="d-acc"/><text x="655" y="209" text-anchor="middle" class="d-t">Phát triển thành phần mới</text>
+      <path d="M535,128 L545,128 L545,66 L556,66" class="d-line" marker-end="url(#r1)"/>
+      <path d="M545,128 L545,150 L556,150" class="d-line" marker-end="url(#r1)"/>
+      <path d="M545,150 L545,204 L556,204" class="d-line" marker-end="url(#r1)"/>
+      <rect x="785" y="102" width="85" height="52" rx="10" class="d-warm"/><text x="827" y="124" text-anchor="middle" class="d-t">Tích hợp</text><text x="827" y="142" text-anchor="middle" class="d-t">hệ thống</text>
+      <path d="M750,66 L768,66 L768,118 L781,118" class="d-line" marker-end="url(#r1)"/>
+      <path d="M750,150 L768,150 L768,128 L781,128" class="d-line"/>
+      <path d="M750,204 L768,204 L768,138 L781,138" class="d-line" marker-end="url(#r1)"/>
+      <text x="238" y="14" class="d-ts">Yêu cầu có thể được sửa lại cho khớp với phần mềm tìm được</text>
+    </svg>
+  </div>
+  <figcaption>Quy trình hướng tái sử dụng (vẽ lại theo slide).</figcaption>
+</figure>
+<ol>
+  <li><strong>Đặc tả yêu cầu</strong> <span class="en">(Requirements specification)</span>: xác định sơ bộ hệ thống cần gì.</li>
+  <li><strong>Tìm kiếm và đánh giá phần mềm</strong> <span class="en">(Software discovery and evaluation)</span>: tìm thành phần, hệ thống có sẵn gần với yêu cầu và đánh giá chúng.</li>
+  <li><strong>Tinh chỉnh yêu cầu</strong> <span class="en">(Requirements refinement)</span>: sửa yêu cầu cho khớp với những gì tìm được.</li>
+  <li><strong>Cấu hình hệ thống ứng dụng</strong> <span class="en">(Application system configuration)</span>: nếu có sẵn một hệ thống ứng dụng phù hợp.</li>
+  <li><strong>Điều chỉnh và tích hợp thành phần</strong> <span class="en">(Component adaptation and integration)</span>: nếu chỉ có các thành phần rời; phần còn thiếu thì phát triển mới.</li>
+</ol>
+<div class="note trap">
+  <span class="tag">Điểm khác biệt quan trọng</span>
+  <p>Ở bước 3, <strong>yêu cầu bị sửa để khớp với phần mềm có sẵn</strong>. Ở hai mô hình kia thì ngược lại: phần mềm được làm để khớp với yêu cầu. Chính chỗ này sinh ra nhược điểm "phải thỏa hiệp yêu cầu" bên dưới.</p>
+</div>
+<div class="pros-cons">
+  <div class="pro"><h4>Ưu điểm</h4><ul>
+    <li><strong>Giảm chi phí và rủi ro</strong>, vì ít phần mềm phải viết từ đầu.</li>
+    <li><strong>Bàn giao và triển khai nhanh hơn</strong>.</li>
+  </ul></div>
+  <div class="con"><h4>Nhược điểm</h4><ul>
+    <li><strong>Không tránh được thỏa hiệp yêu cầu</strong>, nên hệ thống có thể không đáp ứng đúng nhu cầu thật của người dùng.</li>
+    <li><strong>Mất quyền kiểm soát việc tiến hóa</strong> của các thành phần tái sử dụng: nhà cung cấp quyết định khi nào cập nhật, đổi gì, ngừng hỗ trợ lúc nào.</li>
+  </ul></div>
+</div>
+
+<h3 id="p2-4"><span class="num">2.4</span>Chọn mô hình nào?</h3>
+<p>Áp dụng điều kiện "hợp với dự án nào" của từng mô hình vào các tình huống sau:</p>
+<div class="exercise sorter" data-cats="Thác nước|Tăng dần|Tích hợp & cấu hình">
+  <div class="ex-tag">Chọn mô hình</div>
+  <p class="ex-q">Mô hình nào hợp nhất làm khung chính cho mỗi dự án?</p>
+  <div class="item" data-ans="0"><div class="text">Hệ thống điều khiển tín hiệu đường sắt, do ba công ty ở ba nước cùng làm. Yêu cầu bám theo bộ tiêu chuẩn an toàn đã ổn định nhiều năm.</div><div class="why">Yêu cầu hiểu rõ và ổn định, dự án lớn làm ở nhiều nơi cần phối hợp theo kế hoạch: đúng điều kiện của thác nước.</div></div>
+  <div class="item" data-ans="1"><div class="text">Startup làm app đặt món ăn. Chưa ai biết chắc người dùng sẽ thích tính năng nào.</div><div class="why">Yêu cầu chưa rõ và sẽ đổi nhiều. Cần đưa phiên bản đầu cho người dùng sớm để lấy phản hồi.</div></div>
+  <div class="item" data-ans="2"><div class="text">Thư viện một trường THPT cần quản lý mượn trả sách. Ngân sách ít, nghiệp vụ giống mọi thư viện khác.</div><div class="why">Đã có sẵn phần mềm thư viện trên thị trường; mua về và cấu hình sẽ rẻ và nhanh hơn nhiều so với tự viết.</div></div>
+  <div class="item" data-ans="1"><div class="text">Hệ thống quản lý nội bộ cho một công ty mà các phòng ban liên tục đề xuất thay đổi quy trình làm việc.</div><div class="why">Yêu cầu nghiệp vụ không ổn định; cần mô hình chịu được thay đổi.</div></div>
+  <div class="item" data-ans="2"><div class="text">Một shop thời trang nhỏ muốn có website bán hàng có giỏ hàng và thanh toán online trong 2 tuần.</div><div class="why">Có sẵn nền tảng thương mại điện tử và dịch vụ thanh toán; chủ yếu là cấu hình và tích hợp.</div></div>
+  <div class="item" data-ans="0"><div class="text">Phần mềm điều khiển cho vệ tinh. Yêu cầu được chốt chi tiết trong hợp đồng trước khi làm, và không thể sửa sau khi phóng.</div><div class="why">Yêu cầu cố định theo hợp đồng, cần phân tích kỹ trước khi làm; không có cơ hội "giao dần".</div></div>
+</div>
+<div class="note key">
+  <span class="tag">Ghi nhớ: cách lập luận khi chọn mô hình</span>
+  <p>Hỏi theo thứ tự: (1) <strong>Có phần mềm sẵn gần đủ yêu cầu không?</strong> Nếu có, nghĩ tới tích hợp và cấu hình. (2) <strong>Yêu cầu có rõ và ổn định không?</strong> Rõ và ổn định, dự án lớn nhiều bên thì thác nước; chưa rõ, hay đổi thì tăng dần. Trên thực tế, hệ thống lớn thường trộn cả ba.</p>
+</div>
+
+<!-- ================= PHẦN 3 ================= -->
+<h2 id="p3"><span class="num">3.</span>Bốn hoạt động, nhìn kỹ hơn</h2>
+<p>Quy trình thật là chuỗi đan xen các hoạt động <strong>kỹ thuật, cộng tác và quản lý</strong>, nhằm đặc tả, thiết kế, hiện thực và kiểm thử hệ thống. Bốn hoạt động cơ bản được <strong>sắp xếp khác nhau</strong> trong từng quy trình: thác nước xếp chúng <strong>tuần tự</strong>, tăng dần thì cho chúng <strong>đan xen</strong>. Giờ ta mở từng hoạt động ra xem bên trong.</p>
+
+<h3 id="p3-1"><span class="num">3.1</span>Đặc tả phần mềm</h3>
+<blockquote class="def"><strong>Đặc tả phần mềm</strong> là quá trình xác định hệ thống cần cung cấp những <strong>dịch vụ</strong> nào và các <strong>ràng buộc</strong> đối với việc vận hành và phát triển hệ thống.</blockquote>
+<p>Quá trình này gọi là <strong>kỹ nghệ yêu cầu</strong> <span class="en">(requirements engineering)</span>, gồm ba hoạt động:</p>
+<div class="cards c3">
+  <div class="card"><span class="badge">1</span><h4>Thu thập và phân tích</h4><span class="en">Elicitation and analysis</span><p>Các bên liên quan cần gì, mong đợi gì từ hệ thống?</p></div>
+  <div class="card"><span class="badge">2</span><h4>Đặc tả yêu cầu</h4><span class="en">Requirements specification</span><p>Viết chi tiết các yêu cầu.</p></div>
+  <div class="card"><span class="badge">3</span><h4>Thẩm định yêu cầu</h4><span class="en">Requirements validation</span><p>Kiểm tra yêu cầu có hợp lệ không.</p></div>
+</div>
+<p>Kết quả cuối cùng là <strong>tài liệu yêu cầu</strong> <span class="en">(requirements document)</span>, gồm yêu cầu người dùng và yêu cầu hệ thống. Ba hoạt động này lặp đi lặp lại: thẩm định phát hiện vấn đề thì quay lại thu thập, đặc tả.</p>
+<div class="note link">
+  <span class="tag">Học kỹ ở Buổi 3</span>
+  <p>Kỹ nghệ yêu cầu là cả một buổi riêng (Buổi 3). Ở đây chỉ cần nắm nó là hoạt động đầu tiên và gồm ba bước trên.</p>
+</div>
+
+<h3 id="p3-2"><span class="num">3.2</span>Thiết kế và hiện thực</h3>
+<p>Đây là quá trình <strong>biến đặc tả thành một hệ thống chạy được</strong>:</p>
+<ul>
+  <li><strong>Thiết kế</strong>: tạo ra một cấu trúc phần mềm hiện thực được đặc tả.</li>
+  <li><strong>Hiện thực</strong>: chuyển cấu trúc đó thành chương trình chạy được.</li>
+</ul>
+<p>Hai hoạt động này liên quan chặt chẽ và có thể đan xen. Mô hình chung của quá trình thiết kế:</p>
+<figure>
+  <div class="fig">
+    <svg viewBox="0 0 880 300" role="img" aria-label="Mô hình chung của quá trình thiết kế">
+      <defs><marker id="d1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-head"/></marker></defs>
+      <rect x="20" y="10" width="840" height="64" rx="10" class="d-box"/>
+      <text x="36" y="38" class="d-ta">Đầu vào</text><text x="36" y="56" class="d-ts">Design inputs</text>
+      <rect x="180" y="22" width="200" height="40" rx="8" class="d-blue"/><text x="280" y="47" text-anchor="middle" class="d-t">Thông tin nền tảng</text>
+      <rect x="400" y="22" width="200" height="40" rx="8" class="d-blue"/><text x="500" y="47" text-anchor="middle" class="d-t">Đặc tả yêu cầu</text>
+      <rect x="620" y="22" width="200" height="40" rx="8" class="d-blue"/><text x="720" y="47" text-anchor="middle" class="d-t">Mô tả dữ liệu</text>
+      <path d="M440,74 L440,98" class="d-line" marker-end="url(#d1)"/>
+      <rect x="20" y="102" width="840" height="100" rx="10" class="d-acc"/>
+      <text x="36" y="140" class="d-ta">Hoạt động</text><text x="36" y="158" class="d-ts">Design activities</text>
+      <rect x="180" y="116" width="200" height="34" rx="8" class="d-box"/><text x="280" y="138" text-anchor="middle" class="d-t">Thiết kế kiến trúc</text>
+      <rect x="400" y="116" width="200" height="34" rx="8" class="d-box"/><text x="500" y="138" text-anchor="middle" class="d-t">Thiết kế giao diện</text>
+      <rect x="620" y="116" width="200" height="34" rx="8" class="d-box"/><text x="720" y="138" text-anchor="middle" class="d-t">Thiết kế thành phần</text>
+      <rect x="400" y="160" width="200" height="34" rx="8" class="d-box"/><text x="500" y="182" text-anchor="middle" class="d-t">Thiết kế CSDL</text>
+      <path d="M380,133 L396,133" class="d-line" marker-end="url(#d1)"/><path d="M600,133 L616,133" class="d-line" marker-end="url(#d1)"/>
+      <path d="M300,150 L410,162" class="d-line" marker-end="url(#d1)"/><path d="M700,150 L590,162" class="d-line" marker-end="url(#d1)"/>
+      <path d="M440,202 L440,226" class="d-line" marker-end="url(#d1)"/>
+      <rect x="20" y="230" width="840" height="64" rx="10" class="d-warm"/>
+      <text x="36" y="258" class="d-ta">Đầu ra</text><text x="36" y="276" class="d-ts">Design outputs</text>
+      <rect x="140" y="242" width="170" height="40" rx="8" class="d-box"/><text x="225" y="267" text-anchor="middle" class="d-t">Kiến trúc hệ thống</text>
+      <rect x="320" y="242" width="170" height="40" rx="8" class="d-box"/><text x="405" y="267" text-anchor="middle" class="d-t">Đặc tả CSDL</text>
+      <rect x="500" y="242" width="170" height="40" rx="8" class="d-box"/><text x="585" y="267" text-anchor="middle" class="d-t">Đặc tả giao diện</text>
+      <rect x="680" y="242" width="170" height="40" rx="8" class="d-box"/><text x="765" y="267" text-anchor="middle" class="d-t">Đặc tả thành phần</text>
+    </svg>
+  </div>
+  <figcaption>Mô hình chung của quá trình thiết kế (vẽ lại theo slide): đầu vào → bốn hoạt động → bốn sản phẩm tương ứng.</figcaption>
+</figure>
+<div class="table-wrap"><table>
+  <tr><th>Hoạt động thiết kế</th><th>Làm gì</th><th>Ví dụ: hệ thống đăng ký học phần</th></tr>
+  <tr><td>Thiết kế kiến trúc <span class="en">(Architectural design)</span></td><td>Xác định cấu trúc tổng thể, các thành phần chính (hệ thống con, module), quan hệ giữa chúng và cách chúng được phân bố.</td><td>Chia thành module Đăng ký, Học phí, Thời khóa biểu; chạy trên web server và máy chủ CSDL.</td></tr>
+  <tr><td>Thiết kế CSDL <span class="en">(Database design)</span></td><td>Thiết kế cấu trúc dữ liệu và cách biểu diễn chúng trong cơ sở dữ liệu.</td><td>Bảng SinhVien, LopHocPhan, DangKy và quan hệ giữa chúng.</td></tr>
+  <tr><td>Thiết kế giao diện <span class="en">(Interface design)</span></td><td>Định nghĩa <strong>giao diện giữa các thành phần</strong> của hệ thống.</td><td>Module Đăng ký gọi module Học phí qua hàm <code>tinhHocPhi(maSV, hocKy)</code>.</td></tr>
+  <tr><td>Chọn và thiết kế thành phần <span class="en">(Component selection and design)</span></td><td>Tìm thành phần tái sử dụng được; nếu không có thì tự thiết kế.</td><td>Dùng lại thư viện xác thực có sẵn; tự thiết kế bộ kiểm tra môn tiên quyết.</td></tr>
+</table></div>
+<div class="note trap">
+  <span class="tag">Dễ nhầm</span>
+  <p><strong>"Interface design" ở đây không phải thiết kế giao diện người dùng (UI).</strong> Trong slide, nó là thiết kế <em>giao diện giữa các thành phần</em>, tức là cách các module nói chuyện với nhau. Rất nhiều bạn nhầm chỗ này khi làm bài.</p>
+</div>
+<p><strong>Hiện thực hệ thống</strong> <span class="en">(System implementation)</span>:</p>
+<ul>
+  <li>Phần mềm được hiện thực bằng cách <strong>viết chương trình</strong>, hoặc <strong>cấu hình một hệ thống ứng dụng</strong> (như mô hình 2.3).</li>
+  <li>Với hầu hết các loại phần mềm, thiết kế và hiện thực đan xen nhau.</li>
+  <li><strong>Lập trình là hoạt động cá nhân, không có quy trình chuẩn</strong>: mỗi lập trình viên có cách làm riêng.</li>
+  <li><strong>Gỡ lỗi</strong> <span class="en">(debugging)</span> là việc tìm lỗi trong chương trình và sửa chúng.</li>
+</ul>
+
+<h3 id="p3-3"><span class="num">3.3</span>Thẩm định phần mềm (V&amp;V)</h3>
+<blockquote class="def"><strong>Kiểm định và thẩm định</strong> <span class="en">(Verification and Validation, V&amp;V)</span> nhằm cho thấy hệ thống <strong>tuân theo đặc tả</strong> và <strong>đáp ứng yêu cầu của khách hàng</strong>.</blockquote>
+<p>Định nghĩa có hai vế, ứng với hai chữ V:</p>
+<div class="cards c2">
+  <div class="card"><span class="badge">Verification</span><h4>Kiểm định</h4><p>Hệ thống có <strong>tuân theo đặc tả</strong> không? Hay câu hỏi kinh điển: <em>"Ta có đang làm sản phẩm đúng cách không?"</em></p></div>
+  <div class="card"><span class="badge">Validation</span><h4>Thẩm định</h4><p>Hệ thống có <strong>đáp ứng nhu cầu thật của khách hàng</strong> không? Hay: <em>"Ta có đang làm đúng sản phẩm không?"</em></p></div>
+</div>
+<div class="note story">
+  <span class="tag">Ví dụ phân biệt</span>
+  <p>Đặc tả ghi "giới hạn 25 tín chỉ", và hệ thống chặn đúng ở 25: qua <strong>kiểm định</strong>. Nhưng thực ra quy chế của trường cho sinh viên năm cuối đăng ký 30 tín chỉ, đặc tả đã viết thiếu: hệ thống <strong>không qua thẩm định</strong>, dù không có một lỗi lập trình nào.</p>
+</div>
+<p>V&amp;V gồm các quá trình kiểm tra, review và <strong>kiểm thử hệ thống</strong>. Kiểm thử hệ thống là chạy hệ thống với các <strong>test case</strong> lấy từ đặc tả, dựa trên dữ liệu thật mà hệ thống sẽ xử lý. <strong>Kiểm thử là hoạt động V&amp;V được dùng nhiều nhất.</strong></p>
+
+<p><strong>Ba giai đoạn kiểm thử:</strong></p>
+<figure>
+  <div class="fig">
+    <svg viewBox="0 0 880 170" role="img" aria-label="Ba giai đoạn kiểm thử">
+      <defs><marker id="t1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-head"/></marker></defs>
+      <rect x="40" y="58" width="220" height="56" rx="12" class="d-acc"/><text x="150" y="82" text-anchor="middle" class="d-tb">Kiểm thử thành phần</text><text x="150" y="101" text-anchor="middle" class="d-ts">Component testing</text>
+      <rect x="330" y="58" width="220" height="56" rx="12" class="d-acc"/><text x="440" y="82" text-anchor="middle" class="d-tb">Kiểm thử hệ thống</text><text x="440" y="101" text-anchor="middle" class="d-ts">System testing</text>
+      <rect x="620" y="58" width="220" height="56" rx="12" class="d-warm"/><text x="730" y="82" text-anchor="middle" class="d-tb">Kiểm thử khách hàng</text><text x="730" y="101" text-anchor="middle" class="d-ts">Customer / acceptance testing</text>
+      <path d="M260,86 L326,86" class="d-line" marker-end="url(#t1)"/>
+      <path d="M550,86 L616,86" class="d-line" marker-end="url(#t1)"/>
+      <path d="M730,114 L730,150 L150,150 L150,118" class="d-dash" marker-end="url(#t1)"/>
+      <text x="440" y="164" text-anchor="middle" class="d-ts">phát hiện lỗi → quay lại sửa và kiểm thử lại thành phần</text>
+    </svg>
+  </div>
+  <figcaption>Các giai đoạn kiểm thử (vẽ lại theo slide, đơn giản hóa). Lỗi phát hiện ở giai đoạn sau dẫn tới sửa và kiểm thử lại từ thành phần.</figcaption>
+</figure>
+<div class="table-wrap"><table>
+  <tr><th>Giai đoạn</th><th>Kiểm thử cái gì</th><th>Điểm cần nhớ</th></tr>
+  <tr><td>Kiểm thử thành phần <span class="en">(Component testing)</span></td><td>Từng thành phần được kiểm thử <strong>độc lập</strong>. Thành phần có thể là hàm, đối tượng, hoặc nhóm các thực thể đó.</td><td>Thường do chính lập trình viên làm.</td></tr>
+  <tr><td>Kiểm thử hệ thống <span class="en">(System testing)</span></td><td>Kiểm thử <strong>toàn bộ hệ thống</strong>.</td><td>Đặc biệt quan trọng: kiểm thử các <strong>thuộc tính nảy sinh</strong> <span class="en">(emergent properties)</span>, tức thuộc tính chỉ xuất hiện khi các thành phần ghép lại, như hiệu năng hay độ tin cậy của cả hệ thống.</td></tr>
+  <tr><td>Kiểm thử khách hàng <span class="en">(Customer testing)</span></td><td>Kiểm thử với <strong>dữ liệu của khách hàng</strong>.</td><td>Kiểm tra hệ thống có đáp ứng nhu cầu của khách hàng không. Đây chính là thẩm định (validation).</td></tr>
+</table></div>
+
+<p><strong>Mô hình chữ V</strong> <span class="en">(V-model)</span>: trong quy trình hướng kế hoạch, kế hoạch kiểm thử được <strong>viết sẵn ngay từ các giai đoạn đặc tả và thiết kế</strong>, rồi dùng ở các giai đoạn kiểm thử tương ứng:</p>
+<figure>
+  <div class="fig">
+    <svg viewBox="0 0 880 360" role="img" aria-label="Mô hình chữ V">
+      <defs><marker id="v1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-head"/></marker></defs>
+      <rect x="20" y="20" width="190" height="44" rx="10" class="d-acc"/><text x="115" y="47" text-anchor="middle" class="d-t">Đặc tả yêu cầu</text>
+      <rect x="80" y="100" width="190" height="44" rx="10" class="d-acc"/><text x="175" y="127" text-anchor="middle" class="d-t">Đặc tả hệ thống</text>
+      <rect x="140" y="180" width="190" height="44" rx="10" class="d-acc"/><text x="235" y="207" text-anchor="middle" class="d-t">Thiết kế hệ thống</text>
+      <rect x="200" y="260" width="190" height="44" rx="10" class="d-acc"/><text x="295" y="287" text-anchor="middle" class="d-t">Thiết kế chi tiết</text>
+      <rect x="330" y="310" width="230" height="44" rx="10" class="d-warm"/><text x="445" y="337" text-anchor="middle" class="d-tb">Lập trình, test module</text>
+      <rect x="520" y="180" width="250" height="44" rx="10" class="d-blue"/><text x="645" y="207" text-anchor="middle" class="d-t">Test tích hợp hệ thống con</text>
+      <rect x="590" y="100" width="250" height="44" rx="10" class="d-blue"/><text x="715" y="127" text-anchor="middle" class="d-t">Test tích hợp hệ thống</text>
+      <rect x="660" y="20" width="200" height="44" rx="10" class="d-blue"/><text x="760" y="47" text-anchor="middle" class="d-tb">Test chấp nhận</text>
+      <path d="M100,64 L120,96" class="d-line" marker-end="url(#v1)"/>
+      <path d="M160,144 L180,176" class="d-line" marker-end="url(#v1)"/>
+      <path d="M220,224 L240,256" class="d-line" marker-end="url(#v1)"/>
+      <path d="M300,304 L350,312" class="d-line" marker-end="url(#v1)"/>
+      <path d="M540,310 L600,228" class="d-line" marker-end="url(#v1)"/>
+      <path d="M680,180 L700,148" class="d-line" marker-end="url(#v1)"/>
+      <path d="M750,100 L765,68" class="d-line" marker-end="url(#v1)"/>
+      <path d="M210,42 L656,42" class="d-dash" marker-end="url(#v1)"/><text x="433" y="35" text-anchor="middle" class="d-ts">kế hoạch test chấp nhận</text>
+      <path d="M270,122 L586,122" class="d-dash" marker-end="url(#v1)"/><text x="428" y="115" text-anchor="middle" class="d-ts">kế hoạch test tích hợp hệ thống</text>
+      <path d="M330,202 L516,202" class="d-dash" marker-end="url(#v1)"/><text x="423" y="195" text-anchor="middle" class="d-ts">kế hoạch test hệ thống con</text>
+      <text x="760" y="13" text-anchor="middle" class="d-ts">↑ đưa vào sử dụng</text>
+    </svg>
+  </div>
+  <figcaption>Mô hình chữ V (vẽ lại theo ý của slide "Testing phases in a plan-driven software process"). Bên trái: đặc tả và thiết kế. Bên phải: kiểm thử. Nét đứt: kế hoạch test được viết từ bên trái, dùng ở bên phải.</figcaption>
+</figure>
+<div class="note key">
+  <span class="tag">Ghi nhớ: ý nghĩa của chữ V</span>
+  <p>Mỗi tài liệu ở nhánh trái là cơ sở kiểm thử cho một tầng ở nhánh phải: đặc tả yêu cầu ↔ test chấp nhận, đặc tả hệ thống ↔ test tích hợp hệ thống, thiết kế hệ thống ↔ test tích hợp hệ thống con. Viết kế hoạch test sớm buộc người viết đặc tả phải viết sao cho <em>kiểm tra được</em>.</p>
+</div>
+<div class="exercise sorter" data-cats="Thành phần|Hệ thống|Khách hàng">
+  <div class="ex-tag">Thử phân loại</div>
+  <p class="ex-q">Mỗi hoạt động kiểm thử thuộc giai đoạn nào?</p>
+  <div class="item" data-ans="0"><div class="text">Viết test kiểm tra riêng hàm <code>tinhHocPhi()</code> với số tín chỉ 0, 15 và 25.</div><div class="why">Kiểm thử một thành phần (một hàm) độc lập.</div></div>
+  <div class="item" data-ans="1"><div class="text">Ghép module Đăng ký, Học phí và Thời khóa biểu rồi giả lập 20.000 người đăng nhập cùng lúc.</div><div class="why">Hiệu năng của cả hệ thống là một thuộc tính nảy sinh, chỉ kiểm thử được khi ghép toàn bộ.</div></div>
+  <div class="item" data-ans="2"><div class="text">Phòng Đào tạo chạy thử hệ thống với danh sách sinh viên và lớp học phần thật của học kỳ trước.</div><div class="why">Kiểm thử với dữ liệu của khách hàng để xem hệ thống có đáp ứng nhu cầu của họ.</div></div>
+  <div class="item" data-ans="0"><div class="text">Kiểm tra lớp <code>KiemTraTienQuyet</code> trả về đúng kết quả cho từng trường hợp môn học.</div><div class="why">Một đối tượng được kiểm thử riêng.</div></div>
+  <div class="item" data-ans="1"><div class="text">Kiểm tra toàn hệ thống vẫn chạy khi máy chủ CSDL bị khởi động lại giữa chừng.</div><div class="why">Độ tin cậy của toàn hệ thống, một thuộc tính nảy sinh.</div></div>
+</div>
+
+<h3 id="p3-4"><span class="num">3.4</span>Tiến hóa phần mềm</h3>
+<ul>
+  <li>Phần mềm vốn <strong>linh hoạt</strong> và có thể thay đổi.</li>
+  <li>Khi hoàn cảnh kinh doanh đổi, yêu cầu đổi, thì phần mềm hỗ trợ việc kinh doanh đó cũng phải tiến hóa theo.</li>
+  <li>Xưa nay có sự phân biệt giữa <strong>phát triển</strong> và <strong>tiến hóa (bảo trì)</strong>, nhưng ranh giới này <strong>ngày càng không còn ý nghĩa</strong>, vì càng ngày càng ít hệ thống hoàn toàn mới. Phần lớn "dự án mới" là sửa, mở rộng, thay thế một hệ thống có sẵn.</li>
+</ul>
+<figure>
+  <div class="fig">
+    <svg viewBox="0 0 880 210" role="img" aria-label="Quá trình tiến hóa hệ thống">
+      <defs><marker id="e1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-head"/></marker></defs>
+      <path d="M745,62 L745,20 L115,20 L115,58" class="d-line" marker-end="url(#e1)"/>
+      <rect x="20" y="62" width="190" height="52" rx="12" class="d-acc"/><text x="115" y="84" text-anchor="middle" class="d-t">Xác định yêu cầu</text><text x="115" y="102" text-anchor="middle" class="d-t">hệ thống</text>
+      <rect x="230" y="62" width="190" height="52" rx="12" class="d-acc"/><text x="325" y="84" text-anchor="middle" class="d-t">Đánh giá các</text><text x="325" y="102" text-anchor="middle" class="d-t">hệ thống hiện có</text>
+      <rect x="440" y="62" width="190" height="52" rx="12" class="d-acc"/><text x="535" y="84" text-anchor="middle" class="d-t">Đề xuất</text><text x="535" y="102" text-anchor="middle" class="d-t">thay đổi hệ thống</text>
+      <rect x="650" y="62" width="190" height="52" rx="12" class="d-acc"/><text x="745" y="93" text-anchor="middle" class="d-t">Sửa đổi hệ thống</text>
+      <path d="M210,88 L226,88" class="d-line" marker-end="url(#e1)"/><path d="M420,88 L436,88" class="d-line" marker-end="url(#e1)"/><path d="M630,88 L646,88" class="d-line" marker-end="url(#e1)"/>
+      <rect x="250" y="150" width="150" height="44" rx="6" class="d-box"/><text x="325" y="177" text-anchor="middle" class="d-t">Hệ thống hiện có</text>
+      <rect x="670" y="150" width="150" height="44" rx="6" class="d-warm"/><text x="745" y="177" text-anchor="middle" class="d-tb">Hệ thống mới</text>
+      <path d="M325,150 L325,118" class="d-line" marker-end="url(#e1)"/>
+      <path d="M745,114 L745,146" class="d-line" marker-end="url(#e1)"/>
+      <path d="M670,172 L560,172 L560,135 L360,135 L360,118" class="d-dash" marker-end="url(#e1)"/>
+    </svg>
+  </div>
+  <figcaption>Tiến hóa hệ thống (vẽ lại theo slide): hệ thống mới lại trở thành "hệ thống hiện có" cho vòng sau.</figcaption>
+</figure>
+
+<!-- ================= PHẦN 4 ================= -->
+<h2 id="p4"><span class="num">4.</span>Đối phó với thay đổi</h2>
+<p><strong>Thay đổi là điều không tránh được</strong> trong mọi dự án phần mềm lớn, vì ba lý do:</p>
+<ul>
+  <li><strong>Kinh doanh thay đổi</strong> sinh ra yêu cầu mới và yêu cầu bị sửa.</li>
+  <li><strong>Công nghệ mới</strong> mở ra khả năng hiện thực tốt hơn.</li>
+  <li><strong>Nền tảng thay đổi</strong> buộc ứng dụng phải thay đổi theo.</li>
+</ul>
+<p>Thay đổi dẫn tới <strong>làm lại</strong> <span class="en">(rework)</span>. Vì vậy chi phí thay đổi gồm <strong>cả chi phí làm lại</strong> (như phân tích lại yêu cầu) <strong>lẫn chi phí hiện thực chức năng mới</strong>.</p>
+
+<h3 id="p4-1"><span class="num">4.1</span>Hai chiến lược giảm chi phí làm lại</h3>
+<div class="cards c2">
+  <div class="card">
+    <span class="badge">Đoán trước</span><h4>Dự liệu thay đổi</h4><span class="en">Change anticipation</span>
+    <p>Quy trình có những hoạt động giúp <strong>lường trước</strong> thay đổi <strong>trước khi</strong> phải làm lại nhiều. Ví dụ: làm một <strong>bản mẫu</strong> cho khách hàng xem vài tính năng chính.</p>
+    <p><em>Ý tưởng: phát hiện thay đổi càng sớm càng rẻ.</em></p>
+  </div>
+  <div class="card">
+    <span class="badge">Chịu đựng</span><h4>Dung nạp thay đổi</h4><span class="en">Change tolerance</span>
+    <p>Quy trình được thiết kế sao cho thay đổi được tiếp nhận với <strong>chi phí tương đối thấp</strong>. Thường dùng một dạng <strong>phát triển tăng dần</strong>: thay đổi được làm trong các increment chưa phát triển; nếu không được thì chỉ phải sửa một increment (một phần nhỏ hệ thống).</p>
+    <p><em>Ý tưởng: thay đổi đến lúc nào cũng không đau lắm.</em></p>
+  </div>
+</div>
+<p>Hai kỹ thuật cụ thể tương ứng:</p>
+<div class="table-wrap"><table>
+  <tr><th>Kỹ thuật</th><th>Là gì</th><th>Hỗ trợ chiến lược</th></tr>
+  <tr><td>Làm bản mẫu hệ thống <span class="en">(System prototyping)</span></td><td>Nhanh chóng làm một phiên bản của hệ thống (hoặc một phần) để kiểm tra yêu cầu của khách hàng và tính khả thi của các quyết định thiết kế.</td><td>Dự liệu thay đổi</td></tr>
+  <tr><td>Bàn giao tăng dần <span class="en">(Incremental delivery)</span></td><td>Bàn giao từng increment cho khách hàng để nhận xét và dùng thử.</td><td>Cả <em>tránh</em> thay đổi lẫn <em>dung nạp</em> thay đổi (slide ghi: change avoidance and change tolerance)</td></tr>
+</table></div>
+
+<h3 id="p4-2"><span class="num">4.2</span>Làm bản mẫu (prototyping)</h3>
+<blockquote class="def"><strong>Bản mẫu</strong> <span class="en">(prototype)</span> là một phiên bản ban đầu của hệ thống, dùng để <strong>trình diễn ý tưởng</strong> và <strong>thử các phương án thiết kế</strong>.</blockquote>
+<p>Bản mẫu được dùng ở ba chỗ trong quy trình:</p>
+<div class="cards c3">
+  <div class="card"><h4>Kỹ nghệ yêu cầu</h4><p>Giúp <strong>thu thập</strong> và <strong>thẩm định</strong> yêu cầu: người dùng thấy bản mẫu thì nói ra được mình muốn gì.</p></div>
+  <div class="card"><h4>Thiết kế</h4><p>Khám phá các phương án và phát triển <strong>thiết kế giao diện người dùng</strong>.</p></div>
+  <div class="card"><h4>Kiểm thử</h4><p>Chạy <strong>back-to-back test</strong>: cùng một bộ test cho cả bản mẫu và hệ thống thật, kết quả khác nhau tức là có vấn đề.</p></div>
+</div>
+<p><strong>Lợi ích của làm bản mẫu:</strong> hệ thống dễ dùng hơn; sát nhu cầu thật của người dùng hơn; chất lượng thiết kế tốt hơn; dễ bảo trì hơn; giảm công sức phát triển.</p>
+<p><strong>Quy trình làm bản mẫu</strong>: bốn bước, mỗi bước có một sản phẩm:</p>
+<figure>
+  <div class="fig">
+    <svg viewBox="0 0 880 170" role="img" aria-label="Quy trình phát triển bản mẫu">
+      <defs><marker id="p1m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-head"/></marker></defs>
+      <rect x="20" y="20" width="190" height="56" rx="14" class="d-acc"/><text x="115" y="44" text-anchor="middle" class="d-t">Xác lập mục tiêu</text><text x="115" y="63" text-anchor="middle" class="d-t">của bản mẫu</text>
+      <rect x="240" y="20" width="190" height="56" rx="14" class="d-acc"/><text x="335" y="44" text-anchor="middle" class="d-t">Xác định chức năng</text><text x="335" y="63" text-anchor="middle" class="d-t">của bản mẫu</text>
+      <rect x="460" y="20" width="190" height="56" rx="14" class="d-acc"/><text x="555" y="53" text-anchor="middle" class="d-t">Làm bản mẫu</text>
+      <rect x="680" y="20" width="180" height="56" rx="14" class="d-acc"/><text x="770" y="53" text-anchor="middle" class="d-t">Đánh giá bản mẫu</text>
+      <path d="M210,48 L236,48" class="d-line" marker-end="url(#p1m)"/><path d="M430,48 L456,48" class="d-line" marker-end="url(#p1m)"/><path d="M650,48 L676,48" class="d-line" marker-end="url(#p1m)"/>
+      <path d="M115,76 L115,106" class="d-line" marker-end="url(#p1m)"/><path d="M335,76 L335,106" class="d-line" marker-end="url(#p1m)"/><path d="M555,76 L555,106" class="d-line" marker-end="url(#p1m)"/><path d="M770,76 L770,106" class="d-line" marker-end="url(#p1m)"/>
+      <rect x="45" y="110" width="140" height="44" rx="4" class="d-warm"/><text x="115" y="137" text-anchor="middle" class="d-t">Kế hoạch</text>
+      <rect x="265" y="110" width="140" height="44" rx="4" class="d-warm"/><text x="335" y="137" text-anchor="middle" class="d-t">Mô tả sơ lược</text>
+      <rect x="475" y="110" width="160" height="44" rx="4" class="d-warm"/><text x="555" y="137" text-anchor="middle" class="d-t">Bản mẫu chạy được</text>
+      <rect x="695" y="110" width="150" height="44" rx="4" class="d-warm"/><text x="770" y="137" text-anchor="middle" class="d-t">Báo cáo đánh giá</text>
+    </svg>
+  </div>
+  <figcaption>Quy trình phát triển bản mẫu (vẽ lại theo slide). Hàng dưới: sản phẩm của mỗi bước.</figcaption>
+</figure>
+<p><strong>Khi làm bản mẫu:</strong></p>
+<ul>
+  <li>Có thể dùng ngôn ngữ, công cụ làm bản mẫu nhanh.</li>
+  <li>Có thể <strong>bỏ bớt chức năng</strong>: tập trung vào những phần của sản phẩm <strong>chưa được hiểu rõ</strong>; có thể bỏ qua kiểm tra lỗi và phục hồi lỗi; tập trung vào <strong>yêu cầu chức năng</strong> hơn là yêu cầu phi chức năng như độ tin cậy và bảo mật.</li>
+</ul>
+<p><strong>Bản mẫu nên được vứt bỏ</strong> <span class="en">(throw-away prototypes)</span> sau khi dùng xong, vì nó không phải nền tảng tốt cho hệ thống thật:</p>
+<ol>
+  <li>Có thể <strong>không tinh chỉnh được</strong> để đạt các yêu cầu phi chức năng (hiệu năng, bảo mật…).</li>
+  <li>Bản mẫu thường <strong>không có tài liệu</strong>.</li>
+  <li>Cấu trúc bản mẫu thường đã <strong>xuống cấp</strong> vì bị sửa nhanh liên tục.</li>
+  <li>Bản mẫu hầu như <strong>không đạt các chuẩn chất lượng</strong> thông thường của tổ chức.</li>
+</ol>
+<div class="exercise quiz" data-answer="c">
+  <div class="ex-tag">Tình huống</div>
+  <p class="ex-q">Sau buổi demo bản mẫu hệ thống đăng ký học phần, trưởng phòng Đào tạo rất hài lòng: "Chạy được rồi mà, các em sửa thêm chút rồi đưa vào dùng luôn cho kịp học kỳ này." Trưởng nhóm nên trả lời thế nào?</p>
+  <div class="opts">
+    <button class="opt" data-opt="a" data-why="Bản mẫu thường bỏ qua kiểm tra lỗi, bảo mật, hiệu năng. Đưa vào dùng thật với 20.000 sinh viên là rủi ro rất lớn.">Đồng ý, vì khách hàng đã hài lòng là đủ.</button>
+    <button class="opt" data-opt="b" data-why="Bản mẫu vẫn có giá trị lớn: nó đã giúp chốt yêu cầu. Vấn đề chỉ là không dùng nó làm hệ thống thật.">Nói rằng bản mẫu vô dụng, phải bỏ đi và làm lại từ đầu, kể cả yêu cầu.</button>
+    <button class="opt" data-opt="c">Giải thích bản mẫu chỉ để chốt yêu cầu: nó không đạt yêu cầu phi chức năng, không có tài liệu, cấu trúc đã xuống cấp. Hệ thống thật sẽ được làm dựa trên những gì bản mẫu đã giúp làm rõ.</button>
+    <button class="opt" data-opt="d" data-why="Tối ưu hiệu năng không giải quyết được việc thiếu tài liệu, cấu trúc xuống cấp và không đạt chuẩn chất lượng.">Đồng ý, nhưng xin thêm một tuần để tối ưu hiệu năng.</button>
+  </div>
+  <div class="explain" hidden>Đây là bẫy kinh điển của làm bản mẫu. Câu trả lời dùng đúng bốn lý do "throw-away" trong slide. Giá trị của bản mẫu nằm ở <em>những gì ta học được</em> (yêu cầu đã rõ), không nằm ở code của nó.</div>
+</div>
+
+<h3 id="p4-3"><span class="num">4.3</span>Bàn giao tăng dần (incremental delivery)</h3>
+<p>Thay vì bàn giao hệ thống một lần, việc phát triển và bàn giao được chia thành các <strong>increment</strong>. Mỗi increment mang tới một phần chức năng cần có.</p>
+<ul>
+  <li>Yêu cầu người dùng được <strong>xếp độ ưu tiên</strong>; yêu cầu ưu tiên cao nhất được đưa vào các increment đầu.</li>
+  <li>Khi đã bắt đầu làm một increment thì <strong>yêu cầu của increment đó được "đóng băng"</strong>; yêu cầu của các increment sau vẫn có thể tiếp tục thay đổi.</li>
+</ul>
+<figure>
+  <div class="fig">
+    <svg viewBox="0 0 880 250" role="img" aria-label="Quy trình bàn giao tăng dần">
+      <defs><marker id="b1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-head"/></marker></defs>
+      <rect x="20" y="20" width="190" height="50" rx="14" class="d-acc"/><text x="115" y="41" text-anchor="middle" class="d-t">Xác định yêu cầu</text><text x="115" y="59" text-anchor="middle" class="d-t">sơ lược</text>
+      <rect x="235" y="20" width="190" height="50" rx="14" class="d-acc"/><text x="330" y="41" text-anchor="middle" class="d-t">Gán yêu cầu</text><text x="330" y="59" text-anchor="middle" class="d-t">vào các increment</text>
+      <rect x="450" y="20" width="190" height="50" rx="14" class="d-acc"/><text x="545" y="41" text-anchor="middle" class="d-t">Thiết kế kiến trúc</text><text x="545" y="59" text-anchor="middle" class="d-t">hệ thống</text>
+      <rect x="665" y="20" width="195" height="50" rx="14" class="d-warm"/><text x="762" y="41" text-anchor="middle" class="d-tb">Phát triển</text><text x="762" y="59" text-anchor="middle" class="d-tb">increment</text>
+      <path d="M210,45 L231,45" class="d-line" marker-end="url(#b1)"/><path d="M425,45 L446,45" class="d-line" marker-end="url(#b1)"/><path d="M640,45 L661,45" class="d-line" marker-end="url(#b1)"/>
+      <rect x="20" y="130" width="190" height="50" rx="14" class="d-blue"/><text x="115" y="160" text-anchor="middle" class="d-t">Thẩm định increment</text>
+      <rect x="235" y="130" width="190" height="50" rx="14" class="d-blue"/><text x="330" y="160" text-anchor="middle" class="d-t">Tích hợp increment</text>
+      <rect x="450" y="130" width="190" height="50" rx="14" class="d-blue"/><text x="545" y="160" text-anchor="middle" class="d-t">Thẩm định hệ thống</text>
+      <rect x="665" y="130" width="195" height="50" rx="14" class="d-warm"/><text x="762" y="160" text-anchor="middle" class="d-tb">Triển khai increment</text>
+      <path d="M720,70 L720,98 L115,98 L115,126" class="d-line" marker-end="url(#b1)"/>
+      <path d="M210,155 L231,155" class="d-line" marker-end="url(#b1)"/><path d="M425,155 L446,155" class="d-line" marker-end="url(#b1)"/><path d="M640,155 L661,155" class="d-line" marker-end="url(#b1)"/>
+      <path d="M810,130 L810,74" class="d-dash" marker-end="url(#b1)"/><text x="818" y="110" class="d-ts">chưa xong</text>
+      <path d="M762,180 L762,214" class="d-line" marker-end="url(#b1)"/><text x="772" y="204" class="d-ts">đã xong</text>
+      <rect x="690" y="218" width="145" height="28" rx="6" class="d-box"/><text x="762" y="237" text-anchor="middle" class="d-tb">Hệ thống cuối</text>
+    </svg>
+  </div>
+  <figcaption>Bàn giao tăng dần (vẽ lại theo slide). Vòng lặp: phát triển → thẩm định → tích hợp → thẩm định hệ thống → triển khai, cho tới khi hệ thống hoàn chỉnh.</figcaption>
+</figure>
+<p><strong>Phát triển tăng dần</strong> và <strong>bàn giao tăng dần</strong> nghe giống nhau nhưng khác nhau ở một điểm quan trọng:</p>
+<div class="table-wrap"><table>
+  <tr><th></th><th>Phát triển tăng dần <span class="en">(Incremental development)</span></th><th>Bàn giao tăng dần <span class="en">(Incremental delivery)</span></th></tr>
+  <tr><td>Làm gì với mỗi increment</td><td>Làm xong thì <strong>đánh giá</strong> trước khi sang increment sau.</td><td><strong>Triển khai cho người dùng cuối dùng thật</strong>.</td></tr>
+  <tr><td>Ai đánh giá</td><td>Người dùng hoặc <strong>người đại diện khách hàng</strong> <span class="en">(customer proxy)</span>.</td><td>Người dùng cuối, trong công việc thật.</td></tr>
+  <tr><td>Ghi chú</td><td>Cách làm thông thường của các phương pháp Agile.</td><td>Đánh giá thực tế hơn; nhưng <strong>khó áp dụng cho hệ thống thay thế</strong>, vì increment đầu có ít chức năng hơn hệ thống cũ đang dùng.</td></tr>
+</table></div>
+<div class="note trap">
+  <span class="tag">Dễ nhầm</span>
+  <p>Một dự án có thể <strong>phát triển</strong> tăng dần mà <strong>không bàn giao</strong> tăng dần: làm từng phần, nhóm tự đánh giá, rồi giao một lần. Chữ "bàn giao" nghĩa là người dùng thật được dùng từng phần.</p>
+</div>
+<div class="pros-cons">
+  <div class="pro"><h4>Ưu điểm của bàn giao tăng dần</h4><ul>
+    <li>Mỗi increment mang lại giá trị cho khách hàng; chức năng có sẵn <strong>sớm hơn</strong>.</li>
+    <li>Increment đầu đóng vai trò <strong>bản mẫu</strong>, giúp thu thập yêu cầu cho increment sau.</li>
+    <li><strong>Giảm rủi ro</strong> thất bại của cả dự án.</li>
+    <li>Dịch vụ ưu tiên cao nhất được giao sớm nên được <strong>kiểm thử nhiều nhất</strong>.</li>
+  </ul></div>
+  <div class="con"><h4>Vấn đề</h4><ul>
+    <li>Hầu hết hệ thống cần một bộ <strong>tiện ích cơ bản dùng chung</strong>. Nhưng yêu cầu chỉ được làm chi tiết khi tới increment đó, nên <strong>khó xác định trước</strong> những tiện ích chung mà mọi increment cần.</li>
+    <li>Bản chất quy trình lặp là đặc tả được làm <strong>song song</strong> với phần mềm. Điều này <strong>mâu thuẫn với cách mua sắm</strong> của nhiều tổ chức, nơi đặc tả đầy đủ là một phần của <strong>hợp đồng</strong>.</li>
+  </ul></div>
+</div>
+<div class="exercise quiz" data-answer="b">
+  <div class="ex-tag">Tình huống</div>
+  <p class="ex-q">Một bệnh viện muốn thay hệ thống quản lý bệnh nhân cũ (đã chạy 15 năm, đủ mọi chức năng) bằng hệ thống mới, và đề nghị "bàn giao tăng dần, mỗi tháng một phần". Vấn đề lớn nhất là gì?</p>
+  <div class="opts">
+    <button class="opt" data-opt="a" data-why="Bàn giao tăng dần thường giảm rủi ro chứ không tăng.">Bàn giao tăng dần làm tăng rủi ro thất bại của dự án.</button>
+    <button class="opt" data-opt="b">Đây là hệ thống thay thế: increment đầu có ít chức năng hơn hệ thống cũ, nên người dùng khó chịu dùng nó thay cho hệ thống họ đang có.</button>
+    <button class="opt" data-opt="c" data-why="Bàn giao tăng dần vẫn có kiểm thử; thực ra phần ưu tiên cao được kiểm thử nhiều nhất.">Bàn giao tăng dần không có giai đoạn kiểm thử.</button>
+    <button class="opt" data-opt="d" data-why="Bệnh viện không bắt buộc phải dùng thác nước; vấn đề nằm ở bản chất hệ thống thay thế.">Bệnh viện bắt buộc phải dùng mô hình thác nước.</button>
+  </div>
+  <div class="explain" hidden>Slide nêu đúng điểm này: bàn giao tăng dần <em>"khó áp dụng cho hệ thống thay thế, vì increment có ít chức năng hơn hệ thống bị thay"</em>. Ngoài ra, nếu bệnh viện muốn ký hợp đồng với đặc tả đầy đủ từ đầu, thì còn vướng thêm vấn đề mâu thuẫn với mô hình mua sắm.</div>
+</div>
+
+<!-- ================= PHẦN 5 ================= -->
+<h2 id="p5"><span class="num">5.</span>Cải tiến quy trình</h2>
+<p>Đến đây ta đã biết chọn quy trình. Câu hỏi cuối: làm sao để quy trình của một công ty <strong>tốt dần lên</strong> theo thời gian? Nhiều công ty phần mềm chọn <strong>cải tiến quy trình</strong> để nâng chất lượng phần mềm, giảm chi phí hoặc tăng tốc độ phát triển.</p>
+<blockquote class="def"><strong>Cải tiến quy trình</strong> <span class="en">(process improvement)</span> là hiểu rõ các quy trình hiện có và thay đổi chúng để <strong>tăng chất lượng sản phẩm</strong> và/hoặc <strong>giảm chi phí, thời gian phát triển</strong>.</blockquote>
+
+<h3 id="p5-1"><span class="num">5.1</span>Hai hướng cải tiến</h3>
+<div class="cards c2">
+  <div class="card"><span class="badge">Hướng trưởng thành</span><h4>Process maturity approach</h4><p>Tập trung cải tiến <strong>quản lý quy trình và dự án</strong>, đưa các thực hành SE tốt vào tổ chức. <strong>Mức trưởng thành</strong> phản ánh mức độ tổ chức đã áp dụng các thực hành kỹ thuật và quản lý tốt.</p></div>
+  <div class="card"><span class="badge">Hướng linh hoạt</span><h4>Agile approach</h4><p>Tập trung vào <strong>phát triển lặp</strong> và <strong>giảm chi phí phụ</strong> <span class="en">(overheads)</span> trong quy trình. Đặc trưng: <strong>bàn giao chức năng nhanh</strong> và <strong>phản ứng nhanh</strong> với yêu cầu thay đổi.</p></div>
+</div>
+<p>Hai hướng này đối lập khá rõ: hướng trưởng thành thêm quy trình, tài liệu, đo lường để kiểm soát; hướng Agile bớt những thứ đó để nhanh hơn. Hướng Agile sẽ học kỹ ở Buổi 6; phần còn lại của buổi này nói về hướng trưởng thành.</p>
+
+<h3 id="p5-2"><span class="num">5.2</span>Vòng cải tiến: đo, phân tích, thay đổi</h3>
+<figure>
+  <div class="fig">
+    <svg viewBox="0 0 880 200" role="img" aria-label="Vòng cải tiến quy trình">
+      <defs><marker id="c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-head"/></marker></defs>
+      <rect x="370" y="10" width="140" height="46" rx="8" class="d-acc"/><text x="440" y="39" text-anchor="middle" class="d-tb">Đo lường</text>
+      <rect x="620" y="130" width="140" height="46" rx="8" class="d-acc"/><text x="690" y="159" text-anchor="middle" class="d-tb">Phân tích</text>
+      <rect x="120" y="130" width="140" height="46" rx="8" class="d-acc"/><text x="190" y="159" text-anchor="middle" class="d-tb">Thay đổi</text>
+      <path d="M510,33 Q660,40 690,126" class="d-line" marker-end="url(#c1)"/>
+      <path d="M620,160 Q440,200 264,160" class="d-line" marker-end="url(#c1)"/>
+      <path d="M190,130 Q220,40 366,33" class="d-line" marker-end="url(#c1)"/>
+    </svg>
+  </div>
+  <figcaption>Vòng cải tiến quy trình (vẽ lại theo slide).</figcaption>
+</figure>
+<div class="table-wrap"><table>
+  <tr><th>Bước</th><th>Làm gì</th></tr>
+  <tr><td>Đo lường <span class="en">(Process measurement)</span></td><td>Đo một hoặc nhiều thuộc tính của quy trình hay sản phẩm, tạo thành <strong>đường cơ sở</strong> <span class="en">(baseline)</span> để sau này biết cải tiến có hiệu quả không.</td></tr>
+  <tr><td>Phân tích <span class="en">(Process analysis)</span></td><td>Đánh giá quy trình hiện tại, tìm ra <strong>điểm yếu và nút thắt</strong>. Có thể vẽ mô hình quy trình (còn gọi là bản đồ quy trình, <em>process map</em>).</td></tr>
+  <tr><td>Thay đổi <span class="en">(Process change)</span></td><td>Đề xuất thay đổi quy trình để khắc phục các điểm yếu đã tìm ra.</td></tr>
+</table></div>
+<p><strong>Về đo lường quy trình:</strong></p>
+<ul>
+  <li>Nên thu thập <strong>dữ liệu định lượng</strong> bất cứ khi nào có thể. Nhưng nếu tổ chức chưa có chuẩn quy trình rõ ràng thì rất khó, vì không biết đo cái gì. <strong>Có thể phải định nghĩa quy trình trước</strong> rồi mới đo được.</li>
+  <li>Số đo dùng để <strong>đánh giá</strong> cải tiến, nhưng <strong>không được để số đo dẫn dắt</strong> cải tiến. Động lực cải tiến phải là <strong>mục tiêu của tổ chức</strong>.</li>
+</ul>
+<div class="note trap">
+  <span class="tag">Vì sao "số đo không được dẫn dắt cải tiến"?</span>
+  <p>Giả sử công ty lấy "số dòng code mỗi ngày" làm thước đo năng suất và thưởng theo đó. Lập trình viên sẽ viết code dài dòng hơn, số đo tăng, nhưng phần mềm khó bảo trì hơn. Mục tiêu thật của công ty (giao phần mềm tốt, rẻ) bị bỏ quên. Số đo chỉ là công cụ để kiểm tra xem ta có đang tiến tới mục tiêu hay không.</p>
+</div>
+<p><strong>Ba loại chỉ số quy trình</strong> <span class="en">(process metrics)</span>:</p>
+<div class="cards c3">
+  <div class="card"><h4>Thời gian</h4><p>Thời gian để hoàn thành một hoạt động hay quy trình. VD: số ngày theo lịch, hoặc công sức để xong một hoạt động.</p></div>
+  <div class="card"><h4>Tài nguyên</h4><p>Tài nguyên cần cho quy trình hay hoạt động. VD: tổng công sức tính bằng người-ngày.</p></div>
+  <div class="card"><h4>Số lần xảy ra sự kiện</h4><p>Số lần một sự kiện cụ thể xảy ra. VD: số lỗi phát hiện được.</p></div>
+</div>
+
+<h3 id="p5-3"><span class="num">5.3</span>Các mức trưởng thành năng lực (CMM)</h3>
+<p>Mô hình trưởng thành năng lực <span class="en">(Capability Maturity Model)</span> do Viện Công nghệ phần mềm SEI (Đại học Carnegie Mellon, Mỹ) xây dựng, chia tổ chức thành năm mức, từ hỗn loạn đến tự cải tiến liên tục:</p>
+<figure>
+  <div class="fig">
+    <svg viewBox="0 0 880 270" role="img" aria-label="Năm mức trưởng thành">
+      <defs><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-head"/></marker></defs>
+      <rect x="20" y="210" width="160" height="50" rx="6" class="d-box"/><text x="100" y="231" text-anchor="middle" class="d-ts">Mức 1</text><text x="100" y="250" text-anchor="middle" class="d-tb">Khởi đầu</text>
+      <rect x="190" y="160" width="160" height="50" rx="6" class="d-acc"/><text x="270" y="181" text-anchor="middle" class="d-ts">Mức 2</text><text x="270" y="200" text-anchor="middle" class="d-tb">Lặp lại được</text>
+      <rect x="360" y="110" width="160" height="50" rx="6" class="d-acc"/><text x="440" y="131" text-anchor="middle" class="d-ts">Mức 3</text><text x="440" y="150" text-anchor="middle" class="d-tb">Được định nghĩa</text>
+      <rect x="530" y="60" width="160" height="50" rx="6" class="d-acc"/><text x="610" y="81" text-anchor="middle" class="d-ts">Mức 4</text><text x="610" y="100" text-anchor="middle" class="d-tb">Được quản lý</text>
+      <rect x="700" y="10" width="160" height="50" rx="6" class="d-warm"/><text x="780" y="31" text-anchor="middle" class="d-ts">Mức 5</text><text x="780" y="50" text-anchor="middle" class="d-tb">Tối ưu hóa</text>
+      <path d="M100,210 L100,185 L186,185" class="d-line" marker-end="url(#m1)"/>
+      <path d="M270,160 L270,135 L356,135" class="d-line" marker-end="url(#m1)"/>
+      <path d="M440,110 L440,85 L526,85" class="d-line" marker-end="url(#m1)"/>
+      <path d="M610,60 L610,35 L696,35" class="d-line" marker-end="url(#m1)"/>
+    </svg>
+  </div>
+  <figcaption>Năm mức trưởng thành (vẽ lại theo slide, dùng tên gọi trong phần chữ của slide).</figcaption>
+</figure>
+<div class="table-wrap"><table>
+  <tr><th>Mức</th><th>Tên (phần chữ của slide)</th><th>Đặc điểm</th></tr>
+  <tr><td>1</td><td>Khởi đầu <span class="en">(Initial)</span></td><td>Về cơ bản là <strong>không được kiểm soát</strong>. Thành công phụ thuộc vào vài cá nhân giỏi.</td></tr>
+  <tr><td>2</td><td>Lặp lại được <span class="en">(Repeatable)</span></td><td>Có và dùng các thủ tục <strong>quản lý sản phẩm</strong> (quản lý dự án). Thành công ở dự án tương tự có thể lặp lại.</td></tr>
+  <tr><td>3</td><td>Được định nghĩa <span class="en">(Defined)</span></td><td>Có và dùng các thủ tục, chiến lược <strong>quản lý quy trình</strong>: quy trình chuẩn của cả tổ chức.</td></tr>
+  <tr><td>4</td><td>Được quản lý <span class="en">(Managed)</span></td><td>Có và dùng các chiến lược <strong>quản lý chất lượng</strong>, dựa trên số đo.</td></tr>
+  <tr><td>5</td><td>Tối ưu hóa <span class="en">(Optimising)</span></td><td>Có và dùng các chiến lược <strong>cải tiến quy trình</strong> liên tục.</td></tr>
+</table></div>
+<div class="note trap">
+  <span class="tag">Dễ nhầm: slide dùng hai bộ tên</span>
+  <p>Hình "Capability maturity levels" trong slide dùng tên của phiên bản mới hơn (CMMI): <em>Initial → Managed → Defined → Quantitatively managed → Optimizing</em>. Phần chữ "The SEI capability maturity model" dùng tên của CMM gốc: <em>Initial → Repeatable → Defined → Managed → Optimising</em>.</p>
+  <p>Chú ý chữ <strong>"Managed"</strong>: trong hình nó là <strong>mức 2</strong>, trong phần chữ nó là <strong>mức 4</strong>. Khi làm bài, hãy nói rõ mình dùng bộ tên nào, hoặc mô tả bằng đặc điểm của mức thay vì chỉ ghi tên.</p>
+</div>
+<div class="exercise sorter" data-cats="Mức 1|Mức 2|Mức 3|Mức 4|Mức 5">
+  <div class="ex-tag">Thử phân loại</div>
+  <p class="ex-q">Mỗi công ty dưới đây đang ở mức trưởng thành nào (theo phần chữ của slide)?</p>
+  <div class="item" data-ans="0"><div class="text">Mỗi dự án làm một kiểu. Dự án thành công là nhờ anh trưởng nhóm "thức trắng đêm cứu dự án".</div><div class="why">Không có kiểm soát; thành công dựa vào cá nhân.</div></div>
+  <div class="item" data-ans="1"><div class="text">Mỗi dự án đều có kế hoạch, ước lượng và theo dõi tiến độ, nên dự án giống dự án cũ thường đúng hạn. Nhưng mỗi nhóm vẫn có quy trình kỹ thuật riêng.</div><div class="why">Có quản lý dự án nên lặp lại được thành công, nhưng chưa có quy trình chuẩn chung cho tổ chức.</div></div>
+  <div class="item" data-ans="2"><div class="text">Công ty có một quy trình chuẩn được tài liệu hóa đầy đủ; mỗi dự án tùy biến từ quy trình chuẩn đó.</div><div class="why">Quy trình được định nghĩa ở mức tổ chức.</div></div>
+  <div class="item" data-ans="3"><div class="text">Công ty đặt chỉ tiêu "dưới 0,5 lỗi trên 1.000 dòng code" và quản lý chất lượng từng dự án bằng số liệu đo được.</div><div class="why">Chất lượng được quản lý định lượng.</div></div>
+  <div class="item" data-ans="4"><div class="text">Mỗi quý, công ty phân tích số liệu từ mọi dự án để tìm nút thắt và chỉnh lại quy trình chuẩn.</div><div class="why">Cải tiến quy trình liên tục, dựa trên số liệu.</div></div>
+</div>
+
+<!-- ================= TỔNG KẾT ================= -->
+<h2 id="tong-ket"><span class="num">✦</span>Tổng kết và ôn tập</h2>
+
+<h3 id="ban-do">Bảng so sánh tổng hợp</h3>
+<p>Ba câu hỏi đặt ra ở đầu buổi, cho từng mô hình và kỹ thuật:</p>
+<div class="table-wrap"><table>
+  <tr><th></th><th>Sắp xếp hoạt động</th><th>Giỏi đối phó với</th><th>Hợp với</th><th>Điểm yếu</th></tr>
+  <tr><td>Thác nước</td><td>Tuần tự, xong giai đoạn này mới sang giai đoạn sau</td><td>Phối hợp nhiều nhóm, nhiều nơi</td><td>Yêu cầu rõ, ổn định; dự án kỹ thuật hệ thống lớn</td><td>Khó đáp ứng thay đổi</td></tr>
+  <tr><td>Tăng dần</td><td>Đặc tả, phát triển, thẩm định đan xen</td><td>Yêu cầu thay đổi</td><td>Hầu hết hệ thống nghiệp vụ</td><td>Khó thấy tiến độ; cấu trúc xuống cấp nếu không refactor</td></tr>
+  <tr><td>Tích hợp &amp; cấu hình</td><td>Tìm, đánh giá, tinh chỉnh yêu cầu, cấu hình, tích hợp</td><td>Chi phí và thời gian</td><td>Khi có sẵn phần mềm gần đủ yêu cầu</td><td>Thỏa hiệp yêu cầu; mất kiểm soát tiến hóa</td></tr>
+  <tr><td>Bản mẫu</td><td>Làm nhanh một phiên bản để thử</td><td>Dự liệu thay đổi (phát hiện sớm)</td><td>Yêu cầu chưa rõ; thử thiết kế UI</td><td>Không dùng làm sản phẩm thật</td></tr>
+  <tr><td>Bàn giao tăng dần</td><td>Giao từng increment cho người dùng thật</td><td>Tránh và dung nạp thay đổi</td><td>Khi người dùng dùng được từng phần</td><td>Khó với tiện ích chung, hệ thống thay thế, hợp đồng trọn gói</td></tr>
+</table></div>
+<div class="recap">
+  <div><b>Quy trình</b>Tập hoạt động có cấu trúc. Mô hình quy trình là biểu diễn trừu tượng. Mô tả gồm hoạt động, sản phẩm, vai trò, tiền/hậu điều kiện.</div>
+  <div><b>Kế hoạch hay linh hoạt</b>Lập kế hoạch hết từ đầu, hay lập dần. Thực tế pha trộn; không có quy trình đúng hay sai.</div>
+  <div><b>Thiết kế</b>Kiến trúc, CSDL, giao diện <em>giữa các thành phần</em>, chọn và thiết kế thành phần.</div>
+  <div><b>V&amp;V</b>Tuân theo đặc tả (verification) và đáp ứng khách hàng (validation). Test thành phần → hệ thống → khách hàng. Chữ V: kế hoạch test viết sớm.</div>
+  <div><b>Thay đổi</b>Dự liệu (bản mẫu) và dung nạp (tăng dần). Bản mẫu để vứt đi. Phát triển tăng dần ≠ bàn giao tăng dần.</div>
+  <div><b>Cải tiến</b>Hướng trưởng thành và hướng Agile. Vòng đo, phân tích, thay đổi. CMM 5 mức; cẩn thận hai bộ tên.</div>
+</div>
+
+<h3 id="on-tap">Câu hỏi ôn tập</h3>
+<p>Tự trả lời trước, rồi mới mở gợi ý.</p>
+
+<details class="answer"><summary>1. Phân biệt quy trình phần mềm và mô hình quy trình phần mềm. Một mô tả quy trình có thể gồm những gì?</summary><div class="ans">
+  <p>Quy trình là tập các hoạt động có cấu trúc để phát triển hệ thống. Mô hình quy trình là biểu diễn trừu tượng của quy trình, mô tả nó từ một góc nhìn nhất định.</p>
+  <p>Mô tả quy trình gồm các hoạt động và thứ tự của chúng, cùng với sản phẩm (kết quả của hoạt động), vai trò (trách nhiệm của người tham gia), tiền và hậu điều kiện.</p>
+</div></details>
+
+<details class="answer"><summary>2. So sánh quy trình hướng kế hoạch và quy trình linh hoạt.</summary><div class="ans">
+  <p>Hướng kế hoạch: mọi hoạt động được lên kế hoạch trước, tiến độ đo theo kế hoạch. Linh hoạt: kế hoạch lập tăng dần, dễ đổi quy trình theo yêu cầu thay đổi. Thực tế đa số quy trình pha trộn cả hai; không có quy trình đúng hay sai.</p>
+</div></details>
+
+<details class="answer"><summary>3. Vẽ và trình bày mô hình thác nước. Nhược điểm chính là gì, và nó phù hợp với loại dự án nào?</summary><div class="ans">
+  <p>Năm giai đoạn: xác định yêu cầu → thiết kế hệ thống và phần mềm → lập trình và test đơn vị → tích hợp và test hệ thống → vận hành và bảo trì. Về nguyên tắc, xong giai đoạn này mới sang giai đoạn sau.</p>
+  <p>Nhược điểm: khó đáp ứng thay đổi sau khi quy trình đã chạy, do chia giai đoạn cứng nhắc. Phù hợp khi yêu cầu được hiểu rõ và ít thay đổi, và với dự án kỹ thuật hệ thống lớn làm ở nhiều nơi (bản chất hướng kế hoạch giúp phối hợp).</p>
+</div></details>
+
+<details class="answer"><summary>4. Nêu lợi ích và vấn đề của phát triển tăng dần.</summary><div class="ans">
+  <p>Lợi ích: giảm chi phí đáp ứng thay đổi (ít phân tích, tài liệu phải làm lại); dễ có phản hồi khách hàng qua demo; bàn giao phần mềm hữu ích sớm hơn.</p>
+  <p>Vấn đề: quy trình khó nhìn thấy (không đáng làm tài liệu cho mọi phiên bản nên quản lý khó đo tiến độ); cấu trúc xuống cấp khi thêm increment nếu không đầu tư refactor.</p>
+</div></details>
+
+<details class="answer"><summary>5. Trình bày mô hình tích hợp và cấu hình: các loại phần mềm tái sử dụng, các giai đoạn, ưu và nhược điểm.</summary><div class="ans">
+  <p>Ba loại: hệ thống ứng dụng độc lập (COTS) được cấu hình; tập đối tượng đóng gói để tích hợp với framework như .NET, J2EE; web service gọi từ xa.</p>
+  <p>Giai đoạn: đặc tả yêu cầu; tìm kiếm và đánh giá phần mềm; tinh chỉnh yêu cầu; cấu hình hệ thống ứng dụng; điều chỉnh và tích hợp thành phần.</p>
+  <p>Ưu: giảm chi phí, rủi ro; giao nhanh. Nhược: không tránh được thỏa hiệp yêu cầu; mất kiểm soát tiến hóa của thành phần tái sử dụng.</p>
+</div></details>
+
+<details class="answer"><summary>6. Nêu bốn hoạt động thiết kế. "Interface design" trong slide có nghĩa là gì?</summary><div class="ans">
+  <p>Thiết kế kiến trúc (cấu trúc tổng thể, thành phần chính, quan hệ, phân bố); thiết kế CSDL; thiết kế giao diện; chọn và thiết kế thành phần (tìm thành phần tái sử dụng, không có thì tự thiết kế).</p>
+  <p>"Interface design" là định nghĩa giao diện <strong>giữa các thành phần</strong> của hệ thống, không phải thiết kế giao diện người dùng.</p>
+</div></details>
+
+<details class="answer"><summary>7. V&amp;V là gì? Nêu ba giai đoạn kiểm thử và ý nghĩa của mô hình chữ V.</summary><div class="ans">
+  <p>V&amp;V nhằm cho thấy hệ thống tuân theo đặc tả (verification) và đáp ứng yêu cầu khách hàng (validation); gồm kiểm tra, review và kiểm thử hệ thống. Kiểm thử là hoạt động V&amp;V phổ biến nhất.</p>
+  <p>Ba giai đoạn: kiểm thử thành phần (độc lập), kiểm thử hệ thống (toàn bộ, chú trọng thuộc tính nảy sinh), kiểm thử khách hàng (với dữ liệu khách hàng).</p>
+  <p>Mô hình chữ V: trong quy trình hướng kế hoạch, kế hoạch test được lập từ các giai đoạn đặc tả, thiết kế tương ứng (đặc tả yêu cầu → test chấp nhận; đặc tả hệ thống → test tích hợp hệ thống; thiết kế hệ thống → test tích hợp hệ thống con).</p>
+</div></details>
+
+<details class="answer"><summary>8. Thế nào là dự liệu thay đổi và dung nạp thay đổi? Mỗi chiến lược dùng kỹ thuật nào?</summary><div class="ans">
+  <p>Dự liệu thay đổi: quy trình có hoạt động lường trước thay đổi trước khi phải làm lại nhiều, ví dụ làm bản mẫu. Dung nạp thay đổi: quy trình được thiết kế để thay đổi có chi phí thấp, thường bằng phát triển tăng dần (thay đổi vào increment chưa làm, hoặc chỉ sửa một increment).</p>
+</div></details>
+
+<details class="answer"><summary>9. Bản mẫu dùng vào đâu trong quy trình? Vì sao nên vứt bỏ bản mẫu thay vì dùng làm hệ thống thật?</summary><div class="ans">
+  <p>Dùng trong kỹ nghệ yêu cầu (thu thập, thẩm định yêu cầu), thiết kế (khám phá phương án, thiết kế UI), kiểm thử (back-to-back test).</p>
+  <p>Nên vứt bỏ vì: có thể không tinh chỉnh được để đạt yêu cầu phi chức năng; thường không có tài liệu; cấu trúc xuống cấp do sửa nhanh; không đạt chuẩn chất lượng của tổ chức.</p>
+</div></details>
+
+<details class="answer"><summary>10. Phân biệt phát triển tăng dần và bàn giao tăng dần. Nêu ưu điểm và vấn đề của bàn giao tăng dần.</summary><div class="ans">
+  <p>Phát triển tăng dần: làm từng increment và đánh giá (bởi người dùng hoặc người đại diện) trước khi sang increment sau; cách làm thường thấy của Agile. Bàn giao tăng dần: triển khai increment cho người dùng cuối dùng thật; đánh giá thực tế hơn nhưng khó với hệ thống thay thế.</p>
+  <p>Ưu điểm: có giá trị sớm; increment đầu làm bản mẫu cho yêu cầu sau; giảm rủi ro; phần ưu tiên cao được test nhiều nhất. Vấn đề: khó xác định tiện ích chung; mâu thuẫn với mô hình mua sắm dùng đặc tả đầy đủ làm hợp đồng.</p>
+</div></details>
+
+<details class="answer"><summary>11. Trình bày vòng cải tiến quy trình và ba loại chỉ số quy trình. Vì sao số đo không nên dẫn dắt cải tiến?</summary><div class="ans">
+  <p>Vòng: đo lường (lập baseline) → phân tích (tìm điểm yếu, nút thắt) → thay đổi (đề xuất khắc phục) → đo lại. Chỉ số: thời gian hoàn thành hoạt động; tài nguyên cần (người-ngày); số lần xảy ra một sự kiện (số lỗi).</p>
+  <p>Số đo chỉ để đánh giá; động lực cải tiến phải là mục tiêu tổ chức. Nếu chạy theo số đo, người ta sẽ tối ưu con số thay vì mục tiêu thật.</p>
+</div></details>
+
+<details class="answer"><summary>12. Nêu năm mức của mô hình trưởng thành năng lực SEI và đặc điểm từng mức.</summary><div class="ans">
+  <p>Initial: về cơ bản không kiểm soát. Repeatable: có thủ tục quản lý sản phẩm. Defined: có thủ tục, chiến lược quản lý quy trình. Managed: có chiến lược quản lý chất lượng. Optimising: có chiến lược cải tiến quy trình.</p>
+  <p>Lưu ý: hình trong slide dùng tên CMMI (Initial, Managed, Defined, Quantitatively managed, Optimizing).</p>
+</div></details>
+
+<h3 id="thuat-ngu">Thuật ngữ Anh – Việt</h3>
+<div class="table-wrap"><table class="glossary">
+  <tr><th>Thuật ngữ</th><th>Nghĩa tiếng Việt</th></tr>
+  <tr><td>Software process</td><td>Quy trình phần mềm</td></tr>
+  <tr><td>Software process model</td><td>Mô hình quy trình phần mềm</td></tr>
+  <tr><td>Pre-/post-condition</td><td>Tiền điều kiện / hậu điều kiện</td></tr>
+  <tr><td>Plan-driven process</td><td>Quy trình hướng kế hoạch</td></tr>
+  <tr><td>Agile process</td><td>Quy trình linh hoạt</td></tr>
+  <tr><td>Waterfall model</td><td>Mô hình thác nước</td></tr>
+  <tr><td>Incremental development</td><td>Phát triển tăng dần</td></tr>
+  <tr><td>Increment</td><td>Phần tăng thêm (một đợt chức năng)</td></tr>
+  <tr><td>Refactoring</td><td>Tái cấu trúc mã</td></tr>
+  <tr><td>Integration and configuration</td><td>Tích hợp và cấu hình</td></tr>
+  <tr><td>COTS (Commercial-off-the-shelf)</td><td>Phần mềm thương mại bán sẵn</td></tr>
+  <tr><td>Requirements refinement</td><td>Tinh chỉnh yêu cầu</td></tr>
+  <tr><td>Architectural / Database / Interface design</td><td>Thiết kế kiến trúc / CSDL / giao diện (giữa thành phần)</td></tr>
+  <tr><td>Debugging</td><td>Gỡ lỗi</td></tr>
+  <tr><td>Verification and validation (V&amp;V)</td><td>Kiểm định và thẩm định</td></tr>
+  <tr><td>Component / System / Customer testing</td><td>Kiểm thử thành phần / hệ thống / khách hàng</td></tr>
+  <tr><td>Acceptance testing</td><td>Kiểm thử chấp nhận</td></tr>
+  <tr><td>Emergent property</td><td>Thuộc tính nảy sinh</td></tr>
+  <tr><td>V-model</td><td>Mô hình chữ V</td></tr>
+  <tr><td>Rework</td><td>Làm lại</td></tr>
+  <tr><td>Change anticipation / tolerance</td><td>Dự liệu / dung nạp thay đổi</td></tr>
+  <tr><td>Prototype / Throw-away prototype</td><td>Bản mẫu / bản mẫu dùng xong bỏ</td></tr>
+  <tr><td>Back-to-back testing</td><td>Kiểm thử đối chiếu</td></tr>
+  <tr><td>Incremental delivery</td><td>Bàn giao tăng dần</td></tr>
+  <tr><td>Customer proxy</td><td>Người đại diện khách hàng</td></tr>
+  <tr><td>Procurement model</td><td>Mô hình mua sắm (cách tổ chức đặt hàng phần mềm)</td></tr>
+  <tr><td>Process improvement</td><td>Cải tiến quy trình</td></tr>
+  <tr><td>Process maturity</td><td>Độ trưởng thành quy trình</td></tr>
+  <tr><td>Baseline</td><td>Đường cơ sở</td></tr>
+  <tr><td>Process metrics</td><td>Chỉ số quy trình</td></tr>
+  <tr><td>Capability Maturity Model (CMM)</td><td>Mô hình trưởng thành năng lực</td></tr>
+</table></div>
+
+<div class="done-box"><button class="btn" id="done-btn" type="button">Đánh dấu đã học xong buổi này</button></div>
+<nav class="lesson-nav" id="lesson-nav"></nav>
+<p class="footer">Nguồn: slide <em>Intro2SE · Topic 2: Software Processes</em> (10/2026). Tham khảo thêm: I. Sommerville, <em>Software Engineering</em>, chương 2.</p>
+</main>
+</div>
+
+<script>
+/* Mô phỏng chi phí làm lại khi yêu cầu thay đổi */
+(function () {
+  var W = ["Yêu cầu", "Thiết kế", "Lập trình", "Kiểm thử", "Vận hành"];
+  var k = 2, where = "done";
+  var laneW = document.getElementById("lane-w"), laneI = document.getElementById("lane-i"), out = document.getElementById("sim-verdict");
+  function cell(text, cls) { return '<div class="cell ' + (cls || "") + '">' + text + '</div>'; }
+  function render() {
+    // Thác nước: giai đoạn 0..k đã làm/đang làm đều phải xem lại phần liên quan
+    var hw = "";
+    for (var i = 0; i < W.length; i++) hw += cell(W[i], i <= k ? "redo" : "");
+    laneW.innerHTML = hw;
+    // Tăng dần: tại thời điểm k, đã xong k increment (k=4: xong cả 4)
+    var doneInc = Math.min(k, 4), hi = "", msgI;
+    for (var j = 1; j <= 4; j++) {
+      var cls = j <= doneInc ? "done" : "";
+      if (where === "done" && j === 1) cls = "redo";
+      if (where === "todo" && j === doneInc + 1) cls = "new";
+      hi += cell("Increment " + j, cls);
+    }
+    if (where === "todo" && doneInc === 4) hi += cell("Increment mới", "new");
+    laneI.innerHTML = hi;
+    if (where === "done") msgI = "làm lại <b>1 increment</b> chứa yêu cầu đó (khoảng 1/4 hệ thống).";
+    else msgI = doneInc === 4 ? "mọi increment đã xong, thay đổi thành <b>một increment mới</b>, không phải làm lại gì." : "đưa yêu cầu mới vào <b>increment sau</b>, <b>không phải làm lại</b> gì.";
+    out.innerHTML = "<b>Thác nước:</b> phải xem lại <b>" + (k + 1) + "/5 giai đoạn</b>: sửa tài liệu yêu cầu, rồi mọi giai đoạn đã làm dựa trên nó" +
+      (k === 4 ? ", kể cả triển khai lại hệ thống đang chạy." : ".") +
+      "<br><b>Tăng dần:</b> " + msgI;
+  }
+  document.querySelectorAll("#sim-when button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll("#sim-when button").forEach(function (x) { x.classList.remove("on"); });
+      b.classList.add("on"); k = parseInt(b.getAttribute("data-k"), 10); render();
+    });
+  });
+  document.querySelectorAll("#sim-where button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll("#sim-where button").forEach(function (x) { x.classList.remove("on"); });
+      b.classList.add("on"); where = b.getAttribute("data-w"); render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>
