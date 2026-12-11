@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buổi 1 · Công nghệ phần mềm là gì? — Intro2SE</title>
+<meta name="description" content="Buổi 1 môn Nhập môn Công nghệ Phần mềm: khủng hoảng phần mềm, phần mềm tốt, 4 hoạt động cơ bản, Web/Mobile/Agentic SE, đạo đức nghề nghiệp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/course.js"></script>
+<script src="assets/app.js"></script>
+</head>
+<body data-lesson="1">
+<header class="topbar">
+  <button class="icon-btn toc-toggle" id="toc-btn" type="button" title="Mục lục bài">☰</button>
+  <a class="brand" href="index.html">Intro<span>2</span>SE</a>
+  <span class="crumb">Buổi 1 · Công nghệ phần mềm là gì?</span>
+  <span class="spacer"></span>
+  <a class="icon-btn" href="index.html" style="display:inline-flex;align-items:center;text-decoration:none">Mục lục</a>
+  <button class="icon-btn" id="theme-btn" type="button" title="Đổi giao diện sáng/tối">☾</button>
+  <div class="read-progress"></div>
+</header>
+
+<div class="layout">
+<nav class="sidebar" aria-label="Mục lục bài">
+  <p class="label">Buổi 1</p>
+  <ol>
+    <li><a href="#mo-dau">Mở đầu</a></li>
+    <li><a href="#p1">1. Vấn đề: viết code thôi là chưa đủ</a>
+      <ol>
+        <li><a href="#p1-1">1.1 Khủng hoảng phần mềm</a></li>
+        <li><a href="#p1-2">1.2 Tiền đi đâu?</a></li>
+        <li><a href="#p1-3">1.3 Vì sao dự án thất bại</a></li>
+      </ol>
+    </li>
+    <li><a href="#p2">2. Phần mềm và công nghệ phần mềm</a>
+      <ol>
+        <li><a href="#p2-1">2.1 Phần mềm không chỉ là code</a></li>
+        <li><a href="#p2-2">2.2 Generic và customized</a></li>
+        <li><a href="#p2-3">2.3 Phần mềm tốt</a></li>
+        <li><a href="#p2-4">2.4 Định nghĩa SE</a></li>
+      </ol>
+    </li>
+    <li><a href="#p3">3. Bốn hoạt động cơ bản</a></li>
+    <li><a href="#p4">4. Không có công thức chung</a>
+      <ol>
+        <li><a href="#p4-1">4.1 Bốn sức ép chung</a></li>
+        <li><a href="#p4-2">4.2 Phương pháp tùy loại hệ thống</a></li>
+        <li><a href="#p4-3">4.3 Nguyên lý dùng chung</a></li>
+      </ol>
+    </li>
+    <li><a href="#p5">5. SE hôm nay</a>
+      <ol>
+        <li><a href="#p5-1">5.1 Web và cloud</a></li>
+        <li><a href="#p5-2">5.2 Mobile</a></li>
+        <li><a href="#p5-3">5.3 Agentic SE</a></li>
+      </ol>
+    </li>
+    <li><a href="#p6">6. Đạo đức nghề nghiệp</a></li>
+    <li><a href="#tong-ket">Tổng kết &amp; ôn tập</a>
+      <ol>
+        <li><a href="#ban-do">Bản đồ một trang</a></li>
+        <li><a href="#on-tap">Câu hỏi ôn tập</a></li>
+        <li><a href="#thuat-ngu">Thuật ngữ</a></li>
+      </ol>
+    </li>
+  </ol>
+</nav>
+
+<main class="lesson">
+
+<!-- ================= MỞ ĐẦU ================= -->
+<section id="mo-dau" class="lesson-head">
+  <div class="kicker">Buổi 1 · Topic 1: Introduction</div>
+  <h1>Công nghệ phần mềm là gì, và vì sao cần nó?</h1>
+  <p class="lead">Sinh viên năm hai nào cũng viết được một chương trình chạy đúng. Vậy tại sao còn cần cả một ngành học chỉ để bàn chuyện <em>làm</em> phần mềm? Buổi này trả lời câu hỏi đó, đồng thời vẽ ra khung cho tất cả các buổi sau.</p>
+
+  <div class="goals">
+    <h4>Sau buổi này bạn trả lời được</h4>
+    <ul>
+      <li>Ngành công nghệ phần mềm ra đời từ vấn đề gì, và vì sao dự án phần mềm hay thất bại.</li>
+      <li>Phần mềm gồm những gì, sản phẩm <em>generic</em> khác <em>customized</em> ở đâu, phần mềm thế nào thì gọi là "tốt".</li>
+      <li>Công nghệ phần mềm (SE) là gì, gồm 4 hoạt động nào, khác Khoa học máy tính và Kỹ thuật hệ thống ra sao.</li>
+      <li>Vì sao không có phương pháp chung cho mọi phần mềm, nhưng vẫn có nguyên lý chung.</li>
+      <li>Web, mobile và AI agent đang thay đổi nghề này thế nào; kỹ sư phần mềm có trách nhiệm đạo đức gì.</li>
+    </ul>
+  </div>
+
+  <p><strong>Cách đọc buổi này.</strong> Buổi 1 có nhiều khái niệm và nhiều danh sách. Đừng học thuộc từng gạch đầu dòng. Hãy nắm mạch sáu bước dưới đây; mỗi danh sách trong slide đều là câu trả lời cho một câu hỏi trong mạch đó.</p>
+  <div class="flow">
+    <a href="#p1">Vấn đề: vì sao viết code thôi chưa đủ</a>
+    <a href="#p2">Khái niệm: phần mềm, phần mềm tốt, SE</a>
+    <a href="#p3">Hoạt động: SE làm những việc gì</a>
+    <a href="#p4">Phạm vi: cái gì tùy, cái gì chung</a>
+    <a href="#p5">Bối cảnh: web, mobile, agent</a>
+    <a href="#p6">Trách nhiệm: đạo đức nghề</a>
+  </div>
+</section>
+
+<!-- ================= PHẦN 1 ================= -->
+<h2 id="p1"><span class="num">1.</span>Vấn đề: khi viết code thôi là chưa đủ</h2>
+
+<h3 id="p1-1"><span class="num">1.1</span>Khủng hoảng phần mềm (1968)</h3>
+<p>Cuối thập niên 1960, phần cứng máy tính mạnh lên rất nhanh. Người ta bắt đầu viết những phần mềm lớn chưa từng có: hệ điều hành, hệ thống đặt vé máy bay, hệ thống quân sự. Kết quả không như mong đợi. Năm 1968, NATO tổ chức một hội nghị (tại Garmisch, Đức) để bàn về tình trạng được gọi là <strong>khủng hoảng phần mềm</strong> <span class="en">(software crisis)</span>. Các triệu chứng:</p>
+<div class="cards c3">
+  <div class="card"><h4>Trễ hạn</h4><p>Phần mềm thường giao muộn so với kế hoạch.</p></div>
+  <div class="card"><h4>Vượt chi phí</h4><p>Chi phí thực tế cao hơn nhiều so với dự tính.</p></div>
+  <div class="card"><h4>Không tin cậy</h4><p>Nhiều ứng dụng chạy sai, chạy không ổn định.</p></div>
+  <div class="card"><h4>Khó bảo trì</h4><p>Sửa và nâng cấp phần mềm đã có rất khó khăn.</p></div>
+  <div class="card"><h4>Hiệu năng kém</h4><p>Phần mềm chạy chậm, tốn tài nguyên.</p></div>
+  <div class="card" style="background:var(--accent-soft);border-color:var(--accent)"><h4>→ Ra đời thuật ngữ</h4><p><strong>Software engineering</strong>: làm phần mềm phải được đối xử như một ngành kỹ thuật, giống xây cầu hay thiết kế mạch điện.</p></div>
+</div>
+<p>Ý tưởng cốt lõi nằm ở chữ <em>engineering</em>. Người ta không xây cầu theo cảm hứng. Họ có lý thuyết, phương pháp, quy trình, tính toán chi phí và chịu trách nhiệm về sản phẩm. Hội nghị 1968 đặt ra mục tiêu đưa cách làm đó vào việc làm phần mềm.</p>
+<div class="note key">
+  <span class="tag">Đáng suy nghĩ</span>
+  <p>Hơn 50 năm sau, năm triệu chứng trên vẫn là những thứ bạn sẽ gặp khi đi làm. Công nghệ phần mềm không xóa bỏ được chúng. Nó cung cấp cách để <strong>giảm và kiểm soát</strong> chúng.</p>
+</div>
+
+<p>Vì sao chuyện này ngày càng quan trọng hơn? Vì phần mềm đã thành hạ tầng của xã hội:</p>
+<ul>
+  <li>Nền kinh tế của <strong>mọi</strong> nước phát triển đều phụ thuộc vào phần mềm.</li>
+  <li>Ngày càng nhiều hệ thống được điều khiển bằng phần mềm: ô tô, ngân hàng, y tế, lưới điện…</li>
+  <li>Chi tiêu cho phần mềm chiếm một phần đáng kể GNP của các nước phát triển.</li>
+</ul>
+<p>Khi phần mềm hỏng, hậu quả không còn chỉ là "app bị lỗi" mà là tiền, và đôi khi là tính mạng con người. Công nghệ phần mềm quan tâm đến <strong>lý thuyết, phương pháp và công cụ</strong> cho việc phát triển phần mềm một cách chuyên nghiệp.</p>
+
+<h3 id="p1-2"><span class="num">1.2</span>Tiền đi đâu? Chi phí của phần mềm</h3>
+<p>Trước khi đọc tiếp, thử đoán xem:</p>
+<div class="exercise quiz" data-answer="c">
+  <div class="ex-tag">Đoán trước</div>
+  <p class="ex-q">Một hệ thống quản lý của ngân hàng được dùng liên tục trong 15 năm. Phần lớn tổng chi phí cho phần mềm này rơi vào đâu?</p>
+  <div class="opts">
+    <button class="opt" data-opt="a" data-why="Viết code ban đầu chỉ là một phần của giai đoạn phát triển, và giai đoạn phát triển chỉ kéo dài vài năm đầu.">Viết code ở giai đoạn đầu</button>
+    <button class="opt" data-opt="b" data-why="Slide nói ngược lại: chi phí phần mềm thường lớn hơn chi phí phần cứng, kể cả với một chiếc PC.">Mua máy chủ và phần cứng</button>
+    <button class="opt" data-opt="c">Sửa đổi, bảo trì sau khi hệ thống đã đưa vào sử dụng</button>
+    <button class="opt" data-opt="d" data-why="Đào tạo có tốn tiền, nhưng không phải khoản lớn nhất trong vòng đời phần mềm.">Đào tạo nhân viên sử dụng</button>
+  </div>
+  <div class="explain" hidden>Trong 15 năm, quy định ngân hàng thay đổi, sản phẩm mới ra đời, lỗi được phát hiện dần, hệ thống phải kết nối thêm với ứng dụng di động… Mỗi lần như vậy là một lần sửa phần mềm. Với hệ thống dùng lâu năm, tổng chi phí bảo trì có thể gấp nhiều lần chi phí phát triển ban đầu.</div>
+</div>
+
+<p>Slide đưa ra hai nhận xét về chi phí:</p>
+<ol>
+  <li><strong>Chi phí phần mềm thường lớn hơn chi phí phần cứng</strong> trong một hệ thống máy tính. Ngay cả với một chiếc PC, tiền phần mềm thường cao hơn tiền máy.</li>
+  <li><strong>Bảo trì tốn hơn phát triển.</strong> Với hệ thống có tuổi thọ dài, chi phí bảo trì có thể gấp nhiều lần chi phí phát triển.</li>
+</ol>
+<div class="costbar" aria-label="Minh họa cơ cấu chi phí">
+  <div class="row"><span>Giai đoạn phát triển</span>
+    <div class="bar"><div class="seg s1" style="width:60%">~60% xây dựng</div><div class="seg s2" style="width:40%">~40% kiểm thử</div></div></div>
+  <div class="row"><span>Cả vòng đời <br><small style="color:var(--muted)">(phần mềm đặt hàng)</small></span>
+    <div class="bar"><div class="seg s1" style="width:35%">Phát triển</div><div class="seg s3" style="width:65%">Tiến hóa / bảo trì</div></div></div>
+  <div class="hint">Dòng trên theo slide: khoảng 60% chi phí là phát triển, 40% là kiểm thử. Dòng dưới chỉ minh họa nhận xét "chi phí tiến hóa thường vượt chi phí phát triển"; tỉ lệ cụ thể khác nhau ở từng hệ thống.</div>
+</div>
+<p>Vì vậy công nghệ phần mềm quan tâm đến phát triển phần mềm <strong>hiệu quả về chi phí</strong> <span class="en">(cost-effective)</span>. Và vì khoản lớn nhất nằm ở việc <em>thay đổi</em>, viết phần mềm dễ sửa là một mục tiêu kinh tế, không chỉ là chuyện "code cho đẹp". Ý này sẽ quay lại ở mục 2.3.</p>
+<div class="note trap">
+  <span class="tag">Dễ nhầm</span>
+  <p>"Bảo trì" trong phần mềm không giống bảo trì máy móc. Phần mềm không bị mòn. Bảo trì phần mềm chủ yếu là <strong>thay đổi nó</strong>: sửa lỗi, thêm chức năng, thích nghi với môi trường mới. Vì thế từ thường dùng trong SE là <em>evolution</em> (tiến hóa).</p>
+</div>
+
+<h3 id="p1-3"><span class="num">1.3</span>Vì sao dự án phần mềm thất bại?</h3>
+<div class="note story">
+  <span class="tag">Tình huống</span>
+  <p>Một trường đại học thuê một công ty làm hệ thống <strong>đăng ký học phần</strong> mới, dự kiến 6 tháng. Dưới đây là những chuyện rất có thể xảy ra:</p>
+  <ul>
+    <li>Phòng Đào tạo, các khoa, phòng Tài chính và sinh viên đều có yêu cầu riêng. Không ai nắm hết toàn bộ quy chế.</li>
+    <li>Hệ thống phải chịu hàng chục nghìn sinh viên đăng nhập cùng lúc vào giờ mở đăng ký.</li>
+    <li>Tháng thứ ba, trường đổi cách tính học phí.</li>
+    <li>Trưởng nhóm lập trình nghỉ việc. Người mới không hiểu được code vì không có tài liệu.</li>
+    <li>Nhóm làm theo kiểu "code trước, tính sau", không ai viết đặc tả hay lên kế hoạch kiểm thử.</li>
+  </ul>
+</div>
+<p>Slide gom các nguyên nhân thất bại thành <strong>ba nhóm</strong>. Mỗi nhóm trả lời một câu hỏi khác nhau:</p>
+<div class="cards">
+  <div class="card">
+    <span class="badge">A · Hệ thống quá phức tạp</span>
+    <p>Tức là bản thân bài toán đã khó.</p>
+    <ul>
+      <li>Hệ thống phải giao <strong>nhanh hơn</strong>, <strong>lớn hơn</strong>, <strong>phức tạp hơn</strong>, có những khả năng trước đây tưởng là không thể làm được.</li>
+      <li>Nhiều người với nền tảng khác nhau cùng tham gia phát triển.</li>
+      <li>Thường <strong>không một ai</strong> hiểu được toàn bộ hệ thống và toàn bộ yêu cầu.</li>
+      <li>Có hệ thống khó hiểu đến mức không bao giờ làm xong.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <span class="badge">B · Mọi thứ thay đổi</span>
+    <p>Tức là bài toán không đứng yên.</p>
+    <ul>
+      <li>Yêu cầu bị cập nhật khi phát hiện lỗi, và khi đội phát triển hiểu rõ hơn về lĩnh vực ứng dụng.</li>
+      <li>Dự án dài thì nhân sự ra vào nhiều.</li>
+      <li>Công nghệ quan trọng thay đổi ngay trong lúc đang làm.</li>
+      <li>Khách hàng đổi ý giữa chừng.</li>
+    </ul>
+    <p><strong>⇒ Không thể có một bộ yêu cầu cố định (static) ngay từ đầu.</strong></p>
+  </div>
+  <div class="card">
+    <span class="badge">C · Không dùng phương pháp SE</span>
+    <p>Tức là cách làm sai.</p>
+    <ul>
+      <li>Viết chương trình mà không cần phương pháp SE thì khá dễ.</li>
+      <li>Nhiều công ty "trôi" dần vào việc làm phần mềm khi sản phẩm, dịch vụ của họ phát triển. Họ không dùng phương pháp SE trong công việc hằng ngày.</li>
+      <li>Kết quả: phần mềm <strong>đắt hơn và kém tin cậy hơn</strong> mức đáng ra phải có.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="exercise sorter" data-cats="A · Phức tạp|B · Thay đổi|C · Không dùng phương pháp">
+  <div class="ex-tag">Thử phân loại</div>
+  <p class="ex-q">Mỗi sự việc trong dự án đăng ký học phần thuộc nhóm nguyên nhân nào?</p>
+  <div class="item" data-ans="0"><div class="text">Không ai trong trường nắm hết mọi quy chế liên quan đến đăng ký học phần.</div><div class="why">Không một người nào hiểu toàn bộ yêu cầu. Đây là dấu hiệu điển hình của độ phức tạp.</div></div>
+  <div class="item" data-ans="1"><div class="text">Giữa dự án, trường đổi cách tính học phí.</div><div class="why">Yêu cầu thay đổi trong lúc đang phát triển.</div></div>
+  <div class="item" data-ans="2"><div class="text">Nhóm viết code ngay từ ngày đầu, không viết tài liệu, không kiểm thử có kế hoạch.</div><div class="why">Bài toán không đổi; chính cách làm đã bỏ qua phương pháp SE.</div></div>
+  <div class="item" data-ans="0"><div class="text">Hệ thống phải phục vụ hàng chục nghìn sinh viên đăng nhập cùng lúc.</div><div class="why">Đây là yêu cầu khó ngay từ đầu (quy mô lớn), không phải một sự thay đổi.</div></div>
+  <div class="item" data-ans="1"><div class="text">Thư viện giao diện mà nhóm chọn ngừng được hỗ trợ khi dự án đang làm.</div><div class="why">Công nghệ thay đổi trong quá trình phát triển.</div></div>
+  <div class="item" data-ans="1"><div class="text">Xem bản demo xong, phòng Đào tạo nói: "À, chúng tôi cần thêm chức năng xét môn tiên quyết."</div><div class="why">Khách hàng hiểu rõ hơn nhu cầu của mình khi thấy sản phẩm, nên yêu cầu thay đổi. Chuyện này rất phổ biến.</div></div>
+</div>
+
+<div class="note link">
+  <span class="tag">Liên hệ các buổi sau</span>
+  <p>Kết luận của nhóm B, <em>"không thể có bộ yêu cầu cố định"</em>, là một trong những ý quan trọng nhất của cả môn. Các mô hình quy trình ở Buổi 2 và Agile ở Buổi 6 phần lớn là những cách khác nhau để đối phó với chuyện này. Kỹ nghệ yêu cầu ở Buổi 3 cũng có hẳn một phần về <em>quản lý thay đổi yêu cầu</em>.</p>
+</div>
+
+<!-- ================= PHẦN 2 ================= -->
+<h2 id="p2"><span class="num">2.</span>Phần mềm và công nghệ phần mềm là gì?</h2>
+<p>Phần 1 cho thấy vấn đề. Trước khi bàn cách giải quyết, cần thống nhất vài khái niệm: phần mềm là gì, có những loại nào, thế nào là "tốt", và ngành SE bao trùm những gì.</p>
+
+<h3 id="p2-1"><span class="num">2.1</span>Phần mềm không chỉ là code</h3>
+<blockquote class="def"><strong>Phần mềm</strong> <span class="en">(software)</span> là các chương trình máy tính cùng với <strong>tài liệu đi kèm</strong>.</blockquote>
+<p>Tài liệu ở đây gồm tài liệu yêu cầu, thiết kế, hướng dẫn cài đặt, hướng dẫn sử dụng, cùng dữ liệu cấu hình để chương trình chạy đúng.</p>
+<div class="note trap">
+  <span class="tag">Dễ nhầm</span>
+  <p>Nộp mỗi source code chưa phải là nộp đủ "phần mềm". Quay lại tình huống ở mục 1.3: trưởng nhóm nghỉ việc, người mới không sửa được code vì không có tài liệu. Thiếu tài liệu thì phần mềm vẫn chạy, nhưng gần như không thể bảo trì, mà bảo trì lại là khoản tốn nhất (mục 1.2).</p>
+</div>
+
+<h3 id="p2-2"><span class="num">2.2</span>Hai loại sản phẩm: generic và customized</h3>
+<div class="table-wrap"><table>
+  <tr><th></th><th>Sản phẩm generic <span class="en">(đại trà)</span></th><th>Sản phẩm customized <span class="en">(đặt hàng)</span></th></tr>
+  <tr><td>Là gì</td><td>Hệ thống độc lập, được đem bán cho <strong>bất kỳ khách hàng nào</strong> muốn mua.</td><td>Phần mềm do <strong>một khách hàng cụ thể</strong> đặt làm theo nhu cầu riêng.</td></tr>
+  <tr><td>Ví dụ trong slide</td><td>Phần mềm đồ họa, công cụ quản lý dự án, phần mềm CAD, phần mềm cho một thị trường riêng như <em>hệ thống đặt lịch hẹn cho nha sĩ</em>.</td><td>Hệ thống điều khiển nhúng, phần mềm điều khiển không lưu, hệ thống giám sát giao thông.</td></tr>
+  <tr><td>Ai sở hữu đặc tả, ai quyết định thay đổi</td><td><strong>Nhà phát triển</strong></td><td><strong>Khách hàng</strong></td></tr>
+</table></div>
+<div class="note key">
+  <span class="tag">Ghi nhớ</span>
+  <p>Tiêu chí phân biệt cốt lõi là <strong>ai sở hữu đặc tả</strong>, tức ai quyết định phần mềm phải làm gì và đổi thế nào. Quy mô hay lĩnh vực của phần mềm không phải là tiêu chí.</p>
+</div>
+<div class="note trap">
+  <span class="tag">Dễ nhầm</span>
+  <p>"Hệ thống đặt lịch hẹn cho nha sĩ" nghe như làm riêng, nhưng slide xếp nó vào <strong>generic</strong>. Lý do: nó được bán cho mọi phòng khám nha khoa, và nhà phát triển tự quyết định thêm tính năng gì. "Dành cho một ngành hẹp" không có nghĩa là "đặt hàng".</p>
+  <p>Trên thực tế, ranh giới hai loại ngày càng mờ. Nhiều hệ thống lớn (ví dụ các phần mềm ERP cho doanh nghiệp) là một sản phẩm generic được tùy biến riêng cho từng khách hàng.</p>
+</div>
+<div class="exercise sorter" data-cats="Generic|Customized">
+  <div class="ex-tag">Thử phân loại</div>
+  <p class="ex-q">Phần mềm nào là generic, phần mềm nào là customized?</p>
+  <div class="item" data-ans="0"><div class="text">Microsoft Word</div><div class="why">Bán cho bất kỳ ai; Microsoft quyết định tính năng.</div></div>
+  <div class="item" data-ans="1"><div class="text">Hệ thống điều khiển không lưu cho một sân bay quốc tế</div><div class="why">Do bên quản lý sân bay đặt làm; họ quyết định yêu cầu.</div></div>
+  <div class="item" data-ans="0"><div class="text">App quản lý lịch hẹn nha khoa, bán qua mạng cho mọi phòng khám</div><div class="why">Ngành hẹp nhưng vẫn bán đại trà; nhà phát triển sở hữu đặc tả.</div></div>
+  <div class="item" data-ans="1"><div class="text">Hệ thống đăng ký học phần trường thuê một công ty làm riêng</div><div class="why">Trường là khách hàng cụ thể, và trường quyết định hệ thống phải làm gì.</div></div>
+  <div class="item" data-ans="0"><div class="text">AutoCAD</div><div class="why">Phần mềm CAD bán cho mọi kỹ sư, kiến trúc sư.</div></div>
+  <div class="item" data-ans="1"><div class="text">Phần mềm điều khiển nhúng cho dây chuyền sản xuất của một nhà máy cụ thể</div><div class="why">Làm theo đơn đặt hàng của một nhà máy, theo dây chuyền riêng của họ.</div></div>
+</div>
+
+<h3 id="p2-3"><span class="num">2.3</span>Phần mềm thế nào thì gọi là tốt?</h3>
+<p>Đương nhiên phần mềm phải làm đúng <strong>chức năng</strong> và đạt <strong>hiệu năng</strong> mà người dùng cần. Ngoài ra, slide nêu <strong>bốn thuộc tính cốt lõi</strong>:</p>
+<div class="cards c2">
+  <div class="card">
+    <h4>Khả năng bảo trì</h4><span class="en">Maintainability</span>
+    <p>Phần mềm được viết sao cho có thể <strong>tiến hóa</strong> theo nhu cầu thay đổi của khách hàng. Đây là thuộc tính <strong>then chốt</strong>, vì thay đổi là điều chắc chắn sẽ xảy ra trong một môi trường kinh doanh luôn biến động.</p>
+  </div>
+  <div class="card">
+    <h4>Tin cậy và bảo mật</h4><span class="en">Dependability and security</span>
+    <p>Gồm độ tin cậy (reliability), bảo mật (security) và an toàn (safety). Khi hệ thống gặp sự cố thì không được gây thiệt hại vật chất hay kinh tế. Người dùng có ý đồ xấu không được truy cập hay phá hoại hệ thống.</p>
+  </div>
+  <div class="card">
+    <h4>Hiệu quả</h4><span class="en">Efficiency</span>
+    <p>Không lãng phí tài nguyên hệ thống như bộ nhớ và thời gian xử lý của CPU. Hiệu quả bao gồm độ phản hồi, thời gian xử lý, mức sử dụng bộ nhớ…</p>
+  </div>
+  <div class="card">
+    <h4>Khả năng chấp nhận</h4><span class="en">Acceptability</span>
+    <p>Phần mềm phải được <strong>loại người dùng mà nó nhắm tới</strong> chấp nhận: dễ hiểu, dễ dùng, và tương thích với các hệ thống khác họ đang dùng.</p>
+  </div>
+</div>
+<div class="note link">
+  <span class="tag">Nối lại với mục 1.2</span>
+  <p>Vì sao <em>maintainability</em> được gọi là "critical"? Vì chi phí lớn nhất của phần mềm nằm ở giai đoạn thay đổi. Phần mềm khó sửa thì mỗi lần thay đổi đều tốn kém, và lần nào cũng phải thay đổi.</p>
+</div>
+<div class="note trap">
+  <span class="tag">Dễ nhầm</span>
+  <p><em>Acceptability</em> không có nghĩa là "giao diện đẹp". Nó phụ thuộc vào <strong>ai</strong> dùng phần mềm. Một công cụ dòng lệnh hoàn toàn chấp nhận được với kỹ sư hệ thống, nhưng không chấp nhận được với nhân viên phòng Đào tạo.</p>
+</div>
+<div class="exercise sorter" data-cats="Maintainability|Dependability & security|Efficiency|Acceptability">
+  <div class="ex-tag">Thử phân loại</div>
+  <p class="ex-q">Mỗi lời phàn nàn về hệ thống đăng ký học phần cho thấy hệ thống kém ở thuộc tính nào?</p>
+  <div class="item" data-ans="0"><div class="text">"Muốn thêm một loại học phí mới mà phải sửa ở 40 chỗ khác nhau trong code."</div><div class="why">Phần mềm khó thay đổi, tức là kém khả năng bảo trì.</div></div>
+  <div class="item" data-ans="1"><div class="text">"Một sinh viên sửa được điểm của mình bằng cách đổi tham số trên URL."</div><div class="why">Người dùng có ý đồ xấu truy cập được vào chỗ không được phép, tức là lỗi bảo mật.</div></div>
+  <div class="item" data-ans="2"><div class="text">"Hệ thống vẫn chạy, nhưng mỗi trang mất gần một phút mới tải xong."</div><div class="why">Hệ thống không sập, chỉ chậm. Đây là vấn đề độ phản hồi và thời gian xử lý.</div></div>
+  <div class="item" data-ans="3"><div class="text">"Phòng Đào tạo không chịu dùng vì phải gõ lệnh, và không xuất được ra Excel như họ vẫn làm."</div><div class="why">Phần mềm không hợp với người dùng mục tiêu và không tương thích với công cụ họ đang dùng.</div></div>
+  <div class="item" data-ans="1"><div class="text">"Thỉnh thoảng hệ thống tự hủy môn sinh viên đã đăng ký mà không rõ lý do."</div><div class="why">Hệ thống chạy sai, gây thiệt hại cho người dùng, tức là kém tin cậy.</div></div>
+  <div class="item" data-ans="2"><div class="text">"App trên điện thoại ngốn pin chỉ để hiện thời khóa biểu."</div><div class="why">Phần mềm lãng phí tài nguyên của thiết bị.</div></div>
+</div>
+
+<h3 id="p2-4"><span class="num">2.4</span>Định nghĩa công nghệ phần mềm</h3>
+<blockquote class="def"><strong>Công nghệ phần mềm</strong> <span class="en">(software engineering)</span> là một <strong>ngành kỹ thuật</strong>, quan tâm đến <strong>mọi khía cạnh</strong> của việc sản xuất phần mềm, từ những giai đoạn đầu khi đặc tả hệ thống cho đến khi bảo trì hệ thống sau khi đã đưa vào sử dụng.</blockquote>
+<p>Có hai cụm từ trong định nghĩa cần hiểu đúng:</p>
+<div class="cards c2">
+  <div class="card">
+    <h4>"Ngành kỹ thuật"</h4><span class="en">Engineering discipline</span>
+    <p>Áp dụng lý thuyết và phương pháp phù hợp để giải quyết vấn đề, <strong>trong giới hạn của tổ chức và tài chính</strong>. Kỹ sư không đi tìm lời giải hoàn hảo. Họ tìm lời giải đủ tốt với ngân sách, thời hạn và con người có thật.</p>
+  </div>
+  <div class="card">
+    <h4>"Mọi khía cạnh"</h4><span class="en">All aspects of software production</span>
+    <p>Không chỉ là kỹ thuật lập trình, mà còn có <strong>quản lý dự án</strong> và việc <strong>phát triển công cụ, phương pháp</strong> hỗ trợ sản xuất phần mềm.</p>
+  </div>
+</div>
+<p>SE hay bị nhầm với hai ngành gần nó. Bảng dưới đây so sánh ba ngành:</p>
+<div class="table-wrap"><table>
+  <tr><th>Ngành</th><th>Quan tâm chính</th><th>Một câu hỏi điển hình</th></tr>
+  <tr><td>Khoa học máy tính <span class="en">(Computer Science)</span></td><td><strong>Lý thuyết và nền tảng</strong></td><td>"Thuật toán này có độ phức tạp bao nhiêu? Bài toán này có giải được không?"</td></tr>
+  <tr><td>Công nghệ phần mềm <span class="en">(Software Engineering)</span></td><td><strong>Thực tiễn</strong> phát triển và giao phần mềm hữu ích</td><td>"Làm sao giao hệ thống đăng ký học phần đúng hạn, đúng ngân sách, và về sau còn sửa được?"</td></tr>
+  <tr><td>Kỹ thuật hệ thống <span class="en">(System Engineering)</span></td><td><strong>Mọi khía cạnh</strong> của hệ thống dựa trên máy tính: phần cứng, phần mềm, quy trình vận hành. SE là <strong>một phần</strong> của nó.</td><td>"Hệ thống bán vé tàu gồm máy chủ, máy bán vé, phần mềm và quy trình nhân viên; chúng phối hợp với nhau thế nào?"</td></tr>
+</table></div>
+
+<div class="exercise quiz" data-answer="b">
+  <div class="ex-tag">Kiểm tra nhanh</div>
+  <p class="ex-q">Câu nào mô tả đúng nhất công nghệ phần mềm?</p>
+  <div class="opts">
+    <button class="opt" data-opt="a" data-why="Thiếu nhiều thứ. SE bao gồm cả đặc tả, quản lý dự án, công cụ và bảo trì, không chỉ lập trình.">Ngành nghiên cứu cách lập trình sao cho đúng và nhanh.</button>
+    <button class="opt" data-opt="b">Ngành kỹ thuật lo mọi khía cạnh làm ra phần mềm, từ đặc tả đến bảo trì, trong giới hạn về tổ chức và tài chính.</button>
+    <button class="opt" data-opt="c" data-why="Đó là Kỹ thuật hệ thống (System Engineering). SE chỉ là một phần trong đó.">Ngành lo mọi khía cạnh của hệ thống máy tính, gồm cả phần cứng và quy trình vận hành.</button>
+    <button class="opt" data-opt="d" data-why="Lý thuyết và nền tảng là trọng tâm của Khoa học máy tính. SE thiên về thực tiễn.">Ngành nghiên cứu lý thuyết và nền tảng của tính toán.</button>
+  </div>
+  <div class="explain" hidden>Đáp án này có đủ ba ý của định nghĩa: là một <em>ngành kỹ thuật</em>, bao trùm <em>mọi khía cạnh</em>, và kéo dài <em>từ đặc tả đến bảo trì</em>.</div>
+</div>
+
+<p><strong>Vì sao đáng đầu tư vào SE?</strong> Slide nêu hai lý do:</p>
+<ol>
+  <li>Cá nhân và xã hội ngày càng phụ thuộc vào các hệ thống phần mềm phức tạp. Ta cần làm ra hệ thống <strong>tin cậy</strong>, và làm một cách <strong>kinh tế và nhanh chóng</strong>.</li>
+  <li><strong>Về lâu dài, dùng phương pháp SE thường rẻ hơn</strong> so với viết phần mềm như một dự án lập trình cá nhân. Lý do: với hầu hết các loại hệ thống, phần lớn chi phí là chi phí thay đổi sau khi đưa vào sử dụng.</li>
+</ol>
+<div class="table-wrap"><table>
+  <tr><th></th><th>Bài tập lập trình cá nhân</th><th>Phần mềm chuyên nghiệp</th></tr>
+  <tr><td>Ai dùng</td><td>Chính bạn, thầy cô chấm bài</td><td>Người khác, thường là rất nhiều người</td></tr>
+  <tr><td>Dùng bao lâu</td><td>Đến lúc nộp bài</td><td>Nhiều năm</td></tr>
+  <tr><td>Ai sửa</td><td>Chính bạn, nếu có sửa</td><td>Người khác, có khi là người chưa từng gặp bạn</td></tr>
+  <tr><td>Hỏng thì sao</td><td>Mất điểm</td><td>Mất tiền, mất dữ liệu, có khi nguy hiểm tới người</td></tr>
+  <tr><td>Có cần quy trình, tài liệu không</td><td>Thường là không</td><td>Không có thì chi phí thay đổi sẽ đội lên rất nhiều</td></tr>
+</table></div>
+
+<!-- ================= PHẦN 3 ================= -->
+<h2 id="p3"><span class="num">3.</span>SE làm những việc gì? Bốn hoạt động cơ bản</h2>
+<p>Dù làm phần mềm gì, theo cách nào, mọi dự án đều có bốn hoạt động cơ bản <span class="en">(software process activities)</span>:</p>
+<figure>
+  <div class="fig">
+    <svg viewBox="0 0 880 250" role="img" aria-label="Bốn hoạt động cơ bản của quy trình phần mềm">
+      <defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-head"/></marker></defs>
+      <text x="440" y="22" text-anchor="middle" class="d-ts">Sắp xếp và lặp lại bốn hoạt động này theo cách nào chính là "quy trình phần mềm" (Buổi 2, Buổi 6)</text>
+      <rect x="20" y="45" width="185" height="120" rx="12" class="d-acc"/>
+      <text x="40" y="74" class="d-tb">Đặc tả</text><text x="40" y="94" class="d-ts">Specification</text>
+      <text x="40" y="122" class="d-t">Làm cái gì?</text><text x="40" y="148" class="d-ta">→ Buổi 3</text>
+      <rect x="235" y="45" width="185" height="120" rx="12" class="d-acc"/>
+      <text x="255" y="74" class="d-tb">Phát triển</text><text x="255" y="94" class="d-ts">Development</text>
+      <text x="255" y="122" class="d-t">Thiết kế và lập trình</text><text x="255" y="148" class="d-ta">→ Buổi 4, 5</text>
+      <rect x="450" y="45" width="185" height="120" rx="12" class="d-acc"/>
+      <text x="470" y="74" class="d-tb">Thẩm định</text><text x="470" y="94" class="d-ts">Validation</text>
+      <text x="470" y="122" class="d-t">Có đúng thứ cần?</text><text x="470" y="148" class="d-ts">→ các buổi sau</text>
+      <rect x="665" y="45" width="195" height="120" rx="12" class="d-warm"/>
+      <text x="685" y="74" class="d-tb">Tiến hóa</text><text x="685" y="94" class="d-ts">Evolution</text>
+      <text x="685" y="122" class="d-t">Đổi theo nhu cầu mới</text><text x="685" y="148" class="d-ts">→ khoản tốn nhất (1.2)</text>
+      <path d="M205,105 L231,105" class="d-line" marker-end="url(#a3)"/>
+      <path d="M420,105 L446,105" class="d-line" marker-end="url(#a3)"/>
+      <path d="M635,105 L661,105" class="d-line" marker-end="url(#a3)"/>
+      <path d="M762,165 L762,210 L112,210 L112,169" class="d-dash" marker-end="url(#a3)"/>
+      <text x="437" y="232" text-anchor="middle" class="d-ts">Yêu cầu mới, thị trường đổi → đặc tả lại → vòng mới</text>
+    </svg>
+  </div>
+  <figcaption>Bốn hoạt động và buổi học tương ứng. Mũi tên quay lại cho thấy phần mềm không làm một lần là xong.</figcaption>
+</figure>
+<div class="table-wrap"><table>
+  <tr><th>Hoạt động</th><th>Nội dung (theo slide)</th><th>Ví dụ: hệ thống đăng ký học phần</th></tr>
+  <tr><td>Đặc tả<br><span class="en">Specification</span></td><td>Khách hàng và kỹ sư cùng xác định phần mềm cần làm ra và các <strong>ràng buộc</strong> khi nó vận hành.</td><td>"Sinh viên không được đăng ký quá 25 tín chỉ." "Hệ thống phải chịu 20.000 người dùng cùng lúc."</td></tr>
+  <tr><td>Phát triển<br><span class="en">Development</span></td><td>Phần mềm được <strong>thiết kế và lập trình</strong>.</td><td>Thiết kế cơ sở dữ liệu, chia module, viết code chức năng đăng ký.</td></tr>
+  <tr><td>Thẩm định<br><span class="en">Validation</span></td><td>Kiểm tra để bảo đảm phần mềm <strong>đúng là thứ khách hàng cần</strong>.</td><td>Cho sinh viên dùng thử bản beta; chạy thử tải với 20.000 người dùng giả lập.</td></tr>
+  <tr><td>Tiến hóa<br><span class="en">Evolution</span></td><td>Phần mềm được sửa đổi theo <strong>yêu cầu thay đổi</strong> của khách hàng và thị trường.</td><td>Năm sau thêm chức năng đăng ký học kỳ hè; sửa theo quy chế đào tạo mới.</td></tr>
+</table></div>
+<div class="note trap">
+  <span class="tag">Dễ nhầm</span>
+  <p><strong>Thẩm định không chỉ là "test xem code có bug không".</strong> Theo định nghĩa trong slide, thẩm định là kiểm tra phần mềm có <em>đúng thứ khách hàng cần</em> hay không. Một hệ thống không có lỗi nào nhưng làm sai nghiệp vụ thì vẫn không qua được thẩm định.</p>
+  <p>Ngoài ra, bốn hoạt động <strong>không nhất thiết</strong> diễn ra lần lượt, mỗi hoạt động một lần. Chúng có thể đan xen và lặp lại. Sắp xếp chúng thế nào là đề tài của Buổi 2.</p>
+</div>
+<div class="exercise sorter" data-cats="Đặc tả|Phát triển|Thẩm định|Tiến hóa">
+  <div class="ex-tag">Thử phân loại</div>
+  <p class="ex-q">Mỗi công việc dưới đây thuộc hoạt động nào?</p>
+  <div class="item" data-ans="0"><div class="text">Ngồi với phòng Đào tạo để liệt kê các quy tắc đăng ký môn.</div><div class="why">Đây là bước xác định phần mềm phải làm gì và theo ràng buộc nào.</div></div>
+  <div class="item" data-ans="1"><div class="text">Vẽ thiết kế cơ sở dữ liệu rồi viết module đăng ký.</div><div class="why">Thiết kế và lập trình đều thuộc hoạt động phát triển.</div></div>
+  <div class="item" data-ans="2"><div class="text">Cho 50 sinh viên dùng thử bản beta để xem có đáp ứng đúng nhu cầu không.</div><div class="why">Kiểm tra xem phần mềm có đúng thứ người dùng cần hay không.</div></div>
+  <div class="item" data-ans="3"><div class="text">Hệ thống đã chạy được hai năm, giờ phải sửa theo quy chế đào tạo mới của Bộ.</div><div class="why">Phần mềm đang được dùng, nay phải thay đổi theo yêu cầu mới.</div></div>
+  <div class="item" data-ans="2"><div class="text">Trước ngày mở đăng ký, chạy thử với 20.000 người dùng giả lập.</div><div class="why">Kiểm tra hệ thống có đáp ứng ràng buộc "chịu được 20.000 người dùng" đã đặc tả hay không.</div></div>
+  <div class="item" data-ans="0"><div class="text">Thống nhất với trường rằng hệ thống phải chạy được trên điện thoại.</div><div class="why">Đây là một ràng buộc khi vận hành, được chốt ở bước đặc tả.</div></div>
+</div>
+
+<!-- ================= PHẦN 4 ================= -->
+<h2 id="p4"><span class="num">4.</span>Không có công thức chung, nhưng có nguyên lý chung</h2>
+<p>Đến đây có một câu hỏi tự nhiên: vậy có một "cách làm phần mềm chuẩn" cho mọi trường hợp không? Câu trả lời của slide có hai vế, và phải nhớ <strong>cả hai</strong>.</p>
+
+<h3 id="p4-1"><span class="num">4.1</span>Bốn sức ép chung lên mọi phần mềm</h3>
+<p>Trước hết, phần mềm thuộc loại nào cũng đang chịu chung bốn sức ép:</p>
+<div class="cards c2">
+  <div class="card"><h4>Tính không đồng nhất</h4><span class="en">Heterogeneity</span><p>Hệ thống ngày càng phải chạy phân tán qua mạng, trên nhiều loại máy tính và thiết bị di động khác nhau.</p></div>
+  <div class="card"><h4>Thay đổi kinh doanh và xã hội</h4><span class="en">Business and social change</span><p>Kinh doanh và xã hội thay đổi rất nhanh khi các nền kinh tế mới nổi phát triển và công nghệ mới xuất hiện. Phải sửa được phần mềm cũ và làm phần mềm mới thật nhanh.</p></div>
+  <div class="card"><h4>An ninh và lòng tin</h4><span class="en">Security and trust</span><p>Phần mềm đã len vào mọi mặt đời sống, nên người dùng phải tin được nó.</p></div>
+  <div class="card"><h4>Quy mô</h4><span class="en">Scale</span><p>Phần mềm phải được làm ở mọi quy mô, từ hệ nhúng rất nhỏ trong thiết bị đeo tay đến hệ thống cloud phục vụ người dùng khắp thế giới.</p></div>
+</div>
+
+<h3 id="p4-2"><span class="num">4.2</span>Vế thứ nhất: phương pháp tùy loại hệ thống</h3>
+<p>Có rất nhiều loại hệ thống phần mềm, và <strong>không có một bộ kỹ thuật nào dùng được cho tất cả</strong>. Phương pháp và công cụ SE được chọn tùy theo ba yếu tố:</p>
+<ul>
+  <li><strong>Loại ứng dụng</strong> đang phát triển;</li>
+  <li><strong>Yêu cầu của khách hàng</strong>;</li>
+  <li><strong>Nền tảng, kinh nghiệm của đội phát triển</strong>.</li>
+</ul>
+<p>Slide nêu một ví dụ đối lập rõ ràng:</p>
+<div class="cards c2">
+  <div class="card"><span class="badge">Game</span><p>Nên phát triển qua <strong>một loạt bản mẫu</strong> (prototype). Game có "vui" hay không thì chỉ biết khi chơi thử, không đặc tả trước trên giấy được.</p></div>
+  <div class="card"><span class="badge">Hệ điều khiển an toàn sống còn</span><p>Cần một <strong>đặc tả đầy đủ và phân tích được</strong> ngay từ đầu. Lỗi có thể gây chết người, nên phải chứng minh được tính đúng trước khi chạy.</p></div>
+</div>
+<p>⇒ Không thể nói phương pháp này <em>tốt hơn</em> phương pháp kia một cách tuyệt đối. Chỉ có phương pháp <em>phù hợp hơn</em> với từng loại hệ thống.</p>
+
+<div class="exercise quiz" data-answer="b">
+  <div class="ex-tag">Áp dụng</div>
+  <p class="ex-q">Một công ty làm phần mềm điều khiển máy thở cho bệnh viện. Một bạn trong nhóm đề xuất: "Cứ làm nhanh bản mẫu cho bác sĩ dùng thử, sai đâu sửa đó, khỏi viết đặc tả chi tiết." Nhận xét nào hợp lý nhất?</p>
+  <div class="opts">
+    <button class="opt" data-opt="a" data-why="Bản mẫu hợp với hệ thống mà tiêu chí 'đúng' khó xác định trước, như game. Ở đây tiêu chí đúng rất rõ và hậu quả khi sai là chết người.">Hợp lý, vì làm bản mẫu luôn nhanh và rẻ hơn.</button>
+    <button class="opt" data-opt="b">Không hợp lý. Đây là hệ thống an toàn sống còn, cần đặc tả đầy đủ và phân tích được trước khi đưa vào dùng.</button>
+    <button class="opt" data-opt="c" data-why="Slide nói không có phương pháp tốt nhất tuyệt đối. Vấn đề ở đây không phải 'đặc tả luôn tốt hơn', mà là loại hệ thống này đòi hỏi đặc tả.">Không hợp lý, vì viết đặc tả trước luôn tốt hơn làm bản mẫu.</button>
+    <button class="opt" data-opt="d" data-why="Phương pháp phụ thuộc vào loại ứng dụng, yêu cầu khách hàng và đội ngũ. Nó không tùy vào sở thích của một người.">Sao cũng được, tùy sở thích của trưởng nhóm.</button>
+  </div>
+  <div class="explain" hidden>Lý do ở đây là <em>loại hệ thống</em>: máy thở là hệ an toàn sống còn. Cùng ý tưởng "làm bản mẫu" nếu đem dùng cho một game thì lại rất hợp lý.</div>
+</div>
+
+<h3 id="p4-3"><span class="num">4.3</span>Vế thứ hai: nguyên lý dùng chung cho mọi hệ thống</h3>
+<p>Phương pháp cụ thể thì khác nhau, nhưng có <strong>bốn nguyên lý nền tảng</strong> áp dụng cho mọi loại phần mềm, bất kể dùng kỹ thuật phát triển nào:</p>
+<div class="table-wrap"><table>
+  <tr><th>Nguyên lý</th><th>Ý nghĩa</th><th style="white-space:nowrap">Học kỹ ở</th></tr>
+  <tr><td>Phát triển theo một <strong>quy trình được quản lý và hiểu rõ</strong></td><td>Loại phần mềm khác nhau thì dùng quy trình khác nhau, nhưng phải có quy trình.</td><td>Buổi 2, 6</td></tr>
+  <tr><td><strong>Tin cậy và hiệu năng</strong> quan trọng với mọi hệ thống</td><td>Kể cả game hay app nhỏ, người dùng cũng không chấp nhận phần mềm hay sập và chậm.</td><td>Mục 2.3</td></tr>
+  <tr><td><strong>Hiểu và quản lý đặc tả, yêu cầu</strong> (phần mềm phải làm gì)</td><td>Làm sai thứ khách cần thì làm tốt mấy cũng vô ích.</td><td>Buổi 3</td></tr>
+  <tr><td><strong>Tái sử dụng</strong> phần mềm đã có khi phù hợp, thay vì viết mới</td><td>Đỡ tốn công, và phần mềm đã qua kiểm chứng thì đáng tin hơn.</td><td>Mục 5.1</td></tr>
+</table></div>
+<div class="note trap">
+  <span class="tag">Dễ nhầm</span>
+  <p>Chữ quan trọng trong nguyên lý thứ tư là <strong>"khi phù hợp"</strong> (where appropriate). Ví dụ nổi tiếng: tên lửa Ariane 5 (1996) dùng lại phần mềm của hệ thống định vị quán tính từ Ariane 4 mà không kiểm tra lại cho điều kiện bay mới. Một phép chuyển đổi số bị tràn, và tên lửa tự hủy khoảng 40 giây sau khi phóng. Tái sử dụng không miễn cho bạn việc đặc tả và thẩm định.</p>
+</div>
+<div class="note key">
+  <span class="tag">Ghi nhớ</span>
+  <p><strong>Phương pháp cụ thể thì tùy hệ thống; nguyên lý nền tảng thì dùng chung.</strong> Câu hỏi kiểu "có phương pháp SE nào tốt nhất không?" phải trả lời đủ cả hai vế này.</p>
+</div>
+
+<!-- ================= PHẦN 5 ================= -->
+<h2 id="p5"><span class="num">5.</span>SE hôm nay: web, mobile và AI agent</h2>
+<p>Phần này đi qua ba thay đổi lớn về bối cảnh. Khi đọc, hãy để ý một điều: bối cảnh thay đổi, nhưng các nguyên lý ở mục 4.3 vẫn giữ nguyên. Thứ thay đổi là cách áp dụng chúng.</p>
+
+<h3 id="p5-1"><span class="num">5.1</span>Web và cloud</h3>
+<ul>
+  <li><strong>Web đã thành nền tảng chạy ứng dụng.</strong> Các tổ chức ngày càng làm hệ thống chạy trên web thay vì cài trên từng máy.</li>
+  <li><strong>Web service</strong> cho phép truy cập chức năng của một ứng dụng qua web.</li>
+  <li><strong>Cloud computing</strong>: ứng dụng chạy từ xa "trên mây". Người dùng không mua phần mềm mà <strong>trả tiền theo mức sử dụng</strong>.</li>
+</ul>
+<p>Hệ thống web là những hệ phân tán phức tạp, nhưng <strong>các nguyên lý SE nền tảng vẫn áp dụng y như với mọi loại hệ thống khác</strong>. Khác biệt nằm ở bốn đặc điểm sau:</p>
+<div class="cards c2">
+  <div class="card"><h4>Tái sử dụng là cách làm chủ đạo</h4><span class="en">Software reuse</span><p>Khi xây hệ thống web, câu hỏi đầu tiên là: lắp ráp nó từ những thành phần và hệ thống có sẵn nào?</p></div>
+  <div class="card"><h4>Phát triển tăng dần, linh hoạt</h4><span class="en">Incremental and agile</span><p>Hệ thống web nên được làm và giao <strong>từng phần</strong>. Ai cũng thừa nhận rằng không thể đặc tả hết yêu cầu từ trước.</p></div>
+  <div class="card"><h4>Hướng dịch vụ</h4><span class="en">Service-oriented</span><p>Phần mềm có thể được ghép từ các thành phần là những web service độc lập.</p></div>
+  <div class="card"><h4>Giao diện phong phú</h4><span class="en">Rich interfaces</span><p>Các công nghệ như AJAX và HTML5 cho phép làm giao diện phong phú ngay trong trình duyệt.</p></div>
+</div>
+<div class="note link">
+  <span class="tag">Nối lại với mục 1.3</span>
+  <p>"Không thể đặc tả hết yêu cầu từ trước" chính là kết luận của nhóm nguyên nhân B. Ở phần 1 nó là nguyên nhân gây thất bại; ở đây nó trở thành <strong>nguyên tắc chọn cách làm</strong> (tăng dần, Agile). Đây là sợi dây nối Buổi 1 với Buổi 6.</p>
+</div>
+
+<h3 id="p5-2"><span class="num">5.2</span>Ứng dụng di động</h3>
+<p>Thiết bị và ứng dụng di động tăng rất nhanh, làm thay đổi cách con người và tổ chức dùng dịch vụ số. Bốn thách thức chính khi làm app di động, và điều thú vị là cả bốn đều là những thuộc tính "phần mềm tốt" ở mục 2.3 đặt vào bối cảnh mới:</p>
+<div class="table-wrap"><table>
+  <tr><th>Thách thức</th><th>Vì sao khó</th><th>Gắn với thuộc tính</th></tr>
+  <tr><td>Nền tảng</td><td>iOS, Android… mỗi nền tảng một hệ sinh thái riêng</td><td>Acceptability (tương thích)</td></tr>
+  <tr><td>Tài nguyên hạn chế</td><td>Pin, bộ nhớ, CPU có hạn, nên hiệu năng là bài toán khó</td><td>Efficiency</td></tr>
+  <tr><td>UI/UX</td><td>Màn hình nhỏ, thao tác cảm ứng</td><td>Acceptability (dễ dùng)</td></tr>
+  <tr><td>Bảo mật và quyền riêng tư</td><td>Điện thoại chứa vị trí, ảnh, danh bạ, tài khoản ngân hàng</td><td>Dependability &amp; security</td></tr>
+</table></div>
+
+<h3 id="p5-3"><span class="num">5.3</span>Agentic software engineering</h3>
+<blockquote class="def"><strong>Agentic SE</strong> là một giai đoạn mới, trong đó các agent thông minh không chỉ sinh ra vài dòng code đơn giản, mà còn <strong>phối hợp với nhau</strong> qua một quá trình phức tạp, bao trùm <strong>mọi giai đoạn</strong> phát triển phần mềm để xây dựng những giải pháp phức tạp.<span class="src">Theo Hassan và cộng sự, <em>Agentic Software Engineering</em> (trích trong slide).</span></blockquote>
+<p>Slide minh họa quy trình làm việc mới bằng một ví dụ cụ thể. Ô cam là việc của con người, ô xanh là việc của agent:</p>
+<figure>
+  <div class="fig">
+    <svg viewBox="0 0 880 300" role="img" aria-label="Quy trình agentic SE: kỹ sư viết đặc tả, nhóm agent làm, kỹ sư đánh giá">
+      <defs><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-head"/></marker></defs>
+      <path d="M605,108 L605,50 L95,50 L95,104" class="d-line" marker-end="url(#a5)"/>
+      <text x="350" y="42" text-anchor="middle" class="d-ts">Lặp lại: chỉnh đặc tả cho những ticket chưa đạt</text>
+
+      <rect x="20" y="108" width="150" height="86" rx="12" class="d-warm"/>
+      <text x="34" y="132" class="d-ta">Kỹ sư</text>
+      <text x="34" y="156" class="d-tb">Viết đặc tả</text>
+      <text x="34" y="178" class="d-ts">cho 7 ticket</text>
+
+      <rect x="190" y="108" width="150" height="86" rx="12" class="d-acc"/>
+      <text x="204" y="132" class="d-ta">Nhóm agent</text>
+      <text x="204" y="156" class="d-tb">Làm song song</text>
+      <text x="204" y="178" class="d-ts">bất đồng bộ</text>
+
+      <rect x="360" y="108" width="150" height="86" rx="12" class="d-acc"/>
+      <text x="374" y="132" class="d-ta">Kết quả agent</text>
+      <text x="374" y="156" class="d-tb">28 PR ứng viên</text>
+      <text x="374" y="178" class="d-ts">4 PR cho mỗi ticket</text>
+
+      <rect x="530" y="108" width="150" height="86" rx="12" class="d-warm"/>
+      <text x="544" y="132" class="d-ta">Kỹ sư</text>
+      <text x="544" y="156" class="d-tb">Đánh giá</text>
+      <text x="544" y="178" class="d-ts">chọn PR tốt nhất</text>
+
+      <rect x="700" y="108" width="160" height="86" rx="12" class="d-warm"/>
+      <text x="714" y="132" class="d-ta">Kỹ sư</text>
+      <text x="714" y="156" class="d-tb">Duyệt cuối</text>
+      <text x="714" y="178" class="d-ts">4 đạt ngay · 3 phải lặp</text>
+
+      <path d="M170,151 L186,151" class="d-line" marker-end="url(#a5)"/>
+      <path d="M340,151 L356,151" class="d-line" marker-end="url(#a5)"/>
+      <path d="M510,151 L526,151" class="d-line" marker-end="url(#a5)"/>
+      <path d="M680,151 L696,151" class="d-line" marker-end="url(#a5)"/>
+
+      <path d="M265,194 L265,232 L590,232 L590,198" class="d-dash" marker-end="url(#a5)"/>
+      <text x="428" y="250" text-anchor="middle" class="d-ts">Agent gặp chỗ mơ hồ → xin hướng dẫn</text>
+      <path d="M620,198 L620,270 L235,270 L235,198" class="d-dash" marker-end="url(#a5)"/>
+      <text x="428" y="290" text-anchor="middle" class="d-ts">Kỹ sư xem xét, ra quyết định, trả lời lại cho agent</text>
+    </svg>
+  </div>
+  <figcaption>Vẽ lại từ hình "Overview of an agentic SE workflow" (Hassan et al.) trong slide. Ô cam: con người · Ô xanh: agent.</figcaption>
+</figure>
+<p>Bài báo chia công việc thành hai "phía". <strong>SE cho con người</strong> <span class="en">(SE4H)</span> là môi trường con người chỉ huy <span class="en">(Agent Command Environment)</span>. <strong>SE cho agent</strong> <span class="en">(SE4A)</span> là môi trường agent thực thi <span class="en">(Agent Execution Environment)</span>. Hai bên trao đổi qua các <strong>tài liệu có cấu trúc</strong>:</p>
+<ul>
+  <li>Con người giao cho agent các bản <em>giao việc</em>, <em>quy trình làm</em> và <em>chỉ dẫn, chuẩn mực</em> (BriefingScript, LoopScript, MentorScript).</li>
+  <li>Agent gửi ngược lại các <em>yêu cầu tư vấn</em> khi bế tắc (Consultation Request Pack) và <em>gói bằng chứng</em> cho thấy thay đổi đã sẵn sàng để merge (Merge-Readiness Pack).</li>
+</ul>
+
+<div class="exercise quiz" data-answer="c">
+  <div class="ex-tag">Suy nghĩ</div>
+  <p class="ex-q">Nhìn vào quy trình trên: khi agent viết phần lớn code, hai hoạt động nào trong bốn hoạt động cơ bản (phần 3) trở thành công việc chính của kỹ sư?</p>
+  <div class="opts">
+    <button class="opt" data-opt="a" data-why="Phát triển (thiết kế, lập trình) chính là phần đã giao cho nhóm agent.">Phát triển và tiến hóa</button>
+    <button class="opt" data-opt="b" data-why="Phát triển là phần agent làm. Hãy nhìn các ô màu cam trong hình.">Đặc tả và phát triển</button>
+    <button class="opt" data-opt="c">Đặc tả và thẩm định</button>
+    <button class="opt" data-opt="d" data-why="Kỹ sư vẫn còn việc: hai đầu của quy trình đều do con người làm.">Không còn hoạt động nào, agent làm hết</button>
+  </div>
+  <div class="explain" hidden>Kỹ sư <strong>viết đặc tả</strong> (đầu vào) và <strong>đánh giá, duyệt</strong> kết quả (thẩm định). Đặc tả mơ hồ thì agent sinh ra 28 PR sai hướng. Thẩm định lỏng thì code sai lọt vào sản phẩm. Vai trò của kỹ sư dịch chuyển từ "người gõ code" sang "người viết đặc tả và người thẩm định". Đó là lý do kỹ nghệ yêu cầu (Buổi 3) càng quan trọng hơn chứ không kém đi.</div>
+</div>
+
+<!-- ================= PHẦN 6 ================= -->
+<h2 id="p6"><span class="num">6.</span>Đạo đức nghề nghiệp</h2>
+<p>Phần mềm đã thành hạ tầng của xã hội (phần 1), nên người làm ra nó cũng gánh trách nhiệm tương xứng:</p>
+<ul>
+  <li>SE đòi hỏi những trách nhiệm <strong>rộng hơn</strong> việc chỉ áp dụng kỹ năng kỹ thuật.</li>
+  <li>Kỹ sư phần mềm phải hành xử <strong>trung thực</strong> và <strong>có trách nhiệm đạo đức</strong> nếu muốn được tôn trọng như người làm nghề chuyên nghiệp.</li>
+  <li>Hành xử đạo đức <strong>không chỉ là tuân thủ pháp luật</strong>. Nó là theo những nguyên tắc đúng đắn về mặt đạo đức.</li>
+</ul>
+<p>Slide nêu bốn vấn đề trách nhiệm nghề nghiệp:</p>
+<div class="cards c2">
+  <div class="card"><h4>Bảo mật thông tin</h4><span class="en">Confidentiality</span><p>Tôn trọng bí mật của chủ lao động và khách hàng, <strong>dù có hay không ký thỏa thuận bảo mật</strong>.</p></div>
+  <div class="card"><h4>Năng lực</h4><span class="en">Competence</span><p>Không khai man trình độ của mình. Không cố ý nhận những việc vượt quá năng lực.</p></div>
+  <div class="card"><h4>Quyền sở hữu trí tuệ</h4><span class="en">Intellectual property rights</span><p>Nắm luật địa phương về sở hữu trí tuệ như bằng sáng chế, bản quyền… Cẩn thận bảo vệ tài sản trí tuệ của chủ lao động và khách hàng.</p></div>
+  <div class="card"><h4>Lạm dụng máy tính</h4><span class="en">Computer misuse</span><p>Không dùng kỹ năng kỹ thuật để lạm dụng máy tính của người khác. Mức độ đi từ nhẹ (chơi game trên máy công ty) đến rất nặng (phát tán virus).</p></div>
+</div>
+<div class="note trap">
+  <span class="tag">Dễ nhầm</span>
+  <p>"Mình đâu có ký NDA nên kể ra cũng được." <strong>Sai.</strong> Slide ghi rõ phải tôn trọng bí mật <em>bất kể</em> có thỏa thuận chính thức hay không. Đạo đức nghề nghiệp đòi hỏi nhiều hơn những gì hợp đồng và pháp luật bắt buộc.</p>
+</div>
+<div class="exercise sorter" data-cats="Bảo mật thông tin|Năng lực|Sở hữu trí tuệ|Lạm dụng máy tính">
+  <div class="ex-tag">Thử phân loại</div>
+  <p class="ex-q">Mỗi tình huống vi phạm chủ yếu vấn đề trách nhiệm nào?</p>
+  <div class="item" data-ans="1"><div class="text">Bạn chưa từng làm hệ thống thanh toán nhưng vẫn nhận lời khách và nói mình "có nhiều kinh nghiệm".</div><div class="why">Khai man năng lực và nhận việc vượt khả năng.</div></div>
+  <div class="item" data-ans="2"><div class="text">Chuyển sang công ty mới, bạn mang theo một module code của công ty cũ để làm cho nhanh.</div><div class="why">Code đó là tài sản trí tuệ của công ty cũ.</div></div>
+  <div class="item" data-ans="0"><div class="text">Bạn kể chi tiết kiến trúc hệ thống và dữ liệu của khách hàng lên một nhóm Facebook, vì "đâu có ký NDA".</div><div class="why">Tiết lộ thông tin của khách hàng. Không ký NDA không phải là lý do để làm vậy.</div></div>
+  <div class="item" data-ans="3"><div class="text">Ngoài giờ làm, bạn dùng máy chủ của công ty để chạy chương trình đào tiền ảo.</div><div class="why">Dùng máy tính của người khác (công ty) vào việc riêng.</div></div>
+  <div class="item" data-ans="2"><div class="text">Chép một thư viện mã nguồn mở vào sản phẩm thương mại mà không đọc điều khoản giấy phép.</div><div class="why">Mã nguồn mở vẫn có bản quyền và giấy phép. Vi phạm giấy phép là vi phạm sở hữu trí tuệ.</div></div>
+  <div class="item" data-ans="3"><div class="text">Thử dò mật khẩu Wi-Fi nhà hàng xóm "cho vui", để luyện kỹ năng.</div><div class="why">Dùng kỹ năng kỹ thuật để xâm nhập máy, mạng của người khác.</div></div>
+</div>
+
+<!-- ================= TỔNG KẾT ================= -->
+<h2 id="tong-ket"><span class="num">✦</span>Tổng kết và ôn tập</h2>
+
+<h3 id="ban-do">Bản đồ một trang</h3>
+<div class="recap">
+  <div><b>1 · Vấn đề</b>Khủng hoảng phần mềm 1968: trễ hạn, vượt chi phí, không tin cậy, khó bảo trì, chậm. Thất bại do <em>phức tạp</em>, <em>thay đổi</em>, <em>không dùng phương pháp</em>. Chi phí lớn nhất là thay đổi sau khi đưa vào dùng.</div>
+  <div><b>2 · Khái niệm</b>Phần mềm = chương trình + tài liệu. Generic hay customized: phân biệt bằng <em>ai sở hữu đặc tả</em>. Phần mềm tốt: maintainability, dependability &amp; security, efficiency, acceptability.</div>
+  <div><b>2 · Định nghĩa SE</b>Ngành kỹ thuật, mọi khía cạnh sản xuất phần mềm, từ đặc tả đến bảo trì. CS thiên về lý thuyết; System Engineering rộng hơn và bao trùm SE.</div>
+  <div><b>3 · Hoạt động</b>Đặc tả → Phát triển → Thẩm định → Tiến hóa. Sắp xếp chúng thế nào chính là quy trình.</div>
+  <div><b>4 · Phạm vi</b>Bốn sức ép: không đồng nhất, thay đổi, an ninh, quy mô. Phương pháp tùy hệ thống (game ≠ máy thở); bốn nguyên lý dùng chung: quy trình, tin cậy &amp; hiệu năng, yêu cầu, tái sử dụng.</div>
+  <div><b>5–6 · Bối cảnh và trách nhiệm</b>Web: reuse, tăng dần, dịch vụ, giao diện phong phú. Mobile: nền tảng, tài nguyên, UX, bảo mật. Agentic SE: kỹ sư chuyển sang đặc tả và thẩm định. Đạo đức: bảo mật thông tin, năng lực, sở hữu trí tuệ, lạm dụng máy tính.</div>
+</div>
+
+<div class="table-wrap"><table>
+  <tr><th>Buổi 1 mới đặt vấn đề…</th><th>…buổi sau sẽ giải quyết</th></tr>
+  <tr><td>Bốn hoạt động cần được sắp xếp; yêu cầu luôn thay đổi</td><td>Buổi 2: Quy trình phần mềm</td></tr>
+  <tr><td>Phải hiểu và quản lý được "phần mềm cần làm gì"</td><td>Buổi 3: Kỹ nghệ yêu cầu</td></tr>
+  <tr><td>Nhiều người cùng làm, không ai hiểu hết hệ thống</td><td>Buổi 4: Mô hình hóa · Buổi 5: Kiến trúc</td></tr>
+  <tr><td>Không thể đặc tả hết từ đầu; phải giao nhanh</td><td>Buổi 6: Agile</td></tr>
+</table></div>
+
+<h3 id="on-tap">Câu hỏi ôn tập</h3>
+<p>Hãy tự trả lời ra giấy hoặc nói thành lời trước, rồi mới mở gợi ý.</p>
+
+<details class="answer"><summary>1. "Khủng hoảng phần mềm" là gì? Nêu các biểu hiện và hệ quả của nó.</summary><div class="ans">
+  <p>Đó là tình trạng cuối thập niên 1960, được bàn tại hội nghị năm 1968, khi các dự án phần mềm lớn liên tục gặp vấn đề. Biểu hiện: giao trễ, chi phí vượt dự tính, ứng dụng không tin cậy, khó bảo trì, hiệu năng kém.</p>
+  <p>Hệ quả: thuật ngữ <em>software engineering</em> ra đời, với ý tưởng đưa cách làm của ngành kỹ thuật (lý thuyết, phương pháp, quy trình) vào việc làm phần mềm.</p>
+</div></details>
+
+<details class="answer"><summary>2. Nêu ba nhóm nguyên nhân khiến dự án phần mềm thất bại. Vì sao "không thể có một bộ yêu cầu cố định"?</summary><div class="ans">
+  <p>(1) Độ phức tạp tăng: hệ thống lớn hơn, giao nhanh hơn, nhiều người tham gia, không ai hiểu toàn bộ. (2) Thay đổi: yêu cầu, nhân sự, công nghệ thay đổi, khách hàng đổi ý. (3) Không áp dụng phương pháp SE.</p>
+  <p>Yêu cầu không thể cố định vì chúng thay đổi khi phát hiện lỗi, khi đội phát triển hiểu rõ hơn về lĩnh vực ứng dụng, khi khách hàng đổi ý và khi công nghệ đổi. Tất cả những việc đó xảy ra <em>trong lúc</em> đang phát triển.</p>
+</div></details>
+
+<details class="answer"><summary>3. Phân biệt sản phẩm generic và customized. Tiêu chí phân biệt cốt lõi là gì? Cho ví dụ mỗi loại.</summary><div class="ans">
+  <p>Generic: hệ thống độc lập, bán cho bất kỳ ai (ví dụ phần mềm CAD, phần mềm đặt lịch cho nha sĩ). Customized: do một khách hàng cụ thể đặt làm (ví dụ phần mềm điều khiển không lưu).</p>
+  <p>Tiêu chí cốt lõi là <strong>ai sở hữu đặc tả và quyết định thay đổi</strong>: nhà phát triển (generic) hay khách hàng (customized).</p>
+</div></details>
+
+<details class="answer"><summary>4. Nêu bốn thuộc tính thiết yếu của phần mềm tốt. Vì sao maintainability được xem là then chốt?</summary><div class="ans">
+  <p>Maintainability, Dependability &amp; security, Efficiency, Acceptability (giải thích từng cái như mục 2.3).</p>
+  <p>Maintainability then chốt vì thay đổi phần mềm là điều không tránh được trong môi trường kinh doanh biến động, và chi phí thay đổi sau khi đưa vào dùng chiếm phần lớn tổng chi phí. Phần mềm khó sửa thì mỗi lần thay đổi đều đắt.</p>
+</div></details>
+
+<details class="answer"><summary>5. Định nghĩa công nghệ phần mềm. SE khác Khoa học máy tính và Kỹ thuật hệ thống ở đâu?</summary><div class="ans">
+  <p>SE là một ngành kỹ thuật quan tâm đến mọi khía cạnh của sản xuất phần mềm, từ đặc tả ban đầu đến bảo trì sau khi đưa vào dùng. Nó dùng lý thuyết và phương pháp phù hợp trong giới hạn tổ chức và tài chính, và không chỉ gồm kỹ thuật mà cả quản lý dự án, công cụ, phương pháp.</p>
+  <p>CS tập trung vào lý thuyết và nền tảng; SE tập trung vào thực tiễn phát triển và giao phần mềm hữu ích. Kỹ thuật hệ thống quan tâm mọi khía cạnh của hệ thống dựa trên máy tính (phần cứng, phần mềm, quy trình); SE là một phần trong đó.</p>
+</div></details>
+
+<details class="answer"><summary>6. Nêu bốn hoạt động cơ bản của quy trình phần mềm, mỗi hoạt động cho một ví dụ.</summary><div class="ans">
+  <p>Đặc tả: xác định phần mềm cần làm và ràng buộc vận hành. Phát triển: thiết kế và lập trình. Thẩm định: kiểm tra phần mềm đúng thứ khách hàng cần. Tiến hóa: sửa đổi theo yêu cầu thay đổi của khách hàng và thị trường.</p>
+  <p>Ví dụ: xem bảng ở phần 3 (hệ thống đăng ký học phần). Có thể tự lấy ví dụ từ một app bạn hay dùng.</p>
+</div></details>
+
+<details class="answer"><summary>7. "Không có phương pháp SE nào tốt nhất." Giải thích và cho ví dụ. Những nguyên lý nào vẫn áp dụng cho mọi hệ thống?</summary><div class="ans">
+  <p>Phương pháp phụ thuộc vào loại ứng dụng, yêu cầu khách hàng và nền tảng của đội. Ví dụ: game nên làm qua nhiều bản mẫu, còn hệ điều khiển an toàn sống còn cần đặc tả đầy đủ và phân tích được.</p>
+  <p>Nguyên lý chung: quy trình được quản lý và hiểu rõ; tin cậy và hiệu năng; hiểu và quản lý đặc tả, yêu cầu; tái sử dụng khi phù hợp.</p>
+</div></details>
+
+<details class="answer"><summary>8. Phát triển hệ thống web có những đặc điểm gì? Vì sao nên phát triển tăng dần?</summary><div class="ans">
+  <p>Bốn đặc điểm: tái sử dụng là chủ đạo; phát triển tăng dần và linh hoạt; hướng dịch vụ (web service); giao diện phong phú (AJAX, HTML5). Các nguyên lý SE nền tảng vẫn áp dụng.</p>
+  <p>Nên phát triển tăng dần vì không thể đặc tả hết yêu cầu của hệ thống web từ trước. Đây cũng là kết luận "yêu cầu không thể cố định" ở mục 1.3.</p>
+</div></details>
+
+<details class="answer"><summary>9. Agentic SE là gì? Nó thay đổi vai trò của kỹ sư phần mềm thế nào?</summary><div class="ans">
+  <p>Agentic SE là giai đoạn các agent thông minh không chỉ sinh code mà còn phối hợp với nhau qua mọi giai đoạn phát triển để xây dựng phần mềm phức tạp.</p>
+  <p>Kỹ sư chuyển trọng tâm sang <strong>viết đặc tả</strong>, trả lời khi agent xin hướng dẫn, và <strong>đánh giá, chọn, duyệt</strong> kết quả. Đặc tả và thẩm định trở nên quan trọng hơn.</p>
+</div></details>
+
+<details class="answer"><summary>10. Nêu bốn vấn đề trách nhiệm nghề nghiệp của kỹ sư phần mềm, mỗi vấn đề cho một ví dụ vi phạm.</summary><div class="ans">
+  <p>Bảo mật thông tin (tiết lộ dữ liệu khách hàng dù không ký NDA); Năng lực (nhận việc vượt khả năng, khai man kinh nghiệm); Sở hữu trí tuệ (mang code công ty cũ sang công ty mới, vi phạm giấy phép mã nguồn mở); Lạm dụng máy tính (dùng máy công ty vào việc riêng, phát tán virus).</p>
+  <p>Ý chung: đạo đức nghề nghiệp đòi hỏi nhiều hơn tuân thủ pháp luật.</p>
+</div></details>
+
+<h3 id="thuat-ngu">Thuật ngữ Anh – Việt</h3>
+<div class="table-wrap"><table class="glossary">
+  <tr><th>Thuật ngữ</th><th>Nghĩa tiếng Việt</th></tr>
+  <tr><td>Software crisis</td><td>Khủng hoảng phần mềm</td></tr>
+  <tr><td>Software engineering (SE)</td><td>Công nghệ phần mềm / kỹ nghệ phần mềm</td></tr>
+  <tr><td>Generic product</td><td>Sản phẩm đại trà (bán cho mọi khách hàng)</td></tr>
+  <tr><td>Customized (bespoke) product</td><td>Sản phẩm đặt hàng (làm cho một khách hàng)</td></tr>
+  <tr><td>Specification</td><td>Đặc tả</td></tr>
+  <tr><td>Maintainability</td><td>Khả năng bảo trì</td></tr>
+  <tr><td>Dependability</td><td>Tính tin cậy (gồm reliability, security, safety)</td></tr>
+  <tr><td>Reliability / Safety / Security</td><td>Độ tin cậy / An toàn / Bảo mật</td></tr>
+  <tr><td>Efficiency</td><td>Tính hiệu quả (dùng tài nguyên)</td></tr>
+  <tr><td>Acceptability</td><td>Khả năng được chấp nhận (bởi người dùng)</td></tr>
+  <tr><td>Software process</td><td>Quy trình phần mềm</td></tr>
+  <tr><td>Development</td><td>Phát triển (thiết kế và lập trình)</td></tr>
+  <tr><td>Validation</td><td>Thẩm định (đúng thứ khách hàng cần)</td></tr>
+  <tr><td>Evolution</td><td>Tiến hóa (sửa đổi sau khi đưa vào dùng)</td></tr>
+  <tr><td>Heterogeneity</td><td>Tính không đồng nhất</td></tr>
+  <tr><td>Scale</td><td>Quy mô</td></tr>
+  <tr><td>Software reuse</td><td>Tái sử dụng phần mềm</td></tr>
+  <tr><td>Incremental development</td><td>Phát triển tăng dần</td></tr>
+  <tr><td>Web service / Service-oriented</td><td>Dịch vụ web / Hướng dịch vụ</td></tr>
+  <tr><td>Cloud computing</td><td>Điện toán đám mây</td></tr>
+  <tr><td>Agentic software engineering</td><td>Công nghệ phần mềm với tác tử (agent)</td></tr>
+  <tr><td>Pull request (PR)</td><td>Yêu cầu hợp nhất mã</td></tr>
+  <tr><td>Confidentiality</td><td>Bảo mật thông tin</td></tr>
+  <tr><td>Competence</td><td>Năng lực</td></tr>
+  <tr><td>Intellectual property rights</td><td>Quyền sở hữu trí tuệ</td></tr>
+  <tr><td>Computer misuse</td><td>Lạm dụng máy tính</td></tr>
+</table></div>
+
+<div class="done-box"><button class="btn" id="done-btn" type="button">Đánh dấu đã học xong buổi này</button></div>
+<nav class="lesson-nav" id="lesson-nav"></nav>
+<p class="footer">Nguồn: slide <em>Intro2SE · Topic 1: Introduction</em> (9/2026). Tham khảo thêm: I. Sommerville, <em>Software Engineering</em>, chương 1; A. E. Hassan và cộng sự, <em>Agentic Software Engineering</em>.</p>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nhập môn Công nghệ Phần mềm — Bài giảng điện tử</title>
+<meta name="description" content="Bài giảng điện tử môn Nhập môn Công nghệ Phần mềm (Intro2SE), soạn lại từ slide bài giảng.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/course.js"></script>
+<script src="assets/app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">Intro<span>2</span>SE</a>
+  <span class="crumb">Nhập môn Công nghệ Phần mềm</span>
+  <span class="spacer"></span>
+  <button class="icon-btn" id="theme-btn" type="button" title="Đổi giao diện sáng/tối">☾</button>
+</header>
+
+<div class="home">
+  <section class="hero">
+    <div class="kicker">Bài giảng điện tử · Học kỳ 1, 2026–2027</div>
+    <h1>Nhập môn Công nghệ Phần mềm</h1>
+    <p>Viết một chương trình chạy đúng thì không khó. Làm ra một phần mềm đúng thứ người ta cần, giao đúng hạn, dùng được nhiều năm và người khác sửa tiếp được mới là chuyện khó. Môn học này nói về chuyện khó đó.</p>
+    <p>Trang này được soạn lại từ slide trên lớp: mỗi buổi đi theo một mạch "vấn đề → khái niệm → áp dụng", có tình huống và bài tập nhỏ để tự kiểm tra.</p>
+  </section>
+
+  <h2>Bản đồ môn học</h2>
+  <p>Các buổi không phải những chủ đề rời nhau. Buổi 1 giải thích vì sao cần ngành này. Buổi 2 bàn về cách sắp xếp các bước làm phần mềm. Các buổi 3–5 đi sâu vào từng bước. Buổi 6 là một cách khác để chạy quy trình khi yêu cầu thay đổi liên tục.</p>
+  <figure>
+    <div class="fig">
+      <svg viewBox="0 0 880 330" role="img" aria-label="Bản đồ liên hệ giữa các buổi học">
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-head"/></marker>
+        </defs>
+        <rect x="20" y="10" width="840" height="52" rx="10" class="d-warm"/>
+        <text x="40" y="33" class="d-tb">Buổi 1 · Công nghệ phần mềm là gì?</text>
+        <text x="40" y="52" class="d-ts">Vì sao cần ngành này · phần mềm tốt là gì · 4 hoạt động cơ bản · bối cảnh mới · đạo đức nghề nghiệp</text>
+        <path d="M440,62 L440,86" class="d-line" marker-end="url(#ah)"/>
+
+        <rect x="20" y="90" width="840" height="150" rx="12" class="d-blue"/>
+        <text x="40" y="114" class="d-tb">Buổi 2 · Quy trình phần mềm</text>
+        <text x="270" y="114" class="d-ts">sắp xếp các hoạt động bên dưới theo thứ tự nào, lặp lại ra sao</text>
+
+        <rect x="40" y="132" width="180" height="88" rx="10" class="d-acc"/>
+        <text x="56" y="156" class="d-ta">Buổi 3</text>
+        <text x="56" y="178" class="d-tb">Kỹ nghệ yêu cầu</text>
+        <text x="56" y="200" class="d-ts">Hệ thống phải làm gì?</text>
+
+        <rect x="245" y="132" width="180" height="88" rx="10" class="d-acc"/>
+        <text x="261" y="156" class="d-ta">Buổi 4</text>
+        <text x="261" y="178" class="d-tb">Mô hình hóa</text>
+        <text x="261" y="200" class="d-ts">Mô tả hệ thống bằng hình</text>
+
+        <rect x="450" y="132" width="180" height="88" rx="10" class="d-acc"/>
+        <text x="466" y="156" class="d-ta">Buổi 5</text>
+        <text x="466" y="178" class="d-tb">Thiết kế kiến trúc</text>
+        <text x="466" y="200" class="d-ts">Chia khối, nối khối</text>
+
+        <rect x="655" y="132" width="185" height="88" rx="10" class="d-box" stroke-dasharray="5 4"/>
+        <text x="671" y="156" class="d-ts">Các buổi sau</text>
+        <text x="671" y="178" class="d-t">Hiện thực · Kiểm thử</text>
+        <text x="671" y="200" class="d-ts">(bổ sung khi có slide)</text>
+
+        <path d="M220,176 L241,176" class="d-line" marker-end="url(#ah)"/>
+        <path d="M425,176 L446,176" class="d-line" marker-end="url(#ah)"/>
+        <path d="M630,176 L651,176" class="d-line" marker-end="url(#ah)"/>
+
+        <path d="M440,240 L440,264" class="d-line" marker-end="url(#ah)"/>
+        <rect x="20" y="268" width="840" height="52" rx="10" class="d-warm"/>
+        <text x="40" y="291" class="d-tb">Buổi 6 · Phát triển linh hoạt (Agile)</text>
+        <text x="40" y="310" class="d-ts">Chạy toàn bộ quy trình trên theo những vòng lặp ngắn, khi yêu cầu không thể chốt từ đầu</text>
+      </svg>
+    </div>
+    <figcaption>Bản đồ sẽ được cập nhật khi có thêm slide.</figcaption>
+  </figure>
+
+  <h2>Các buổi học</h2>
+  <div class="lessons" id="lesson-list"></div>
+
+  <h2>Cách học với trang này</h2>
+  <div class="howto">
+    <div class="card"><h4>Đọc theo mạch</h4><p>Mỗi buổi mở đầu bằng một vấn đề có thật, rồi mới tới khái niệm. Nắm được "vì sao" thì các danh sách trong slide sẽ tự nhớ.</p></div>
+    <div class="card"><h4>Tự chọn trước khi xem đáp án</h4><p>Các bài tình huống cho phép bạn chọn sai và đọc lý do. Chọn sai rồi hiểu ra thì nhớ lâu hơn đọc đáp án ngay.</p></div>
+    <div class="card"><h4>Ôn bằng câu hỏi cuối bài</h4><p>Cuối mỗi buổi có câu hỏi theo kiểu đề thi kèm gợi ý trả lời, và bảng thuật ngữ Anh–Việt để đọc slide gốc.</p></div>
+  </div>
+
+  <p class="footer">Nội dung dựa trên slide bài giảng môn Intro2SE trên lớp; tham khảo thêm I. Sommerville, <em>Software Engineering</em>. Trang được soạn dần theo tiến độ slide. Tiến độ "đã học" lưu trên trình duyệt của bạn.</p>
+</div>
+</body>
+</html>
